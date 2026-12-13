@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AeroOps // EFB v3.0 — Havacılık Operasyon, METAR/TAF &amp; Rota Brifingi Paneli</title>
-    <meta name="description" content="AeroOps EFB: Dünya genelindeki havalimanları için canlı METAR ve TAF çözücü, kalkış-varış rota brifingi, interaktif SVG rüzgar pusulası ve pist crosswind analiz paneli.">
+    <title>AeroOps // EFB v4.0 — Havacılık Operasyon, METAR/TAF &amp; EFB Araçları Paneli</title>
+    <meta name="description" content="AeroOps EFB: Dünya genelindeki havalimanları için canlı METAR ve TAF çözücü, kalkış-varış rota brifingi, IATA delay kodları, birim dönüştürücü, yakıt/turnaround hesaplayıcı ve interaktif crosswind pusulası.">
     <meta name="keywords" content="METAR, TAF, havacılık, EFB, crosswind, yan rüzgar, pist pusulası, rota brifingi, LTBJ, LTFM">
     <meta property="og:title" content="AeroOps // EFB v3.0 — Havacılık Operasyon &amp; METAR/TAF Analiz Paneli">
     <meta property="og:description" content="Canlı METAR/TAF çözümleyici, kalkış-varış rota brifingi ve interaktif crosswind pusulası.">
@@ -94,40 +94,62 @@
                                 AeroOps <span class="text-cyan-400">//</span> EFB
                             </h1>
                             <span class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-widest rounded bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
-                                v3.0
+                                v4.0
                             </span>
                         </div>
                         <p class="text-xs text-slate-400 flex items-center gap-1.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span>
-                            Havacılık Operasyon, METAR/TAF &amp; Rota Brifingi Paneli
+                            Havacılık Operasyon, METAR/TAF &amp; EFB Araçları Paneli
                         </p>
                     </div>
                 </div>
             </div>
 
-            <!-- Orta: Ana Görünüm Geçiş Sekmeleri (Meydan Analizi / Rota Brifingi) -->
-            <nav class="flex items-center gap-1.5 bg-efb-card p-1 rounded-xl border border-efb-border w-full lg:w-auto justify-center">
+            <!-- Orta: Ana Görünüm Geçiş Sekmeleri (4 Sekme) -->
+            <nav class="flex flex-wrap items-center gap-1 bg-efb-card p-1 rounded-xl border border-efb-border w-full lg:w-auto justify-center">
                 <button
                     id="nav-view-airport"
                     type="button"
                     onclick="switchMainView('airport')"
-                    class="flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-mono text-xs font-bold tracking-wider transition cursor-pointer bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
+                    class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg font-mono text-[11px] font-bold tracking-wider transition cursor-pointer bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
                 >
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
                     </svg>
-                    <span>MEYDAN ANALİZİ</span>
+                    <span>MEYDAN</span>
                 </button>
                 <button
                     id="nav-view-compare"
                     type="button"
                     onclick="switchMainView('compare')"
-                    class="flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-mono text-xs font-bold tracking-wider transition cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent"
+                    class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg font-mono text-[11px] font-bold tracking-wider transition cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent"
                 >
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
                     </svg>
-                    <span>ROTA BRİFİNGİ (DEP ➔ ARR)</span>
+                    <span>ROTA BRİFİNGİ</span>
+                </button>
+                <button
+                    id="nav-view-tools"
+                    type="button"
+                    onclick="switchMainView('tools')"
+                    class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg font-mono text-[11px] font-bold tracking-wider transition cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent"
+                >
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                    </svg>
+                    <span>EFB ARAÇLARI</span>
+                </button>
+                <button
+                    id="nav-view-delay"
+                    type="button"
+                    onclick="switchMainView('delay')"
+                    class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg font-mono text-[11px] font-bold tracking-wider transition cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent"
+                >
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span>DELAY KODLARI</span>
                 </button>
             </nav>
 
@@ -482,6 +504,20 @@
                         <!-- Ham METAR Kutusu -->
                         <div id="raw-panel-metar">
                             <pre id="metar-readonly-box" class="w-full min-h-[64px] bg-efb-bg border border-efb-border rounded-lg p-3.5 font-mono text-sm text-cyan-300 whitespace-pre-wrap break-words leading-relaxed select-all">METAR verisi yükleniyor...</pre>
+
+                            <!-- METAR "Ne Anlama Geliyor?" Etkileşimli Kod Parçacıkları -->
+                            <div id="metar-token-explorer" class="hidden mt-3 bg-efb-bg/90 border border-efb-border/90 rounded-lg p-3 space-y-2.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-[10px] font-mono uppercase tracking-wider text-cyan-400 font-bold">NE ANLAMA GELİYOR? (KODA TIKLA)</span>
+                                    <button type="button" onclick="toggleAllTokensList('metar')" id="btn-metar-all-tokens" class="text-[10px] font-mono text-slate-400 hover:text-cyan-300 underline cursor-pointer">
+                                        Tümünü Listele
+                                    </button>
+                                </div>
+                                <div id="metar-tokens-chips" class="flex flex-wrap gap-1.5"></div>
+                                <div id="metar-token-detail" class="hidden p-2.5 rounded-lg bg-efb-surface border border-cyan-500/35 text-xs space-y-1.5"></div>
+                                <div id="metar-tokens-all-list" class="hidden space-y-1.5 pt-2 border-t border-efb-border/70 max-h-64 overflow-y-auto"></div>
+                            </div>
+
                             <div id="metar-error-box" class="hidden mt-3 p-3.5 rounded-lg bg-red-500/10 border border-red-500/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                                 <div class="text-xs text-red-200 leading-relaxed">
                                     <strong class="font-mono text-red-400 block mb-0.5">METAR VERİSİ ALINAMADI</strong>
@@ -497,6 +533,20 @@
                         <!-- Ham TAF Kutusu -->
                         <div id="raw-panel-taf" class="hidden">
                             <pre id="taf-readonly-box" class="w-full min-h-[64px] bg-efb-bg border border-efb-border rounded-lg p-3.5 font-mono text-xs sm:text-sm text-amber-300 whitespace-pre-wrap break-words leading-relaxed select-all">TAF verisi yükleniyor...</pre>
+
+                            <!-- TAF "Ne Anlama Geliyor?" Etkileşimli Kod Parçacıkları -->
+                            <div id="taf-token-explorer" class="hidden mt-3 bg-efb-bg/90 border border-efb-border/90 rounded-lg p-3 space-y-2.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold">TAF KODLARI NE ANLAMA GELİYOR? (KODA TIKLA)</span>
+                                    <button type="button" onclick="toggleAllTokensList('taf')" id="btn-taf-all-tokens" class="text-[10px] font-mono text-slate-400 hover:text-amber-300 underline cursor-pointer">
+                                        Tümünü Listele
+                                    </button>
+                                </div>
+                                <div id="taf-tokens-chips" class="flex flex-wrap gap-1.5"></div>
+                                <div id="taf-token-detail" class="hidden p-2.5 rounded-lg bg-efb-surface border border-amber-500/35 text-xs space-y-1.5"></div>
+                                <div id="taf-tokens-all-list" class="hidden space-y-1.5 pt-2 border-t border-efb-border/70 max-h-64 overflow-y-auto"></div>
+                            </div>
+
                             <div id="taf-no-data-box" class="hidden mt-3 p-3 rounded-lg bg-slate-800/70 border border-efb-border text-xs font-mono text-slate-300">
                                 Bu meydan için güncel TAF yayını bulunmuyor (birçok küçük veya yerel meydanda yalnızca METAR yayınlanır).
                             </div>
@@ -758,10 +808,374 @@
         </div>
     </main>
 
+    <!-- ===================================================================== -->
+    <!-- EKRAN 3: EFB ARAÇLARI (BİRİM, YAKIT/TURNAROUND, SERBEST ÇEVİRİCİ)     -->
+    <!-- ===================================================================== -->
+    <main id="view-tools" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+        <!-- EFB Araçları Üst Alt-Sekme Barı -->
+        <section class="bg-efb-card border border-efb-border rounded-xl p-4 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+                <h2 class="font-mono text-sm sm:text-base font-bold text-white tracking-wider flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-sm bg-cyan-400"></span>
+                    EFB OPERASYON ARAÇLARI
+                </h2>
+                <p class="text-xs text-slate-400 mt-0.5">Çevrimdışı anlık çalışan havacılık birim dönüştürücü, yakıt/turnaround planlayıcı ve serbest METAR/TAF çevirici.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 bg-efb-bg p-1 rounded-lg border border-efb-border">
+                <button type="button" id="tool-tab-units" onclick="switchToolSubTab('units')" class="px-3 py-1.5 rounded-md font-mono text-xs font-bold transition cursor-pointer bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+                    Birim Dönüştürücü
+                </button>
+                <button type="button" id="tool-tab-fuel" onclick="switchToolSubTab('fuel')" class="px-3 py-1.5 rounded-md font-mono text-xs font-bold transition cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent">
+                    Yakıt &amp; Turnaround
+                </button>
+                <button type="button" id="tool-tab-decoder" onclick="switchToolSubTab('decoder')" class="px-3 py-1.5 rounded-md font-mono text-xs font-bold transition cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent">
+                    METAR/TAF Çevirici
+                </button>
+            </div>
+        </section>
+
+        <!-- ALT SEKME 1: HAVACILIK BİRİM DÖNÜŞTÜRÜCÜ -->
+        <section id="tool-panel-units" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- 1. Hız -->
+            <div class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
+                <div class="px-4 py-2.5 bg-efb-surface border-b border-efb-border flex items-center justify-between">
+                    <span class="font-mono text-xs font-bold text-cyan-300 uppercase tracking-wider">HIZ (SPEED)</span>
+                    <span class="font-mono text-[10px] text-slate-500">1 kt = 1.852 km/s</span>
+                </div>
+                <div class="p-4 space-y-3 font-mono">
+                    <div>
+                        <label class="block text-[10px] text-slate-400 uppercase mb-1">Knot (kt)</label>
+                        <input type="number" step="any" id="conv-spd-kt" oninput="convertUnit('speed','kt',this.value)" placeholder="250" class="w-full bg-efb-bg border border-efb-border focus:border-cyan-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-slate-400 uppercase mb-1">Kilometre / Saat (km/s)</label>
+                        <input type="number" step="any" id="conv-spd-kmh" oninput="convertUnit('speed','kmh',this.value)" placeholder="463" class="w-full bg-efb-bg border border-efb-border focus:border-cyan-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-slate-400 uppercase mb-1">Mil / Saat (mph)</label>
+                        <input type="number" step="any" id="conv-spd-mph" oninput="convertUnit('speed','mph',this.value)" placeholder="287.7" class="w-full bg-efb-bg border border-efb-border focus:border-cyan-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Mesafe -->
+            <div class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
+                <div class="px-4 py-2.5 bg-efb-surface border-b border-efb-border flex items-center justify-between">
+                    <span class="font-mono text-xs font-bold text-emerald-300 uppercase tracking-wider">MESAFE (DISTANCE)</span>
+                    <span class="font-mono text-[10px] text-slate-500">1 NM = 1.852 km</span>
+                </div>
+                <div class="p-4 space-y-3 font-mono">
+                    <div>
+                        <label class="block text-[10px] text-slate-400 uppercase mb-1">Deniz Mili (NM)</label>
+                        <input type="number" step="any" id="conv-dist-nm" oninput="convertUnit('distance','nm',this.value)" placeholder="100" class="w-full bg-efb-bg border border-efb-border focus:border-emerald-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-slate-400 uppercase mb-1">Kilometre (km)</label>
+                        <input type="number" step="any" id="conv-dist-km" oninput="convertUnit('distance','km',this.value)" placeholder="185.2" class="w-full bg-efb-bg border border-efb-border focus:border-emerald-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-slate-400 uppercase mb-1">Kara Mili (SM)</label>
+                        <input type="number" step="any" id="conv-dist-sm" oninput="convertUnit('distance','sm',this.value)" placeholder="115.1" class="w-full bg-efb-bg border border-efb-border focus:border-emerald-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. İrtifa / Pist Uzunluğu -->
+            <div class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
+                <div class="px-4 py-2.5 bg-efb-surface border-b border-efb-border flex items-center justify-between">
+                    <span class="font-mono text-xs font-bold text-amber-300 uppercase tracking-wider">İRTİFA / PİST UZUNLUĞU</span>
+                    <span class="font-mono text-[10px] text-slate-500">1 m = 3.2808 ft</span>
+                </div>
+                <div class="p-4 space-y-3 font-mono">
+                    <div>
+                        <label class="block text-[10px] text-slate-400 uppercase mb-1">Feet (ft)</label>
+                        <input type="number" step="any" id="conv-alt-ft" oninput="convertUnit('altitude','ft',this.value)" placeholder="10000" class="w-full bg-efb-bg border border-efb-border focus:border-amber-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-slate-400 uppercase mb-1">Metre (m)</label>
+                        <input type="number" step="any" id="conv-alt-m" oninput="convertUnit('altitude','m',this.value)" placeholder="3048" class="w-full bg-efb-bg border border-efb-border focus:border-amber-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
+                    </div>
+                    <div id="conv-alt-fl" class="text-[11px] text-slate-400 bg-efb-bg border border-efb-border/70 rounded-lg px-3 py-2">
+                        Uçuş Seviyesi: <span class="text-amber-300 font-bold">FL100</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Basınç -->
+            <div class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
+                <div class="px-4 py-2.5 bg-efb-surface border-b border-efb-border flex items-center justify-between">
+                    <span class="font-mono text-xs font-bold text-cyan-300 uppercase tracking-wider">BASINÇ (QNH / ALTIMETER)</span>
+                    <span class="font-mono text-[10px] text-slate-500">STD: 1013 hPa</span>
+                </div>
+                <div class="p-4 space-y-3 font-mono">
+                    <div>
+                        <label class="block text-[10px] text-slate-400 uppercase mb-1">Hektopaskal / Milibar (hPa)</label>
+                        <input type="number" step="any" id="conv-press-hpa" oninput="convertUnit('pressure','hpa',this.value)" placeholder="1013.25" class="w-full bg-efb-bg border border-efb-border focus:border-cyan-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-slate-400 uppercase mb-1">İnç Cıva (inHg)</label>
+                        <input type="number" step="any" id="conv-press-inhg" oninput="convertUnit('pressure','inhg',this.value)" placeholder="29.92" class="w-full bg-efb-bg border border-efb-border focus:border-cyan-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Sıcaklık -->
+            <div class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
+                <div class="px-4 py-2.5 bg-efb-surface border-b border-efb-border flex items-center justify-between">
+                    <span class="font-mono text-xs font-bold text-amber-300 uppercase tracking-wider">SICAKLIK (TEMP)</span>
+                    <span class="font-mono text-[10px] text-slate-500">ISA Deniz: 15°C</span>
+                </div>
+                <div class="p-4 space-y-3 font-mono">
+                    <div>
+                        <label class="block text-[10px] text-slate-400 uppercase mb-1">Santigrat (°C)</label>
+                        <input type="number" step="any" id="conv-temp-c" oninput="convertUnit('temp','c',this.value)" placeholder="15" class="w-full bg-efb-bg border border-efb-border focus:border-amber-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-slate-400 uppercase mb-1">Fahrenhayt (°F)</label>
+                        <input type="number" step="any" id="conv-temp-f" oninput="convertUnit('temp','f',this.value)" placeholder="59" class="w-full bg-efb-bg border border-efb-border focus:border-amber-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Ağırlık -->
+            <div class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
+                <div class="px-4 py-2.5 bg-efb-surface border-b border-efb-border flex items-center justify-between">
+                    <span class="font-mono text-xs font-bold text-purple-300 uppercase tracking-wider">AĞIRLIK (WEIGHT)</span>
+                    <span class="font-mono text-[10px] text-slate-500">1 kg = 2.2046 lbs</span>
+                </div>
+                <div class="p-4 space-y-3 font-mono">
+                    <div>
+                        <label class="block text-[10px] text-slate-400 uppercase mb-1">Kilogram (kg)</label>
+                        <input type="number" step="any" id="conv-wt-kg" oninput="convertUnit('weight','kg',this.value)" placeholder="1000" class="w-full bg-efb-bg border border-efb-border focus:border-purple-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-slate-400 uppercase mb-1">Pound (lbs)</label>
+                        <input type="number" step="any" id="conv-wt-lbs" oninput="convertUnit('weight','lbs',this.value)" placeholder="2204.6" class="w-full bg-efb-bg border border-efb-border focus:border-purple-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ALT SEKME 2: TEMEL YAKIT & TURNAROUND SÜRE HESAPLAYICISI -->
+        <section id="tool-panel-fuel" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Sol: Turnaround (Yer Süresi) Zaman Çizelgesi -->
+            <div class="lg:col-span-6 bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
+                <div class="px-4 py-3 bg-efb-surface border-b border-efb-border flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-sm bg-cyan-400"></span>
+                        <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-slate-200">TURNAROUND (YER SÜRESİ) PLANLAYICI</h3>
+                    </div>
+                    <button type="button" onclick="setTurnaroundNowUtc()" class="px-2 py-0.5 rounded bg-efb-bg hover:bg-cyan-500/20 text-cyan-300 border border-efb-border font-mono text-[10px] cursor-pointer">
+                        Şimdiki UTC
+                    </button>
+                </div>
+                <div class="p-4 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono">
+                        <div>
+                            <label class="block text-[10px] text-slate-400 uppercase mb-1">BLOK GELİŞ SAATİ (ON-BLOCK / ATA)</label>
+                            <input type="time" id="ta-ata-input" oninput="calculateTurnaround()" class="w-full bg-efb-bg border border-efb-border focus:border-cyan-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-400 uppercase mb-1">PLANLANAN YER SÜRESİ (DAKİKA)</label>
+                            <input type="number" min="20" max="360" id="ta-duration-input" value="45" oninput="calculateTurnaround()" class="w-full bg-efb-bg border border-efb-border focus:border-cyan-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
+                        </div>
+                    </div>
+
+                    <!-- Hızlı Süre Presetleri -->
+                    <div class="flex flex-wrap items-center gap-1.5 font-mono">
+                        <span class="text-[10px] text-slate-500 uppercase mr-1">Hazır Profiller:</span>
+                        <button type="button" onclick="setTurnaroundPreset(35)" class="px-2.5 py-1 rounded bg-efb-bg hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-300 border border-efb-border text-[11px] cursor-pointer">35 dk (Hızlı Dar Gövde)</button>
+                        <button type="button" onclick="setTurnaroundPreset(45)" class="px-2.5 py-1 rounded bg-efb-bg hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-300 border border-efb-border text-[11px] cursor-pointer">45 dk (Standart)</button>
+                        <button type="button" onclick="setTurnaroundPreset(60)" class="px-2.5 py-1 rounded bg-efb-bg hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-300 border border-efb-border text-[11px] cursor-pointer">60 dk (Uluslararası)</button>
+                        <button type="button" onclick="setTurnaroundPreset(90)" class="px-2.5 py-1 rounded bg-efb-bg hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-300 border border-efb-border text-[11px] cursor-pointer">90 dk (Geniş Gövde)</button>
+                    </div>
+
+                    <!-- Tahmini Blok Kalkış (ETD) Özet Kutusu -->
+                    <div class="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/35 flex items-center justify-between font-mono">
+                        <div>
+                            <div class="text-[10px] text-emerald-400 uppercase font-bold">TAHMİNİ BLOK KALKIŞ (ETD / OFF-BLOCK)</div>
+                            <div id="ta-etd-note" class="text-[11px] text-slate-300 mt-0.5">45 dakikalık operasyon planı</div>
+                        </div>
+                        <div id="ta-etd-time" class="text-2xl font-bold text-white tabular-nums">--:--</div>
+                    </div>
+
+                    <!-- Aşamalı Zaman Çizelgesi -->
+                    <div id="ta-timeline-list" class="space-y-2 font-mono text-xs"></div>
+                </div>
+            </div>
+
+            <!-- Sağ: Temel Yakıt Hesaplayıcısı (Yoğunluk Çevirici + Blok Yakıt Toplayıcı) -->
+            <div class="lg:col-span-6 space-y-5">
+                <!-- Kart A: Yakıt Miktarı & Yoğunluk Çevirici -->
+                <div class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
+                    <div class="px-4 py-3 bg-efb-surface border-b border-efb-border flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-sm bg-amber-400"></span>
+                            <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-slate-200">JET A-1 YAKIT ÇEVİRİCİ</h3>
+                        </div>
+                        <div class="flex items-center gap-1.5 font-mono text-[11px]">
+                            <span class="text-slate-400">Yoğunluk (kg/L):</span>
+                            <input type="number" step="0.01" min="0.65" max="0.95" id="fuel-density" value="0.80" oninput="recalcFuelDensity()" class="w-16 bg-efb-bg border border-efb-border focus:border-amber-400 rounded px-1.5 py-0.5 text-amber-300 text-center outline-none tabular-nums">
+                        </div>
+                    </div>
+                    <div class="p-4 grid grid-cols-2 gap-3 font-mono">
+                        <div>
+                            <label class="block text-[10px] text-slate-400 uppercase mb-1">Kilogram (kg)</label>
+                            <input type="number" step="any" id="fuel-conv-kg" oninput="convertFuelUnit('kg', this.value)" value="8000" class="w-full bg-efb-bg border border-efb-border focus:border-amber-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-400 uppercase mb-1">Pound (lbs)</label>
+                            <input type="number" step="any" id="fuel-conv-lbs" oninput="convertFuelUnit('lbs', this.value)" class="w-full bg-efb-bg border border-efb-border focus:border-amber-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-400 uppercase mb-1">Litre (L)</label>
+                            <input type="number" step="any" id="fuel-conv-l" oninput="convertFuelUnit('l', this.value)" class="w-full bg-efb-bg border border-efb-border focus:border-amber-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-400 uppercase mb-1">US Galon (USG)</label>
+                            <input type="number" step="any" id="fuel-conv-usg" oninput="convertFuelUnit('usg', this.value)" class="w-full bg-efb-bg border border-efb-border focus:border-amber-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kart B: Blok Yakıt (Block Fuel) Toplayıcı -->
+                <div class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
+                    <div class="px-4 py-3 bg-efb-surface border-b border-efb-border flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-sm bg-emerald-400"></span>
+                            <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-slate-200">BLOK YAKIT (BLOCK FUEL) TOPLAYICI</h3>
+                        </div>
+                        <button type="button" onclick="resetBlockFuel()" class="px-2 py-0.5 rounded bg-efb-bg hover:bg-slate-800 text-slate-400 border border-efb-border font-mono text-[10px] cursor-pointer">
+                            Sıfırla
+                        </button>
+                    </div>
+                    <div class="p-4 space-y-3 font-mono">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                            <div>
+                                <label class="block text-[10px] text-slate-400 uppercase mb-1">Trip Fuel (kg)</label>
+                                <input type="number" min="0" id="bf-trip" value="4200" oninput="calculateBlockFuel(true)" class="w-full bg-efb-bg border border-efb-border focus:border-emerald-400 rounded-lg px-2.5 py-1.5 text-sm text-white outline-none tabular-nums">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-slate-400 uppercase mb-1">Contingency %5 (kg)</label>
+                                <input type="number" min="0" id="bf-cont" value="210" oninput="calculateBlockFuel(false)" class="w-full bg-efb-bg border border-efb-border focus:border-emerald-400 rounded-lg px-2.5 py-1.5 text-sm text-cyan-300 outline-none tabular-nums">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-slate-400 uppercase mb-1">Alternate (kg)</label>
+                                <input type="number" min="0" id="bf-altn" value="1100" oninput="calculateBlockFuel(false)" class="w-full bg-efb-bg border border-efb-border focus:border-emerald-400 rounded-lg px-2.5 py-1.5 text-sm text-white outline-none tabular-nums">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-slate-400 uppercase mb-1">Final Reserve (kg)</label>
+                                <input type="number" min="0" id="bf-finres" value="1200" oninput="calculateBlockFuel(false)" class="w-full bg-efb-bg border border-efb-border focus:border-emerald-400 rounded-lg px-2.5 py-1.5 text-sm text-white outline-none tabular-nums">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-slate-400 uppercase mb-1">Extra Fuel (kg)</label>
+                                <input type="number" min="0" id="bf-extra" value="300" oninput="calculateBlockFuel(false)" class="w-full bg-efb-bg border border-efb-border focus:border-emerald-400 rounded-lg px-2.5 py-1.5 text-sm text-white outline-none tabular-nums">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-slate-400 uppercase mb-1">Taxi Fuel (kg)</label>
+                                <input type="number" min="0" id="bf-taxi" value="200" oninput="calculateBlockFuel(false)" class="w-full bg-efb-bg border border-efb-border focus:border-emerald-400 rounded-lg px-2.5 py-1.5 text-sm text-white outline-none tabular-nums">
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-lg bg-efb-bg border border-emerald-500/35 flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <div class="text-[10px] text-emerald-400 uppercase font-bold">TOPLAM BLOK YAKIT (BLOCK FUEL)</div>
+                                <div id="bf-sub-totals" class="text-[11px] text-slate-400 mt-0.5 tabular-nums">--</div>
+                            </div>
+                            <div class="text-right">
+                                <div id="bf-total-kg" class="text-xl font-bold text-white tabular-nums">-- kg</div>
+                                <div id="bf-total-liters" class="text-[11px] text-amber-300 tabular-nums">≈ -- Litre</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ALT SEKME 3: SERBEST METAR / TAF "NE ANLAMA GELİYOR?" ÇEVİRİCİ -->
+        <section id="tool-panel-decoder" class="hidden space-y-4">
+            <div class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
+                <div class="px-4 py-3 bg-efb-surface border-b border-efb-border flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-sm bg-cyan-400"></span>
+                        <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-slate-200">SERBEST METAR &amp; TAF "NE ANLAMA GELİYOR?" ÇEVİRİCİ</h3>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+                        <button type="button" onclick="loadFreeDecoderSample('metar')" class="px-2.5 py-1 rounded bg-efb-bg hover:bg-cyan-500/20 text-cyan-300 border border-efb-border cursor-pointer">Örnek METAR</button>
+                        <button type="button" onclick="loadFreeDecoderSample('taf')" class="px-2.5 py-1 rounded bg-efb-bg hover:bg-amber-500/20 text-amber-300 border border-efb-border cursor-pointer">Örnek TAF</button>
+                        <button type="button" onclick="document.getElementById('free-wx-input').value=''; runFreeWxDecoder();" class="px-2.5 py-1 rounded bg-efb-bg hover:bg-slate-800 text-slate-400 border border-efb-border cursor-pointer">Temizle</button>
+                    </div>
+                </div>
+                <div class="p-4 space-y-3">
+                    <textarea
+                        id="free-wx-input"
+                        rows="3"
+                        oninput="runFreeWxDecoder()"
+                        placeholder="Herhangi bir ham METAR veya TAF kodunu buraya yapıştırın (ör. LTFM 141820Z 25018G28KT 4000 -SHRA FEW015 BKN025CB 14/12 Q1009 TEMPO 2000 TSRA)..."
+                        class="w-full bg-efb-bg border border-efb-border focus:border-cyan-400 rounded-lg p-3 font-mono text-sm text-cyan-200 placeholder-slate-500 outline-none resize-y"
+                    ></textarea>
+                    <div class="text-[11px] text-slate-400 font-mono">
+                        Yazdığınız veya yapıştırdığınız her kod parçası aşağıda hem <span class="text-cyan-300">Teknik Anlam</span> hem de <span class="text-emerald-300">Sade Türkçe</span> olarak otomatik çözümlenir.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Serbest Çevirici Sonuç Tablosu -->
+            <div id="free-wx-output" class="bg-efb-card border border-efb-border rounded-xl p-4 shadow-lg space-y-2">
+                <div class="text-center py-6 font-mono text-xs text-slate-500">
+                    Yukarıya bir METAR veya TAF kodu yapıştırın ya da hazır örneklerden birine tıklayın.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- EKRAN 4: IATA DELAY (GECİKME) KODLARI REHBERİ                         -->
+    <!-- ===================================================================== -->
+    <main id="view-delay" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+        <section class="bg-efb-card border border-efb-border rounded-xl p-4 sm:p-5 shadow-lg space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="font-mono text-sm sm:text-base font-bold text-white tracking-wider flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-sm bg-amber-400"></span>
+                        IATA UÇUŞ GECİKME (DELAY) KODLARI REHBERİ
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Kod numarasına (ör. 41, 81, 63, 93) veya anahtar kelimeye (ör. yakıt, slot, ekip, teknik, yolcu, de-icing) göre anlık arama yapın.</p>
+                </div>
+                <span id="delay-count-badge" class="px-3 py-1 rounded-md bg-efb-bg border border-efb-border font-mono text-xs text-cyan-300 font-bold">
+                    -- Kod
+                </span>
+            </div>
+
+            <!-- Arama Kutusu -->
+            <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+                <input
+                    type="text"
+                    id="delay-search-input"
+                    oninput="renderDelayCodes()"
+                    placeholder="Kod (41, 81, TD, AT...) veya açıklama ara (teknik, slot, bagaj, yakıt, hava, ekip)..."
+                    class="w-full bg-efb-bg border border-efb-border focus:border-amber-400 rounded-lg pl-10 pr-4 py-2.5 font-mono text-sm text-white placeholder-slate-500 outline-none transition"
+                >
+            </div>
+
+            <!-- Kategori Filtre Butonları -->
+            <div id="delay-cat-filters" class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]"></div>
+        </section>
+
+        <!-- Delay Kodları Kart Izgarası -->
+        <section id="delay-codes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></section>
+    </main>
+
     <!-- ALT BİLGİ (FOOTER) -->
     <footer class="border-t border-efb-border/80 py-4 mt-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-slate-500">
-            <div>AeroOps // EFB v3.0 — Global Pist Veritabanı + METAR/TAF &amp; Rota Brifingi Paneli.</div>
+            <div>AeroOps // EFB v4.0 — Global Pist Veritabanı + METAR/TAF, Rota Brifingi &amp; EFB Araçları Paneli.</div>
             <div>Gerçek uçuş operasyonlarında resmi AIP, NOTAM, ATIS ve ATC talimatlarını esas alınız.</div>
         </div>
     </footer>
@@ -1093,26 +1507,33 @@
         }
 
         /**
-         * 3. ANA GÖRÜNÜM GEÇİŞİ (MEYDAN ANALİZİ <-> UÇUŞ KIYASLAMA)
+         * 3. ANA GÖRÜNÜM GEÇİŞİ (4 EKRAN: MEYDAN / ROTA / EFB ARAÇLARI / DELAY)
          */
         function switchMainView(view) {
             activeMainView = view;
-            const vAirport = document.getElementById('view-airport');
-            const vCompare = document.getElementById('view-compare');
-            const bAirport = document.getElementById('nav-view-airport');
-            const bCompare = document.getElementById('nav-view-compare');
+            const views = {
+                airport: { main: 'view-airport', btn: 'nav-view-airport' },
+                compare: { main: 'view-compare', btn: 'nav-view-compare' },
+                tools:   { main: 'view-tools',   btn: 'nav-view-tools' },
+                delay:   { main: 'view-delay',   btn: 'nav-view-delay' }
+            };
+            const activeCls = 'flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg font-mono text-[11px] font-bold tracking-wider transition cursor-pointer bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
+            const idleCls   = 'flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg font-mono text-[11px] font-bold tracking-wider transition cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent';
 
-            if (view === 'airport') {
-                vAirport.classList.remove('hidden');
-                vCompare.classList.add('hidden');
-                bAirport.className = 'flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-mono text-xs font-bold tracking-wider transition cursor-pointer bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
-                bCompare.className = 'flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-mono text-xs font-bold tracking-wider transition cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent';
-            } else {
-                vAirport.classList.add('hidden');
-                vCompare.classList.remove('hidden');
-                bCompare.className = 'flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-mono text-xs font-bold tracking-wider transition cursor-pointer bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
-                bAirport.className = 'flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-mono text-xs font-bold tracking-wider transition cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent';
+            Object.keys(views).forEach(k => {
+                const mEl = document.getElementById(views[k].main);
+                const bEl = document.getElementById(views[k].btn);
+                if (!mEl || !bEl) return;
+                if (k === view) {
+                    mEl.classList.remove('hidden');
+                    bEl.className = activeCls;
+                } else {
+                    mEl.classList.add('hidden');
+                    bEl.className = idleCls;
+                }
+            });
 
+            if (view === 'compare') {
                 if (currentAirport && currentAirport.icao !== compareArrIcao) {
                     compareDepIcao = currentAirport.icao;
                     document.getElementById('dep-search-input').value = compareDepIcao;
@@ -1973,6 +2394,7 @@
         function showTafNoDataState(icao) {
             currentRawTaf = '';
             document.getElementById('taf-readonly-box').textContent = `${icao} için aktif TAF yayını yok.`;
+            document.getElementById('taf-token-explorer').classList.add('hidden');
             document.getElementById('taf-no-data-box').classList.remove('hidden');
             document.getElementById('taf-error-box').classList.add('hidden');
             document.getElementById('taf-loading-state').classList.add('hidden');
@@ -1987,6 +2409,7 @@
         function showTafErrorState(icao) {
             currentRawTaf = '';
             document.getElementById('taf-readonly-box').textContent = `${icao} için TAF verisi alınamadı.`;
+            document.getElementById('taf-token-explorer').classList.add('hidden');
             document.getElementById('taf-error-box').classList.remove('hidden');
             document.getElementById('taf-no-data-box').classList.add('hidden');
             document.getElementById('taf-loading-state').classList.add('hidden');
@@ -2046,6 +2469,7 @@
             } else {
                 currentRawMetar = '';
                 document.getElementById('metar-readonly-box').textContent = `${icao} için canlı METAR verisi alınamadı.`;
+                document.getElementById('metar-token-explorer').classList.add('hidden');
                 document.getElementById('metar-error-box').classList.remove('hidden');
                 document.getElementById('decoded-loading-state').classList.add('hidden');
                 document.getElementById('xwind-wind-badge').textContent = 'VERİ YOK';
@@ -2263,6 +2687,7 @@
         function applyMetarString(rawMetar) {
             currentRawMetar = rawMetar;
             document.getElementById('metar-readonly-box').textContent = rawMetar;
+            renderInteractiveTokens('metar', rawMetar);
             const parsed = parseMetar(rawMetar, currentAirport ? currentAirport.icao : '----');
             currentMetarParsed = parsed;
             renderDecodedMetar(parsed);
@@ -2505,6 +2930,7 @@
         function applyTafString(rawTaf) {
             currentRawTaf = rawTaf;
             document.getElementById('taf-readonly-box').textContent = formatRawTafReadable(rawTaf);
+            renderInteractiveTokens('taf', rawTaf);
             document.getElementById('taf-error-box').classList.add('hidden');
             document.getElementById('taf-no-data-box').classList.add('hidden');
             const parsed = parseTaf(rawTaf);
@@ -3173,13 +3599,693 @@
         }
 
         /**
-         * 13. BAŞLATMA (BOOT)
+         * 13. FAZ 1 — METAR & TAF "NE ANLAMA GELİYOR?" TOKEN ÇÖZÜCÜ MOTORU
+         */
+        function explainWeatherToken(tok, index, allTokens) {
+            const up = String(tok || '').trim().toUpperCase();
+            if (!up) return null;
+
+            if (up === 'METAR') return { cat: 'genel', tech: 'Rutin Meydan Hava Raporu', plain: 'Havalimanında saatlik veya yarım saatlik periyotlarla yayınlanan standart güncel hava gözlemidir.' };
+            if (up === 'SPECI') return { cat: 'genel', tech: 'Özel Meydan Hava Raporu (Special)', plain: 'Hava şartları ani olarak önemli ölçüde değiştiğinde (ör. görüş düşüşü, fırtına) beklemeden yayınlanan acil rapordur.' };
+            if (up === 'TAF')   return { cat: 'genel', tech: 'Terminal Meydan Hava Tahmini (Terminal Aerodrome Forecast)', plain: 'Meydanın önümüzdeki 24–30 saatlik hava durumu tahmin raporudur.' };
+            if (up === 'AMD')   return { cat: 'genel', tech: 'Düzeltilmiş / Güncellenmiş Tahmin (Amended)', plain: 'Önceki TAF tahmininin yeni gelişmelere göre güncellendiğini gösterir.' };
+            if (up === 'COR')   return { cat: 'genel', tech: 'Düzeltilmiş Rapor (Corrected)', plain: 'Hatalı yayınlanan önceki raporun düzeltilmiş halidir.' };
+            if (up === 'AUTO')  return { cat: 'genel', tech: 'Otomatik Gözlem İstasyonu', plain: 'Bu rapor insan gözlemci olmadan otomatik sensörler tarafından üretilmiştir.' };
+            if (up === 'NOSIG') return { cat: 'trend', tech: 'Önemli Değişiklik Beklenmiyor (No Significant Change)', plain: 'Önümüzdeki 2 saat boyunca hava şartlarında operasyonel açıdan önemli bir değişim beklenmiyor.' };
+            if (up === 'CAVOK') return { cat: 'vis',   tech: 'Ceiling And Visibility OK', plain: 'Görüş 10 km ve üzerinde, 5.000 ft altında bulut yok ve önemli bir hava hadisesi (yağış, sis, fırtına) bulunmuyor.' };
+            if (up === 'NSW')   return { cat: 'wx',    tech: 'No Significant Weather', plain: 'Önceki dönemde etkili olan yağış, sis veya fırtına gibi önemli hava hadiseleri sona ermiştir.' };
+            if (/^(NSC|NCD|SKC|CLR)$/.test(up)) {
+                const map = {
+                    NSC: ['No Significant Cloud', '5.000 ft altında operasyonel açıdan önemli bir bulut yok.'],
+                    NCD: ['No Cloud Detected', 'Otomatik bulut sensörü gökyüzünde bulut tespit etmedi.'],
+                    SKC: ['Sky Clear', 'Gökyüzü tamamen açık, hiç bulut yok.'],
+                    CLR: ['Clear Below 12.000 ft', '12.000 ft irtifasının altında bulut bulunmuyor.']
+                };
+                return { cat: 'cloud', tech: map[up][0], plain: map[up][1] };
+            }
+            if (up === 'BECMG') return { cat: 'trend', tech: 'Kademeli Geçiş (Becoming)', plain: 'Belirtilen saat aralığında hava şartlarının kalıcı olarak yeni duruma dönüşeceğini gösterir.' };
+            if (up === 'TEMPO') return { cat: 'trend', tech: 'Geçici Değişim (Temporary)', plain: 'Belirtilen zaman diliminde her defasında 1 saatten kısa sürecek geçici hava dalgalanmaları beklenir.' };
+            if (/^PROB(30|40)$/.test(up)) {
+                const pct = up.slice(4);
+                return { cat: 'trend', tech: `%${pct} Olasılık (Probability ${pct}%)`, plain: `Arkasından gelen hava koşullarının gerçekleşme ihtimali %${pct} olarak öngörülmektedir.` };
+            }
+            const fm = up.match(/^FM(\d{2})(\d{2})(\d{2})$/);
+            if (fm) {
+                return { cat: 'trend', tech: `Kesin Başlangıç: ${parseInt(fm[1],10)}. Gün ${fm[2]}:${fm[3]}Z`, plain: `Ayın ${parseInt(fm[1],10)}. günü saat ${fm[2]}:${fm[3]} UTC itibarıyla hava hızlı ve kalıcı olarak bu yeni düzene geçer.` };
+            }
+            const zt = up.match(/^(\d{2})(\d{2})(\d{2})Z$/);
+            if (zt) {
+                return { cat: 'time', tech: `Gözlem / Yayın Zamanı: ${parseInt(zt[1],10)}. Gün ${zt[2]}:${zt[3]} UTC (Zulu)`, plain: `Rapor ayın ${parseInt(zt[1],10)}. günü, uluslararası havacılık saatiyle (UTC) ${zt[2]}:${zt[3]}'te yayınlanmıştır.` };
+            }
+            const vr = up.match(/^(\d{2})(\d{2})\/(\d{2})(\d{2})$/);
+            if (vr) {
+                return { cat: 'time', tech: `Geçerlilik Aralığı: ${parseInt(vr[1],10)}. Gün ${vr[2]}:00Z ➔ ${parseInt(vr[3],10)}. Gün ${vr[4]}:00Z`, plain: `Bu tahmin bloğu ayın ${parseInt(vr[1],10)}. günü ${vr[2]}:00 UTC ile ${parseInt(vr[3],10)}. günü ${vr[4]}:00 UTC arasında geçerlidir.` };
+            }
+            const wm = up.match(/^(VRB|\d{3})(\d{2,3})(?:G(\d{2,3}))?(KT|MPS)$/);
+            if (wm) {
+                const isMps = wm[4] === 'MPS';
+                const spd = parseInt(wm[2], 10);
+                const spdKt = isMps ? Math.round(spd * 1.94384) : spd;
+                const gustKt = wm[3] ? (isMps ? Math.round(parseInt(wm[3], 10) * 1.94384) : parseInt(wm[3], 10)) : null;
+                if (spd === 0 && wm[1] !== 'VRB') {
+                    return { cat: 'wind', tech: 'Rüzgar Sakin (00000KT)', plain: 'Meydanda rüzgar esmiyor, hava tamamen durgun.' };
+                }
+                const dirDesc = wm[1] === 'VRB' ? 'Değişken yön (VRB)' : `${wm[1]}° yönünden`;
+                const tech = `Rüzgar: ${dirDesc}, ${spdKt} kt${gustKt ? `, Ani Rüzgar (Gust) ${gustKt} kt` : ''}`;
+                const kmh = Math.round(spdKt * 1.852);
+                const plain = wm[1] === 'VRB'
+                    ? `Rüzgarın yönü sürekli değişiyor ve ortalama ${spdKt} knot (≈${kmh} km/s) hızla esiyor.`
+                    : `Rüzgar ${wm[1]}° pusula yönünden saatte ≈${kmh} km (${spdKt} kt) hızla esiyor${gustKt ? `, zaman zaman ${gustKt} kt (≈${Math.round(gustKt * 1.852)} km/s) seviyesine kadar sertleşiyor` : ''}.`;
+                return { cat: 'wind', tech, plain };
+            }
+            const vm = up.match(/^(\d{3})V(\d{3})$/);
+            if (vm) {
+                return { cat: 'wind', tech: `Değişken Rüzgar Sektörü: ${vm[1]}° ile ${vm[2]}° arası`, plain: `Rüzgar tek bir açıda sabit kalmayıp ${vm[1]}° ve ${vm[2]}° yönleri arasında 60° veya daha fazla salınım yapıyor.` };
+            }
+            if (up === '9999') {
+                return { cat: 'vis', tech: 'Yatay Görüş: ≥ 10 km (9999)', plain: 'Yatay görüş mesafesi 10 kilometre ve üzerinde, yani oldukça açık.' };
+            }
+            if (/^\d{4}$/.test(up)) {
+                const m = parseInt(up, 10);
+                const plain = m < 1500
+                    ? `Görüş mesafesi ${m} metreye kadar düşmüş; düşük görüş şartları mevcut, aletli yaklaşma (ILS/IFR) gerektirir.`
+                    : `Yatay görüş mesafesi ${m >= 1000 ? (m / 1000).toFixed(1) + ' km (' + m + ' m)' : m + ' metre'} olarak ölçülmüştür.`;
+                return { cat: 'vis', tech: `Hakim Görüş Mesafesi: ${m} metre`, plain };
+            }
+            if (/^(P|M)?(\d+)?(\d+\/\d+)?SM$/.test(up)) {
+                return { cat: 'vis', tech: `Görüş Mesafesi (Statute Miles): ${up}`, plain: `ABD/Kanada formatında kara mili (1 SM ≈ 1.6 km) cinsinden yatay görüş mesafesi.` };
+            }
+            const rvr = up.match(/^R(\d{2}[LCR]?)\/([PM]?)(\d{4})(?:V([PM]?)(\d{4}))?(FT)?([UDN])?$/);
+            if (rvr) {
+                const trendMap = { U: 'artıyor', D: 'azalıyor', N: 'değişmiyor' };
+                const unit = rvr[6] ? 'feet' : 'metre';
+                return {
+                    cat: 'vis',
+                    tech: `Pist Görüş Mesafesi (RVR) — RWY ${rvr[1]}: ${rvr[3]} ${unit}`,
+                    plain: `${rvr[1]} pisti üzerindeki cihazlarla ölçülen pist görüşü ${rvr[3]} ${unit}${rvr[7] ? ' ve görüş ' + trendMap[rvr[7]] : ''}.`
+                };
+            }
+            const cm = up.match(/^(FEW|SCT|BKN|OVC|VV)(\d{3}|\/\/\/)(CB|TCU)?$/);
+            if (cm) {
+                const cov = {
+                    FEW: ['Az Bulutlu (FEW — 1-2/8)', 'Gökyüzünün sadece çok küçük bir kısmı (sekizde 1-2’si) bulutla kaplı.'],
+                    SCT: ['Parçalı Bulutlu (SCT — 3-4/8)', 'Gökyüzünün yaklaşık yarısına yakını bulutlu, aralarda açık alanlar var.'],
+                    BKN: ['Çok Bulutlu (BKN — 5-7/8)', 'Gökyüzünün çoğu bulutla kaplıdır; havacılıkta bulut tavanı (ceiling) sayılır.'],
+                    OVC: ['Tamamen Kapalı (OVC — 8/8)', 'Gökyüzü tamamen kesintisiz bulut örtüsüyle kaplıdır (tavan oluşturur).'],
+                    VV:  ['Dikey Görüş (Vertical Visibility)', 'Yoğun sis, kar veya duman nedeniyle bulut tabanı seçilemiyor; sadece dikey görüş veriliyor.']
+                };
+                const altFt = cm[2] === '///' ? null : parseInt(cm[2], 10) * 100;
+                const altM = altFt !== null ? Math.round(altFt * 0.3048) : null;
+                const extra = cm[3] === 'CB'
+                    ? ' DİKKAT: CB (Kümülonimbus) fırtına, türbülans, dolu ve rüzgar kırılması (windshear) üreten tehlikeli buluttur!'
+                    : (cm[3] === 'TCU' ? ' TCU (Kuleleşen Kümülüs) dikey gelişimli, fırtınaya dönebilen bulut yapısıdır.' : '');
+                return {
+                    cat: 'cloud',
+                    tech: `${cov[cm[1]][0]} @ ${altFt !== null ? altFt.toLocaleString('tr-TR') + ' ft AGL' : 'Belirsiz İrtifa'}${cm[3] ? ' [' + cm[3] + ']' : ''}`,
+                    plain: `${cov[cm[1]][1]} Bulut tabanı yerden yaklaşık ${altFt !== null ? altFt.toLocaleString('tr-TR') + ' feet (' + altM + ' metre)' : 'belirsiz'} yükseklikte.${extra}`
+                };
+            }
+            const tdm = up.match(/^(M?\d{2})\/(M?\d{2})?$/);
+            if (tdm) {
+                const parseT = s => s ? (s.startsWith('M') ? -parseInt(s.slice(1), 10) : parseInt(s, 10)) : null;
+                const t = parseT(tdm[1]);
+                const d = parseT(tdm[2]);
+                const spreadNote = (t !== null && d !== null && (t - d) <= 2)
+                    ? ' Sıcaklık ile çiy noktası çok yakın (≤2°C); sis veya pus oluşma riski yüksek.'
+                    : ' Hava neme doymamış, sis oluşumu düşük olasılıklı.';
+                return {
+                    cat: 'temp',
+                    tech: `Hava Sıcaklığı: ${t}°C / Çiy Noktası: ${d !== null ? d + '°C' : '--'}`,
+                    plain: `Hava sıcaklığı ${t}°C, havadaki nemin yoğuşmaya başlayacağı çiy noktası ${d !== null ? d + '°C' : 'belirtilmemiş'}.${d !== null ? spreadNote : ''}`
+                };
+            }
+            const qm = up.match(/^Q(\d{4})$/);
+            if (qm) {
+                const hpa = parseInt(qm[1], 10);
+                return {
+                    cat: 'press',
+                    tech: `QNH Basınç: ${hpa} hPa (${(hpa * 0.02953).toFixed(2)} inHg)`,
+                    plain: `Altimetrenin doğru irtifayı göstermesi için bağlanması gereken deniz seviyesi basıncı ${hpa} hPa’dır (standart atmosfer 1013 hPa).`
+                };
+            }
+            const am = up.match(/^A(\d{4})$/);
+            if (am) {
+                const inhg = (parseInt(am[1], 10) / 100).toFixed(2);
+                const hpa = Math.round(parseFloat(inhg) / 0.02953);
+                return {
+                    cat: 'press',
+                    tech: `Altimetre Ayarı: ${inhg} inHg (≈ ${hpa} hPa)`,
+                    plain: `ABD formatında altimetre basınç ayarı ${inhg} inç cıva (yaklaşık ${hpa} hPa).`
+                };
+            }
+            const tx = up.match(/^T([XN])(M?\d{2})\/(\d{2})(\d{2})Z$/);
+            if (tx) {
+                const kind = tx[1] === 'X' ? 'En Yüksek (Maksimum)' : 'En Düşük (Minimum)';
+                const deg = tx[2].startsWith('M') ? -parseInt(tx[2].slice(1), 10) : parseInt(tx[2], 10);
+                return {
+                    cat: 'temp',
+                    tech: `Tahmini ${kind} Sıcaklık: ${deg}°C (${parseInt(tx[3],10)}. Gün ${tx[4]}:00Z)`,
+                    plain: `Tahmin süresi içinde ayın ${parseInt(tx[3],10)}. günü saat ${tx[4]}:00 UTC civarında sıcaklığın ${deg}°C olması bekleniyor.`
+                };
+            }
+            const wxDec = decodeWeatherToken(up);
+            if (wxDec) {
+                return {
+                    cat: 'wx',
+                    tech: `Hava Hadisesi: ${wxDec} (${up})`,
+                    plain: `Meydanda şu anda (veya tahmin aralığında) "${wxDec.toLowerCase()}" hava olayı gözleniyor/bekleniyor.`
+                };
+            }
+            if (up === 'RMK') {
+                return { cat: 'genel', tech: 'Remarks (Ek Gözlem Notları)', plain: 'Bu kelimeden sonraki ifadeler istasyonun ek teknik açıklamalarıdır.' };
+            }
+            if (index <= 2 && /^[A-Z]{4}$/.test(up)) {
+                const ap = getAirportByIcao(up);
+                const knownName = ap && !ap.name.endsWith('Uluslararası İstasyonu') ? ` — ${ap.name}` : '';
+                return { cat: 'station', tech: `ICAO Meydan Kodu: ${up}${knownName}`, plain: `Bu raporun ait olduğu havalimanının uluslararası 4 harfli ICAO tanımlayıcı kodudur.` };
+            }
+            return { cat: 'other', tech: `Ek / Özel Kod: ${up}`, plain: 'İstasyonun özel gözlem notu, pist durumu veya bölgesel ek kod parçası.' };
+        }
+
+        const TOKEN_CHIP_STYLES = {
+            station: 'bg-cyan-500/20 text-cyan-200 border-cyan-500/45',
+            time:    'bg-slate-800 text-slate-200 border-slate-600',
+            wind:    'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
+            vis:     'bg-sky-500/15 text-sky-300 border-sky-500/40',
+            wx:      'bg-amber-500/20 text-amber-200 border-amber-500/45',
+            cloud:   'bg-indigo-500/20 text-indigo-200 border-indigo-500/45',
+            temp:    'bg-orange-500/15 text-orange-300 border-orange-500/40',
+            press:   'bg-teal-500/15 text-teal-300 border-teal-500/40',
+            trend:   'bg-purple-500/20 text-purple-200 border-purple-500/45',
+            genel:   'bg-slate-800/80 text-slate-300 border-slate-700',
+            other:   'bg-slate-900 text-slate-400 border-slate-700'
+        };
+
+        const tokenExplorerStore = { metar: [], taf: [] };
+
+        function renderInteractiveTokens(mode, rawText) {
+            const box = document.getElementById(`${mode}-token-explorer`);
+            const chipsEl = document.getElementById(`${mode}-tokens-chips`);
+            const detailEl = document.getElementById(`${mode}-token-detail`);
+            const allListEl = document.getElementById(`${mode}-tokens-all-list`);
+            const toggleBtn = document.getElementById(`btn-${mode}-all-tokens`);
+            if (!box || !chipsEl) return;
+
+            const tokens = String(rawText || '').trim().split(/\s+/).filter(Boolean);
+            if (!tokens.length) {
+                box.classList.add('hidden');
+                return;
+            }
+
+            const explained = tokens.map((tok, idx) => ({ tok, info: explainWeatherToken(tok, idx, tokens) })).filter(x => x.info);
+            tokenExplorerStore[mode] = explained;
+
+            chipsEl.innerHTML = explained.map((item, idx) => {
+                const cls = TOKEN_CHIP_STYLES[item.info.cat] || TOKEN_CHIP_STYLES.other;
+                return `<button type="button" onclick="showSingleTokenDetail('${mode}', ${idx})" data-tok-idx="${idx}" class="px-2 py-1 rounded border font-mono text-xs font-semibold transition hover:brightness-125 cursor-pointer ${cls}">${escapeHtml(item.tok)}</button>`;
+            }).join('');
+
+            allListEl.innerHTML = explained.map(item => {
+                const cls = TOKEN_CHIP_STYLES[item.info.cat] || TOKEN_CHIP_STYLES.other;
+                return `
+                    <div class="p-2 rounded-lg bg-efb-surface/80 border border-efb-border/70 flex flex-col sm:flex-row sm:items-start gap-2 text-xs">
+                        <span class="px-2 py-0.5 rounded border font-mono font-bold shrink-0 self-start ${cls}">${escapeHtml(item.tok)}</span>
+                        <div class="space-y-0.5 leading-snug">
+                            <div class="font-mono text-cyan-300 font-semibold">${escapeHtml(item.info.tech)}</div>
+                            <div class="text-slate-300">${escapeHtml(item.info.plain)}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            detailEl.classList.add('hidden');
+            allListEl.classList.add('hidden');
+            if (toggleBtn) toggleBtn.textContent = 'Tümünü Listele';
+            box.classList.remove('hidden');
+        }
+
+        function showSingleTokenDetail(mode, idx) {
+            const item = tokenExplorerStore[mode][idx];
+            const detailEl = document.getElementById(`${mode}-token-detail`);
+            if (!item || !detailEl) return;
+
+            detailEl.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono font-bold text-sm text-white">${escapeHtml(item.tok)}</span>
+                    <button type="button" onclick="document.getElementById('${mode}-token-detail').classList.add('hidden')" class="text-[10px] font-mono text-slate-400 hover:text-white cursor-pointer">Kapat ✕</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                    <div class="bg-efb-bg/80 border border-efb-border rounded p-2">
+                        <div class="text-[10px] font-mono uppercase text-cyan-400 font-bold mb-0.5">TEKNİK ANLAM</div>
+                        <div class="text-slate-200 font-mono text-[11px] leading-relaxed">${escapeHtml(item.info.tech)}</div>
+                    </div>
+                    <div class="bg-efb-bg/80 border border-efb-border rounded p-2">
+                        <div class="text-[10px] font-mono uppercase text-emerald-400 font-bold mb-0.5">SADE TÜRKÇE (NE ANLAMA GELİYOR?)</div>
+                        <div class="text-slate-200 text-xs leading-relaxed">${escapeHtml(item.info.plain)}</div>
+                    </div>
+                </div>
+            `;
+            detailEl.classList.remove('hidden');
+        }
+
+        function toggleAllTokensList(mode) {
+            const listEl = document.getElementById(`${mode}-tokens-all-list`);
+            const btn = document.getElementById(`btn-${mode}-all-tokens`);
+            if (!listEl || !btn) return;
+            const isHidden = listEl.classList.contains('hidden');
+            if (isHidden) {
+                listEl.classList.remove('hidden');
+                btn.textContent = 'Listeyi Gizle';
+            } else {
+                listEl.classList.add('hidden');
+                btn.textContent = 'Tümünü Listele';
+            }
+        }
+
+        /**
+         * 14. FAZ 1 — EFB ARAÇLARI (ALT SEKMELER, BİRİM DÖNÜŞTÜRÜCÜ, YAKIT/TURNAROUND, SERBEST ÇEVİRİCİ)
+         */
+        function switchToolSubTab(tab) {
+            const tabs = ['units', 'fuel', 'decoder'];
+            const activeCls = 'px-3 py-1.5 rounded-md font-mono text-xs font-bold transition cursor-pointer bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
+            const idleCls = 'px-3 py-1.5 rounded-md font-mono text-xs font-bold transition cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent';
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tool-tab-${t}`);
+                const panel = document.getElementById(`tool-panel-${t}`);
+                if (!btn || !panel) return;
+                if (t === tab) {
+                    btn.className = activeCls;
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = idleCls;
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        function fmtNum(val, dec = 2) {
+            if (!isFinite(val)) return '';
+            return Number(val.toFixed(dec)).toString();
+        }
+
+        function convertUnit(group, from, rawVal) {
+            const v = parseFloat(rawVal);
+            if (rawVal === '' || isNaN(v)) return;
+
+            if (group === 'speed') {
+                const kt = from === 'kt' ? v : (from === 'kmh' ? v / 1.852 : v / 1.15078);
+                if (from !== 'kt')  document.getElementById('conv-spd-kt').value  = fmtNum(kt, 1);
+                if (from !== 'kmh') document.getElementById('conv-spd-kmh').value = fmtNum(kt * 1.852, 1);
+                if (from !== 'mph') document.getElementById('conv-spd-mph').value = fmtNum(kt * 1.15078, 1);
+            } else if (group === 'distance') {
+                const nm = from === 'nm' ? v : (from === 'km' ? v / 1.852 : v / 1.15078);
+                if (from !== 'nm') document.getElementById('conv-dist-nm').value = fmtNum(nm, 2);
+                if (from !== 'km') document.getElementById('conv-dist-km').value = fmtNum(nm * 1.852, 2);
+                if (from !== 'sm') document.getElementById('conv-dist-sm').value = fmtNum(nm * 1.15078, 2);
+            } else if (group === 'altitude') {
+                const ft = from === 'ft' ? v : v * 3.28084;
+                if (from !== 'ft') document.getElementById('conv-alt-ft').value = fmtNum(ft, 0);
+                if (from !== 'm')  document.getElementById('conv-alt-m').value  = fmtNum(ft / 3.28084, 1);
+                const fl = Math.max(0, Math.round(ft / 100));
+                document.getElementById('conv-alt-fl').innerHTML = `Uçuş Seviyesi: <span class="text-amber-300 font-bold">FL${String(fl).padStart(3, '0')}</span>`;
+            } else if (group === 'pressure') {
+                const hpa = from === 'hpa' ? v : v / 0.02953;
+                if (from !== 'hpa')  document.getElementById('conv-press-hpa').value  = fmtNum(hpa, 1);
+                if (from !== 'inhg') document.getElementById('conv-press-inhg').value = fmtNum(hpa * 0.02953, 2);
+            } else if (group === 'temp') {
+                const c = from === 'c' ? v : (v - 32) * 5 / 9;
+                if (from !== 'c') document.getElementById('conv-temp-c').value = fmtNum(c, 1);
+                if (from !== 'f') document.getElementById('conv-temp-f').value = fmtNum((c * 9 / 5) + 32, 1);
+            } else if (group === 'weight') {
+                const kg = from === 'kg' ? v : v / 2.20462;
+                if (from !== 'kg')  document.getElementById('conv-wt-kg').value  = fmtNum(kg, 1);
+                if (from !== 'lbs') document.getElementById('conv-wt-lbs').value = fmtNum(kg * 2.20462, 1);
+            }
+        }
+
+        // Turnaround Hesaplayıcı
+        function setTurnaroundNowUtc() {
+            const now = new Date();
+            document.getElementById('ta-ata-input').value = `${pad2(now.getUTCHours())}:${pad2(now.getUTCMinutes())}`;
+            calculateTurnaround();
+        }
+
+        function setTurnaroundPreset(mins) {
+            document.getElementById('ta-duration-input').value = mins;
+            calculateTurnaround();
+        }
+
+        function addMinutesHHMM(baseH, baseM, addMin) {
+            const total = (baseH * 60 + baseM + addMin + 1440) % 1440;
+            return `${pad2(Math.floor(total / 60))}:${pad2(total % 60)}`;
+        }
+
+        function calculateTurnaround() {
+            const ataVal = document.getElementById('ta-ata-input').value || '12:00';
+            const dur = Math.max(20, Math.min(360, parseInt(document.getElementById('ta-duration-input').value, 10) || 45));
+            const [h, m] = ataVal.split(':').map(n => parseInt(n, 10) || 0);
+
+            const etdStr = addMinutesHHMM(h, m, dur);
+            document.getElementById('ta-etd-time').textContent = `${etdStr}Z`;
+            document.getElementById('ta-etd-note').textContent = `ATA ${ataVal}Z + ${dur} dakika yer süresi`;
+
+            const deboardStart = 2;
+            const serviceStart = Math.max(6, Math.round(dur * 0.22));
+            const boardingStart = Math.max(serviceStart + 6, Math.round(dur * 0.48));
+            const gateClose = Math.max(boardingStart + 5, dur - 5);
+
+            const steps = [
+                { t: 0,             label: 'Blok (On-Block), Takoz & Köprü/Merdiven', tag: 'T+00', color: 'text-cyan-300 border-cyan-500/40' },
+                { t: deboardStart,  label: 'Yolcu İndirme & Bagaj Boşaltma',           tag: `T+${pad2(deboardStart)}`, color: 'text-slate-200 border-efb-border' },
+                { t: serviceStart,  label: 'Kabin Temizliği, İkram (Catering) & Yakıt', tag: `T+${pad2(serviceStart)}`, color: 'text-amber-300 border-amber-500/35' },
+                { t: boardingStart, label: 'Yolcu Alımı (Boarding) & Bagaj Yükleme',   tag: `T+${pad2(boardingStart)}`, color: 'text-sky-300 border-sky-500/35' },
+                { t: gateClose,     label: 'Kapı Kapanışı, Loadsheet & Pushback Hazırlık', tag: 'T-05', color: 'text-purple-300 border-purple-500/40' },
+                { t: dur,           label: 'Blok Kalkış (Off-Block / Pushback)',       tag: `T+${dur}`, color: 'text-emerald-300 border-emerald-500/50' }
+            ];
+
+            document.getElementById('ta-timeline-list').innerHTML = steps.map(s => `
+                <div class="flex items-center justify-between gap-2 bg-efb-bg border rounded-lg px-3 py-2 ${s.color}">
+                    <div class="flex items-center gap-2.5">
+                        <span class="px-1.5 py-0.5 rounded bg-efb-surface text-[10px] font-bold">${s.tag}</span>
+                        <span class="text-slate-200">${s.label}</span>
+                    </div>
+                    <span class="font-bold tabular-nums shrink-0">${addMinutesHHMM(h, m, s.t)}Z</span>
+                </div>
+            `).join('');
+        }
+
+        // Yakıt Çevirici & Blok Yakıt
+        function getFuelDensity() {
+            const d = parseFloat(document.getElementById('fuel-density').value);
+            return (!isNaN(d) && d > 0.5 && d < 1.2) ? d : 0.80;
+        }
+
+        function convertFuelUnit(from, rawVal) {
+            const v = parseFloat(rawVal);
+            if (rawVal === '' || isNaN(v)) return;
+            const dens = getFuelDensity();
+            let kg = v;
+            if (from === 'lbs') kg = v / 2.20462;
+            else if (from === 'l') kg = v * dens;
+            else if (from === 'usg') kg = v * 3.78541 * dens;
+
+            const liters = kg / dens;
+            if (from !== 'kg')  document.getElementById('fuel-conv-kg').value  = fmtNum(kg, 0);
+            if (from !== 'lbs') document.getElementById('fuel-conv-lbs').value = fmtNum(kg * 2.20462, 0);
+            if (from !== 'l')   document.getElementById('fuel-conv-l').value   = fmtNum(liters, 0);
+            if (from !== 'usg') document.getElementById('fuel-conv-usg').value = fmtNum(liters / 3.78541, 0);
+        }
+
+        function recalcFuelDensity() {
+            const kgVal = document.getElementById('fuel-conv-kg').value;
+            if (kgVal) convertFuelUnit('kg', kgVal);
+            calculateBlockFuel(false);
+        }
+
+        function calculateBlockFuel(autoCont = false) {
+            const trip = parseFloat(document.getElementById('bf-trip').value) || 0;
+            if (autoCont) {
+                document.getElementById('bf-cont').value = Math.round(trip * 0.05);
+            }
+            const cont = parseFloat(document.getElementById('bf-cont').value) || 0;
+            const altn = parseFloat(document.getElementById('bf-altn').value) || 0;
+            const finres = parseFloat(document.getElementById('bf-finres').value) || 0;
+            const extra = parseFloat(document.getElementById('bf-extra').value) || 0;
+            const taxi = parseFloat(document.getElementById('bf-taxi').value) || 0;
+
+            const takeoff = trip + cont + altn + finres + extra;
+            const block = takeoff + taxi;
+            const dens = getFuelDensity();
+            const liters = Math.round(block / dens);
+            const lbs = Math.round(block * 2.20462);
+
+            document.getElementById('bf-total-kg').textContent = `${block.toLocaleString('tr-TR')} kg`;
+            document.getElementById('bf-total-liters').textContent = `≈ ${liters.toLocaleString('tr-TR')} L • ${lbs.toLocaleString('tr-TR')} lbs`;
+            document.getElementById('bf-sub-totals').textContent = `Takeoff Fuel: ${takeoff.toLocaleString('tr-TR')} kg • Min. Reserve (Altn+FinRes): ${(altn + finres).toLocaleString('tr-TR')} kg`;
+        }
+
+        function resetBlockFuel() {
+            ['bf-trip', 'bf-cont', 'bf-altn', 'bf-finres', 'bf-extra', 'bf-taxi'].forEach(id => {
+                document.getElementById(id).value = 0;
+            });
+            calculateBlockFuel(false);
+        }
+
+        // Serbest METAR / TAF Çevirici
+        function loadFreeDecoderSample(kind) {
+            const ta = document.getElementById('free-wx-input');
+            if (kind === 'metar') {
+                ta.value = 'LTFM 141820Z 25018G28KT 220V290 4000 -SHRA FEW015 BKN025CB 14/12 Q1009 NOSIG';
+            } else {
+                ta.value = 'TAF LTBJ 141700Z 1418/1518 34014KT 9999 SCT030 TEMPO 1420/1502 3000 TSRA BKN018CB BECMG 1504/1506 02008KT CAVOK';
+            }
+            runFreeWxDecoder();
+        }
+
+        function runFreeWxDecoder() {
+            const raw = (document.getElementById('free-wx-input').value || '').trim();
+            const out = document.getElementById('free-wx-output');
+            if (!raw) {
+                out.innerHTML = `<div class="text-center py-6 font-mono text-xs text-slate-500">Yukarıya bir METAR veya TAF kodu yapıştırın ya da hazır örneklerden birine tıklayın.</div>`;
+                return;
+            }
+            const tokens = raw.split(/\s+/).filter(Boolean);
+            const items = tokens.map((tok, i) => ({ tok, info: explainWeatherToken(tok, i, tokens) })).filter(x => x.info);
+
+            out.innerHTML = `
+                <div class="flex items-center justify-between pb-2 border-b border-efb-border">
+                    <span class="font-mono text-xs font-bold text-cyan-300">PARÇA PARÇA ÇÖZÜM (${items.length} Kod Parçası)</span>
+                </div>
+                <div class="space-y-2 pt-1">
+                    ${items.map(it => {
+                        const cls = TOKEN_CHIP_STYLES[it.info.cat] || TOKEN_CHIP_STYLES.other;
+                        return `
+                            <div class="p-3 rounded-lg bg-efb-bg border border-efb-border/90 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-start">
+                                <div class="md:col-span-2">
+                                    <span class="inline-block px-2.5 py-1 rounded border font-mono text-xs font-bold ${cls}">${escapeHtml(it.tok)}</span>
+                                </div>
+                                <div class="md:col-span-4">
+                                    <div class="text-[10px] font-mono uppercase text-cyan-400 font-bold">TEKNİK ANLAM</div>
+                                    <div class="font-mono text-xs text-slate-200 mt-0.5">${escapeHtml(it.info.tech)}</div>
+                                </div>
+                                <div class="md:col-span-6">
+                                    <div class="text-[10px] font-mono uppercase text-emerald-400 font-bold">SADE TÜRKÇE</div>
+                                    <div class="text-xs text-slate-300 mt-0.5 leading-relaxed">${escapeHtml(it.info.plain)}</div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        /**
+         * 15. FAZ 1 — IATA UÇUŞ GECİKME (DELAY) KODLARI REHBERİ (00-99)
+         */
+        const DELAY_CATEGORIES = [
+            { id: 'ALL',  label: 'Tümü' },
+            { id: 'PAX',  label: '11-19 Yolcu/Bagaj' },
+            { id: 'CGO',  label: '21-29 Kargo/Posta' },
+            { id: 'RAMP', label: '31-39 Yer/Ramp' },
+            { id: 'TECH', label: '41-46 Teknik' },
+            { id: 'DMG',  label: '51-58 Hasar/Sistem' },
+            { id: 'OPS',  label: '61-69 Operasyon/Ekip' },
+            { id: 'WX',   label: '71-77 Hava Durumu' },
+            { id: 'ATC',  label: '81-89 ATC/Slot/Meydan' },
+            { id: 'REAC', label: '91-99 Reaksiyoner/Diğer' }
+        ];
+
+        const IATA_DELAY_CODES = [
+            // 11-19 Yolcu & Bagaj
+            { code: '11', alpha: 'PD', cat: 'PAX', title: 'Geç Check-in', desc: 'Kapanış saatinden sonra yolcu kabulü yapılması nedeniyle oluşan gecikme.' },
+            { code: '12', alpha: 'PL', cat: 'PAX', title: 'Geç Check-in (Kuyruk / Yoğunluk)', desc: 'Check-in kontuarındaki aşırı yoğunluk kaynaklı gecikme.' },
+            { code: '13', alpha: 'PE', cat: 'PAX', title: 'Check-in Hatası', desc: 'Yolcu veya bagaj check-in işlemlerinde yapılan belge/kayıt hatası.' },
+            { code: '14', alpha: 'PO', cat: 'PAX', title: 'Fazla Satış (Oversale / Overbooking)', desc: 'Kapasite üstü bilet satışı nedeniyle yolcu yerleştirme/indirme süreci.' },
+            { code: '15', alpha: 'PH', cat: 'PAX', title: 'Biniş (Boarding) & Kayıp Yolcu', desc: 'Yolcu sayım uyumsuzluğu, kapıda geç kalan veya aranan yolcu (no-show bagaj indirme dahil).' },
+            { code: '16', alpha: 'PS', cat: 'PAX', title: 'Ticari / VIP / Basın İşlemleri', desc: 'VIP yolcu, özel ticari talep veya yolcu konforu kaynaklı bekleme.' },
+            { code: '17', alpha: 'PC', cat: 'PAX', title: 'Özel Yolcu İkramı / Yemek Siparişi', desc: 'Yolcu özel yemek talebi veya geç ikram bildirimi kaynaklı gecikme.' },
+            { code: '18', alpha: 'PB', cat: 'PAX', title: 'Bagaj İşleme & Ayrıştırma', desc: 'Bagaj taşıma, güvenlik taraması veya ayırma sürecindeki aksaklık.' },
+            { code: '19', alpha: 'PW', cat: 'PAX', title: 'Hareket Kısıtlı Yolcu (PRM / WCHR)', desc: 'Tekerlekli sandalye veya ambulift ile yolcu biniş/iniş süreci.' },
+
+            // 21-29 Kargo & Posta
+            { code: '21', alpha: 'CD', cat: 'CGO', title: 'Kargo Dokümantasyonu', desc: 'Kargo belgelerindeki eksiklik veya gümrük/evrak hataları.' },
+            { code: '22', alpha: 'CP', cat: 'CGO', title: 'Geç Kargo Konumlandırma', desc: 'Kargonun uçağa geç getirilmesi.' },
+            { code: '23', alpha: 'CC', cat: 'CGO', title: 'Geç Kargo Kabulü', desc: 'Kabul saatinden sonra kargo alınması.' },
+            { code: '24', alpha: 'CI', cat: 'CGO', title: 'Yetersiz Paketleme / Özel Kargo', desc: 'Tehlikeli madde (DG) veya özel kargo ambalaj sorunları.' },
+            { code: '26', alpha: 'CO', cat: 'CGO', title: 'Kargo Yükleme Hazırlığı', desc: 'ULD/konteyner hazırlama ve depodan sevk gecikmesi.' },
+            { code: '27', alpha: 'CU', cat: 'CGO', title: 'Posta Dokümantasyon / Paketleme', desc: 'Posta gönderilerindeki evrak veya paketleme gecikmesi.' },
+
+            // 31-39 Uçak & Ramp / Yer Hizmetleri
+            { code: '31', alpha: 'GD', cat: 'RAMP', title: 'Uçak Dokümantasyonu & Loadsheet', desc: 'Ağırlık ve denge (Weight & Balance) hesaplaması, loadsheet veya manifesto gecikmesi.' },
+            { code: '32', alpha: 'GL', cat: 'RAMP', title: 'Yükleme / Boşaltma (Loading)', desc: 'Bagaj veya kargonun ambarlara yüklenip boşaltılmasında yavaşlık veya ekipman eksikliği.' },
+            { code: '33', alpha: 'GE', cat: 'RAMP', title: 'Yükleme Ekipmanı Eksikliği/Arızası', desc: 'Konveyör, high-loader veya yer destek ekipmanı (GSE) yetersizliği.' },
+            { code: '34', alpha: 'GS', cat: 'RAMP', title: 'Yer Hizmet Ekipmanı (GPU/ASU/Merdiven)', desc: 'Yolcu merdiveni, körük, harici güç (GPU) veya klima ünitesi gecikmesi.' },
+            { code: '35', alpha: 'GC', cat: 'RAMP', title: 'Uçak Kabin Temizliği', desc: 'Kabin temizlik ekibinin geç gelmesi veya temizliğin uzaması.' },
+            { code: '36', alpha: 'GF', cat: 'RAMP', title: 'Yakıt İkmali / Boşaltma (Fuelling)', desc: 'Yakıt tankerinin geç gelmesi, yakıt alımının uzaması veya yakıt boşaltma (defuelling).' },
+            { code: '37', alpha: 'GB', cat: 'RAMP', title: 'İkram (Catering) Yükleme', desc: 'Catering aracının geç gelmesi veya galley yüklemesinin uzaması.' },
+            { code: '38', alpha: 'GU', cat: 'RAMP', title: 'ULD / Konteyner Eksikliği', desc: 'Yükleme için gerekli konteyner veya palet bulunamaması.' },
+            { code: '39', alpha: 'GT', cat: 'RAMP', title: 'Teknik Ekipman (Pushback / Towbar)', desc: 'Pushback traktörü, towbar veya su/tuvalet servis aracının gecikmesi.' },
+
+            // 41-46 Teknik & Uçak Arızası
+            { code: '41', alpha: 'TD', cat: 'TECH', title: 'Uçak Teknik Arızası (Aircraft Defect)', desc: 'Uçakta tespit edilen mekanik, aviyonik veya sistem arızası ve MEL değerlendirmesi.' },
+            { code: '42', alpha: 'TM', cat: 'TECH', title: 'Planlı Bakım Uzaması', desc: 'Rutin bakımın planlanan saatten geç tamamlanması.' },
+            { code: '43', alpha: 'TN', cat: 'TECH', title: 'Plansız Bakım / Özel Kontrol', desc: 'Beklenmedik teknik kontrol, yıldırım/kuş çarpması sonrası inceleme.' },
+            { code: '44', alpha: 'TS', cat: 'TECH', title: 'Yedek Parça Eksikliği', desc: 'Arıza giderimi için gerekli yedek parçanın temin edilmesinin beklenmesi.' },
+            { code: '45', alpha: 'TA', cat: 'TECH', title: 'AOG Yedek Parça Beklenmesi', desc: 'Başka istasyondan uçakla taşınacak acil (AOG) parça beklenmesi.' },
+            { code: '46', alpha: 'TC', cat: 'TECH', title: 'Teknik Nedenle Uçak Değişikliği', desc: 'Arıza sebebiyle operasyonun başka bir uçağa (tail swap) aktarılması.' },
+
+            // 51-58 Hasar & Otomasyon
+            { code: '51', alpha: 'DF', cat: 'DMG', title: 'Uçuş Sırasında Hasar', desc: 'Kuş çarpması, yıldırım düşmesi, dolu hasarı veya ağır iniş incelemesi.' },
+            { code: '52', alpha: 'DG', cat: 'DMG', title: 'Yer Operasyon Hasarı', desc: 'Ramp araçlarının (merdiven, catering, bagaj aracı vb.) uçağa çarpması.' },
+            { code: '55', alpha: 'ED', cat: 'DMG', title: 'Kalkış Kontrol Sistemi (DCS) Arızası', desc: 'Check-in veya boarding bilgisayar sistemlerinin çökmesi.' },
+            { code: '56', alpha: 'EC', cat: 'DMG', title: 'Kargo Hazırlama Sistem Arızası', desc: 'Kargo/yükleme yazılımı arızası.' },
+            { code: '57', alpha: 'EF', cat: 'DMG', title: 'Uçuş Planlama Sistemi Arızası', desc: 'Dispatch veya uçuş planı (OFP) üretim sisteminde kesinti.' },
+
+            // 61-69 Uçuş Operasyon & Mürettebat
+            { code: '61', alpha: 'FP', cat: 'OPS', title: 'Uçuş Planı (Flight Plan) Değişikliği', desc: 'Rota değişikliği, yeni uçuş planı dosyalanması veya yakıt yeniden hesaplaması.' },
+            { code: '62', alpha: 'FF', cat: 'OPS', title: 'Operasyonel Gereklilikler', desc: 'Yakıt, yük veya performans sınırlamaları nedeniyle operasyonel düzenleme.' },
+            { code: '63', alpha: 'FT', cat: 'OPS', title: 'Geç Mürettebat Binişi / Hazırlık', desc: 'Kokpit veya kabin ekibinin uçağa geç intikali ya da brifing uzaması.' },
+            { code: '64', alpha: 'FS', cat: 'OPS', title: 'Kokpit Ekibi Eksikliği (Flight Deck Crew)', desc: 'Pilot hastalık, dinlenme süresi (FTL) sınırı veya yedek ekip çağrılması.' },
+            { code: '65', alpha: 'FR', cat: 'OPS', title: 'Kokpit Ekibi Özel İsteği', desc: 'Kaptan pilotun operasyonel kontrol veya ek inceleme talebi.' },
+            { code: '66', alpha: 'FL', cat: 'OPS', title: 'Kabin Ekibi Eksikliği (Cabin Crew)', desc: 'Kabin memuru eksikliği, FTL sınırı veya nöbetçi ekip beklenmesi.' },
+            { code: '67', alpha: 'FC', cat: 'OPS', title: 'Kabin Ekibi Özel İsteği / Hazırlığı', desc: 'Kabin güvenliği veya acil durum teçhizatı kontrolü.' },
+            { code: '68', alpha: 'FA', cat: 'OPS', title: 'Kaptan Pilotun Güvenlik Talebi', desc: 'Olağanüstü durum veya güvenlik prosedürü kaynaklı ek kontrol.' },
+            { code: '69', alpha: 'FB', cat: 'OPS', title: 'Kaptan Pilotun Güvenlik Dışı Talebi', desc: 'Güvenlik kapsamı dışındaki özel kaptan talebi.' },
+
+            // 71-77 Hava Durumu
+            { code: '71', alpha: 'WO', cat: 'WX', title: 'Kalkış Meydanı Hava Durumu', desc: 'Kalkış meydanında limit altı görüş, sis, fırtına veya rüzgar limiti aşımı.' },
+            { code: '72', alpha: 'WT', cat: 'WX', title: 'Varış Meydanı Hava Durumu', desc: 'Varış meydanındaki elverişsiz hava şartları nedeniyle bekletme.' },
+            { code: '73', alpha: 'WR', cat: 'WX', title: 'Rota Boyu / Yedek Meydan Havası', desc: 'Rota üzerindeki şiddetli hava veya yedek (alternate) meydan limitleri.' },
+            { code: '75', alpha: 'WI', cat: 'WX', title: 'Buz Giderme (De-Icing / Anti-Icing)', desc: 'Kış şartlarında uçağın kanat ve gövdesinin de-icing sıvısıyla temizlenmesi.' },
+            { code: '76', alpha: 'WS', cat: 'WX', title: 'Kar / Buz / Su Temizliği (Meydan)', desc: 'Pist veya taksi yollarının kar/buz temizliği için geçici kapatılması.' },
+            { code: '77', alpha: 'WG', cat: 'WX', title: 'Yer Operasyonunu Engelleyen Hava', desc: 'Şiddetli fırtına, yıldırım (red alert) nedeniyle ramp faaliyetlerinin durması.' },
+
+            // 81-89 ATC, Slot & Havalimanı
+            { code: '81', alpha: 'AT', cat: 'ATC', title: 'ATC — Rota Trafik Talebi / Slot (CTOT)', desc: 'Hava sahası yoğunluğu nedeniyle Eurocontrol/ATC tarafından verilen slot (CTOT) gecikmesi.' },
+            { code: '82', alpha: 'AX', cat: 'ATC', title: 'ATC — Personel veya Ekipman Sorunu', desc: 'Hava trafik kontrol merkezi grevi, personel eksikliği veya radar arızası.' },
+            { code: '83', alpha: 'AE', cat: 'ATC', title: 'ATC — Varış Meydanı Kısıtlaması', desc: 'Varış meydanındaki trafik yoğunluğu veya pist kapasitesi nedeniyle slot.' },
+            { code: '84', alpha: 'AW', cat: 'ATC', title: 'ATC — Hava Durumu Kaynaklı Slot', desc: 'Varış veya rota üzerindeki kötü hava nedeniyle ATC akış kısıtlaması.' },
+            { code: '85', alpha: 'AS', cat: 'ATC', title: 'Zorunlu Güvenlik Araması', desc: 'Ek güvenlik taraması, şüpheli paket veya güvenlik tehdidi incelemesi.' },
+            { code: '86', alpha: 'AG', cat: 'ATC', title: 'Pasaport, Gümrük & Sağlık Kontrolü', desc: 'Resmi makamların pasaport/vize veya gümrük prosedürlerinin uzaması.' },
+            { code: '87', alpha: 'AF', cat: 'ATC', title: 'Havalimanı Tesis & Park Yeri Sorunu', desc: 'Körük, park pozisyonu, pist bakım veya terminal altyapı kısıtlamaları.' },
+            { code: '88', alpha: 'AD', cat: 'ATC', title: 'Varış Meydanı Kısıtlamaları', desc: 'Varış meydanında gece uçuş yasağı (curfew) veya pist kapanışı.' },
+            { code: '89', alpha: 'AM', cat: 'ATC', title: 'Kalkış Meydanı Kısıtlamaları', desc: 'Kalkış meydanında taksi yoğunluğu, pist değişikliği veya apron trafiği.' },
+
+            // 91-99 Reaksiyoner & Diğer
+            { code: '91', alpha: 'RL', cat: 'REAC', title: 'Bağlantılı Yolcu / Bagaj Beklenmesi', desc: 'Önceki uçuşu geciken transfer yolcularının veya bagajlarının beklenmesi.' },
+            { code: '92', alpha: 'RT', cat: 'REAC', title: 'Transit Check-in / Aktarma İşlemleri', desc: 'Aktarmalı seferde yer operasyonlarının uzaması.' },
+            { code: '93', alpha: 'RA', cat: 'REAC', title: 'Uçak Rotasyonu (Late Inbound Aircraft)', desc: 'Uçağın bir önceki seferinden geç gelmesi nedeniyle oluşan zincirleme gecikme.' },
+            { code: '94', alpha: 'RS', cat: 'REAC', title: 'Kabin Ekibi Rotasyonu', desc: 'Kabin ekibinin önceki uçuşunun gecikmesi.' },
+            { code: '95', alpha: 'RC', cat: 'REAC', title: 'Kokpit Ekibi Rotasyonu', desc: 'Kokpit ekibinin önceki uçuşunun gecikmesi.' },
+            { code: '96', alpha: 'RO', cat: 'REAC', title: 'Operasyon Kontrolü (OCC) Kararı', desc: 'Havayolu operasyon merkezinin tarife veya rota düzenleme kararı.' },
+            { code: '97', alpha: 'MI', cat: 'REAC', title: 'Endüstriyel Eylem (Havayolu İçi)', desc: 'Havayolu bünyesindeki grev veya iş yavaşlatma eylemi.' },
+            { code: '98', alpha: 'MO', cat: 'REAC', title: 'Endüstriyel Eylem (Dış Kurum)', desc: 'Havalimanı, yakıt veya yer hizmetleri sendika eylemleri.' },
+            { code: '99', alpha: 'MX', cat: 'REAC', title: 'Diğer (Sınıflandırılmamış)', desc: 'Standart kodlara girmeyen diğer istisnai gecikme nedenleri.' }
+        ];
+
+        let activeDelayCategory = 'ALL';
+
+        function setDelayCategory(catId) {
+            activeDelayCategory = catId;
+            renderDelayCategoryButtons();
+            renderDelayCodes();
+        }
+
+        function renderDelayCategoryButtons() {
+            const box = document.getElementById('delay-cat-filters');
+            if (!box) return;
+            box.innerHTML = DELAY_CATEGORIES.map(c => {
+                const isAct = c.id === activeDelayCategory;
+                const cls = isAct
+                    ? 'px-2.5 py-1.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/50 font-bold cursor-pointer'
+                    : 'px-2.5 py-1.5 rounded-md bg-efb-bg hover:bg-efb-surface text-slate-400 hover:text-slate-200 border border-efb-border cursor-pointer';
+                return `<button type="button" onclick="setDelayCategory('${c.id}')" class="${cls}">${c.label}</button>`;
+            }).join('');
+        }
+
+        function renderDelayCodes() {
+            const q = normalizeTurkish((document.getElementById('delay-search-input')?.value || '').trim());
+            const grid = document.getElementById('delay-codes-grid');
+            const badge = document.getElementById('delay-count-badge');
+            if (!grid) return;
+
+            const catColors = {
+                PAX:  'bg-sky-500/15 text-sky-300 border-sky-500/40',
+                CGO:  'bg-indigo-500/15 text-indigo-300 border-indigo-500/40',
+                RAMP: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40',
+                TECH: 'bg-red-500/15 text-red-300 border-red-500/40',
+                DMG:  'bg-rose-500/15 text-rose-300 border-rose-500/40',
+                OPS:  'bg-purple-500/15 text-purple-300 border-purple-500/40',
+                WX:   'bg-blue-500/15 text-blue-300 border-blue-500/40',
+                ATC:  'bg-amber-500/15 text-amber-300 border-amber-500/40',
+                REAC: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
+            };
+
+            const filtered = IATA_DELAY_CODES.filter(item => {
+                if (activeDelayCategory !== 'ALL' && item.cat !== activeDelayCategory) return false;
+                if (!q) return true;
+                const hay = normalizeTurkish(`${item.code} ${item.alpha} ${item.title} ${item.desc} ${item.cat}`);
+                return hay.includes(q);
+            });
+
+            if (badge) badge.textContent = `${filtered.length} / ${IATA_DELAY_CODES.length} Kod`;
+
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full bg-efb-card border border-efb-border rounded-xl p-8 text-center font-mono text-xs text-slate-500">Aramanızla eşleşen IATA gecikme kodu bulunamadı.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-efb-card border border-efb-border hover:border-amber-500/40 rounded-xl p-4 shadow-md transition flex flex-col justify-between gap-2">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md border font-mono text-sm font-bold ${catColors[item.cat] || 'bg-efb-bg text-slate-200 border-efb-border'}">${item.code}</span>
+                                <span class="font-mono text-xs text-slate-400 font-semibold">${item.alpha}</span>
+                            </div>
+                            <span class="font-mono text-[10px] uppercase text-slate-500">${item.cat}</span>
+                        </div>
+                        <h3 class="text-sm font-semibold text-slate-100">${escapeHtml(item.title)}</h3>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">${escapeHtml(item.desc)}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function initPhase1Modules() {
+            // Birim dönüştürücü başlangıç değerleri
+            convertUnit('speed', 'kt', 250);
+            document.getElementById('conv-spd-kt').value = '250';
+            convertUnit('distance', 'nm', 100);
+            document.getElementById('conv-dist-nm').value = '100';
+            convertUnit('altitude', 'ft', 10000);
+            document.getElementById('conv-alt-ft').value = '10000';
+            convertUnit('pressure', 'hpa', 1013.25);
+            document.getElementById('conv-press-hpa').value = '1013.25';
+            convertUnit('temp', 'c', 15);
+            document.getElementById('conv-temp-c').value = '15';
+            convertUnit('weight', 'kg', 1000);
+            document.getElementById('conv-wt-kg').value = '1000';
+
+            // Yakıt & Turnaround başlangıç değerleri
+            setTurnaroundNowUtc();
+            convertFuelUnit('kg', 8000);
+            calculateBlockFuel(false);
+
+            // Delay Kodları rehberi
+            renderDelayCategoryButtons();
+            renderDelayCodes();
+        }
+
+        /**
+         * 16. BAŞLATMA (BOOT)
          */
         window.addEventListener('DOMContentLoaded', () => {
             initCompassTicks();
             setupSearchEvents();
             setupCompareSearchEvents();
             loadFavorites();
+            initPhase1Modules();
             updateClocks();
             setInterval(updateClocks, 1000);
 
