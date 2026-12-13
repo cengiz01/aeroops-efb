@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AeroOps // EFB v2.2 — Havacılık Operasyon, METAR &amp; TAF Analiz Paneli</title>
-    <meta name="description" content="AeroOps EFB: Dünya genelindeki havalimanları için canlı METAR ve TAF çözücü, Türkçe hava durumu özeti, interaktif SVG rüzgar pusulası ve pist crosswind analiz paneli.">
-    <meta name="keywords" content="METAR, TAF, havacılık, EFB, crosswind, yan rüzgar, pist pusulası, havalimanı hava durumu, LTBJ, LTFM">
-    <meta property="og:title" content="AeroOps // EFB — Havacılık Operasyon, METAR &amp; TAF Analiz Paneli">
-    <meta property="og:description" content="Canlı METAR/TAF çözümleyici, rüzgara göre en uygun pist seçimi ve interaktif crosswind pusulası.">
+    <title>AeroOps // EFB v3.0 — Havacılık Operasyon, METAR/TAF &amp; Rota Brifingi Paneli</title>
+    <meta name="description" content="AeroOps EFB: Dünya genelindeki havalimanları için canlı METAR ve TAF çözücü, kalkış-varış rota brifingi, interaktif SVG rüzgar pusulası ve pist crosswind analiz paneli.">
+    <meta name="keywords" content="METAR, TAF, havacılık, EFB, crosswind, yan rüzgar, pist pusulası, rota brifingi, LTBJ, LTFM">
+    <meta property="og:title" content="AeroOps // EFB v3.0 — Havacılık Operasyon &amp; METAR/TAF Analiz Paneli">
+    <meta property="og:description" content="Canlı METAR/TAF çözümleyici, kalkış-varış rota brifingi ve interaktif crosswind pusulası.">
     <meta property="og:type" content="website">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2306b6d4' stroke-width='2.5' stroke-dasharray='5 5' opacity='0.5'/%3E%3Cpath d='M32 14l4 12 12 4-12 3-4 13-4-13-12-3 12-4z' fill='%2306b6d4'/%3E%3C/svg%3E">
 
@@ -50,51 +50,24 @@
             color: #e2e8f0;
             background-image: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.08) 0%, transparent 55%);
         }
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #070b14;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1e2d45;
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #334155;
-        }
-        .tabular-nums {
-            font-variant-numeric: tabular-nums;
-        }
-        .efb-glow {
-            box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
-        }
-        .pulse-dot {
-            animation: pulse-ring 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        }
-        @keyframes pulse-ring {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.35; }
-        }
-        .alarm-pulse {
-            animation: alarm-glow 2s ease-in-out infinite;
-        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #070b14; }
+        ::-webkit-scrollbar-thumb { background: #1e2d45; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        .efb-glow { box-shadow: 0 0 20px rgba(6, 182, 212, 0.15); }
+        .pulse-dot { animation: pulse-ring 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse-ring { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+        .alarm-pulse { animation: alarm-glow 2s ease-in-out infinite; }
         @keyframes alarm-glow {
             0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.18); }
             50% { box-shadow: 0 0 18px 2px rgba(239, 68, 68, 0.28); }
         }
-        /* Hızlı ve akıcı pusula dönüşü */
         #compass-runway-group, #compass-wind-group {
             transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
         }
-        .compass-recip-btn:hover rect {
-            fill: #1e293b;
-            stroke: #06b6d4;
-        }
-        .compass-recip-btn:hover text {
-            fill: #22d3ee;
-        }
+        .compass-recip-btn:hover rect { fill: #1e293b; stroke: #06b6d4; }
+        .compass-recip-btn:hover text { fill: #22d3ee; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
@@ -104,45 +77,73 @@
 
     <!-- 1. ÜST BAR (HEADER) -->
     <header class="sticky top-0 z-40 bg-[#070b14]/95 backdrop-blur-md border-b border-efb-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
             <!-- Sol: Logo ve Başlık -->
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 efb-glow shrink-0">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="9" class="opacity-30" stroke-dasharray="3 3"/>
-                        <path d="M12 3v3M12 18v3M3 12h3M18 12h3" class="opacity-40"/>
-                        <path d="M12 7l1.5 4.5 4.5 1.5-4.5 1-1.5 3.5-1.5-3.5-4.5-1 4.5-1.5L12 7z" fill="currentColor" class="text-cyan-400"/>
-                    </svg>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="font-mono font-bold text-lg sm:text-xl tracking-wider text-slate-100">
-                            AeroOps <span class="text-cyan-400">//</span> EFB
-                        </h1>
-                        <span class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-widest rounded bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
-                            v2.2
-                        </span>
+            <div class="flex items-center justify-between w-full lg:w-auto gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 efb-glow shrink-0">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9" class="opacity-30" stroke-dasharray="3 3"/>
+                            <path d="M12 3v3M12 18v3M3 12h3M18 12h3" class="opacity-40"/>
+                            <path d="M12 7l1.5 4.5 4.5 1.5-4.5 1-1.5 3.5-1.5-3.5-4.5-1 4.5-1.5L12 7z" fill="currentColor" class="text-cyan-400"/>
+                        </svg>
                     </div>
-                    <p class="text-xs text-slate-400 flex items-center gap-1.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span>
-                        Havacılık Operasyon, METAR &amp; TAF Analiz Paneli
-                    </p>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="font-mono font-bold text-lg sm:text-xl tracking-wider text-slate-100">
+                                AeroOps <span class="text-cyan-400">//</span> EFB
+                            </h1>
+                            <span class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-widest rounded bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+                                v3.0
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span>
+                            Havacılık Operasyon, METAR/TAF &amp; Rota Brifingi Paneli
+                        </p>
+                    </div>
                 </div>
             </div>
 
+            <!-- Orta: Ana Görünüm Geçiş Sekmeleri (Meydan Analizi / Rota Brifingi) -->
+            <nav class="flex items-center gap-1.5 bg-efb-card p-1 rounded-xl border border-efb-border w-full lg:w-auto justify-center">
+                <button
+                    id="nav-view-airport"
+                    type="button"
+                    onclick="switchMainView('airport')"
+                    class="flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-mono text-xs font-bold tracking-wider transition cursor-pointer bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
+                >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                    </svg>
+                    <span>MEYDAN ANALİZİ</span>
+                </button>
+                <button
+                    id="nav-view-compare"
+                    type="button"
+                    onclick="switchMainView('compare')"
+                    class="flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-mono text-xs font-bold tracking-wider transition cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent"
+                >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                    </svg>
+                    <span>ROTA BRİFİNGİ (DEP ➔ ARR)</span>
+                </button>
+            </nav>
+
             <!-- Sağ: Canlı Zulu (UTC) ve Seçili Meydan Yerel Saati -->
-            <div class="flex items-center gap-4 sm:gap-5 w-full sm:w-auto justify-between sm:justify-end bg-efb-card sm:bg-transparent p-2.5 sm:p-0 rounded-lg border border-efb-border sm:border-none">
-                <div class="text-left sm:text-right">
+            <div class="flex items-center gap-4 sm:gap-5 w-full lg:w-auto justify-between lg:justify-end bg-efb-card lg:bg-transparent p-2.5 lg:p-0 rounded-lg border border-efb-border lg:border-none">
+                <div class="text-left lg:text-right">
                     <div class="text-[10px] font-mono uppercase tracking-widest text-cyan-400 font-semibold">ZULU (UTC)</div>
-                    <div id="clock-utc" class="font-mono tabular-nums text-lg sm:text-2xl font-bold text-white tracking-tight leading-none mt-0.5">
-                        --:--:-- <span class="text-cyan-400 text-sm sm:text-base">Z</span>
+                    <div id="clock-utc" class="font-mono tabular-nums text-lg sm:text-xl font-bold text-white tracking-tight leading-none mt-0.5">
+                        --:--:-- <span class="text-cyan-400 text-sm">Z</span>
                     </div>
                     <div id="date-utc" class="font-mono tabular-nums text-[11px] text-slate-400 mt-0.5">-- --- ----</div>
                 </div>
                 <div class="h-8 w-px bg-efb-border"></div>
                 <div class="text-right">
                     <div id="clock-local-label" class="text-[10px] font-mono uppercase tracking-widest text-slate-400 font-semibold">MEYDAN SAATİ (LTBJ)</div>
-                    <div id="clock-local" class="font-mono tabular-nums text-base sm:text-xl font-semibold text-slate-300 tracking-tight leading-none mt-0.5">
+                    <div id="clock-local" class="font-mono tabular-nums text-base sm:text-lg font-semibold text-slate-300 tracking-tight leading-none mt-0.5">
                         --:--:--
                     </div>
                     <div id="date-local" class="font-mono tabular-nums text-[11px] text-slate-500 mt-0.5">-- --- ----</div>
@@ -151,8 +152,10 @@
         </div>
     </header>
 
-    <!-- ANA İÇERİK -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <!-- ===================================================================== -->
+    <!-- EKRAN 1: MEYDAN ANALİZİ (METAR / TAF & CROSSWIND PUSULASI)           -->
+    <!-- ===================================================================== -->
+    <main id="view-airport" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
 
         <!-- 2. MEYDAN SEÇİMİ & ARAMA BARI -->
         <section class="bg-efb-card border border-efb-border rounded-xl p-4 shadow-lg">
@@ -168,7 +171,7 @@
                         type="text"
                         id="airport-search"
                         autocomplete="off"
-                        placeholder="ICAO, IATA, Meydan Adı veya Şehir ara (ör. LTBJ, LTFM, EGLL, KJFK, RJTT)..."
+                        placeholder="ICAO, IATA, Meydan Adı veya Şehir ara (ör. LTBJ, LTFM, EGLL, KJFK)..."
                         class="w-full bg-efb-bg border border-efb-border focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 rounded-lg pl-10 pr-24 py-2.5 text-sm font-mono text-slate-100 placeholder-slate-500 outline-none transition"
                     >
                     <button
@@ -182,7 +185,7 @@
                     <div id="search-results" class="hidden absolute left-0 right-0 mt-1.5 bg-efb-surface border border-efb-border rounded-lg shadow-2xl z-30 max-h-72 overflow-y-auto divide-y divide-efb-border/80"></div>
                 </div>
 
-                <!-- Hızlı Erişim Butonları & Veritabanı Durumu -->
+                <!-- Hızlı Erişim Butonları & DB Durumu -->
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5 flex-wrap">
                         <span class="text-[11px] font-mono text-slate-500 uppercase mr-1">Hızlı Erişim:</span>
@@ -197,10 +200,17 @@
                         <button type="button" onclick="selectAirport('EHAM')" data-quick="EHAM" class="quick-btn px-2.5 py-1.5 rounded-md bg-efb-surface hover:bg-cyan-500/20 hover:text-cyan-300 border border-efb-border hover:border-cyan-500/40 font-mono text-xs font-medium text-slate-300 transition cursor-pointer">EHAM</button>
                         <button type="button" onclick="selectAirport('OMDB')" data-quick="OMDB" class="quick-btn px-2.5 py-1.5 rounded-md bg-efb-surface hover:bg-cyan-500/20 hover:text-cyan-300 border border-efb-border hover:border-cyan-500/40 font-mono text-xs font-medium text-slate-300 transition cursor-pointer">OMDB</button>
                     </div>
-                    <div id="db-status-badge" class="text-[11px] font-mono text-slate-500 flex items-center gap-1.5 shrink-0">
+
+                    <div id="db-status-badge" class="inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-400 bg-efb-bg px-2.5 py-1 rounded-md border border-efb-border/80 self-start sm:self-auto shrink-0">
                         <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-                        <span>Pist Veritabanı: Yerel</span>
+                        <span>Yerel DB + Tüm ICAO</span>
                     </div>
+                </div>
+
+                <!-- Kullanıcı Favori Meydanları Barı -->
+                <div id="favorites-bar" class="hidden items-center gap-1.5 flex-wrap pt-2 border-t border-efb-border/60">
+                    <span class="text-[11px] font-mono text-amber-400/90 uppercase mr-1">Favorilerim:</span>
+                    <div id="favorites-list" class="flex items-center gap-1.5 flex-wrap"></div>
                 </div>
             </div>
         </section>
@@ -208,17 +218,27 @@
         <!-- ANA 12 SÜTUNLU OPERASYON IZGARASI -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-            <!-- SOL KOLON (5 Sütun): Meydan Kartı + Rüzgara Göre Pist & Crosswind Analizi -->
+            <!-- SOL KOLON (5 Sütun): Meydan Kartı + Rüzgara Göre Pist & Crosswind Pusulası -->
             <div class="lg:col-span-5 space-y-5">
 
                 <!-- MEYDAN BİLGİ KARTI -->
                 <section class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
-                    <div class="px-4 py-3 bg-efb-surface border-b border-efb-border flex items-center justify-between">
+                    <div class="px-4 py-3 bg-efb-surface border-b border-efb-border flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
                             <span class="w-2 h-2 rounded-sm bg-cyan-400"></span>
                             <h2 class="text-xs font-mono font-bold uppercase tracking-widest text-slate-300">MEYDAN BİLGİ KARTI</h2>
                         </div>
-                        <span id="ap-country-badge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-efb-bg text-slate-300 border border-efb-border">TR</span>
+                        <div class="flex items-center gap-2">
+                            <button
+                                id="btn-toggle-favorite"
+                                type="button"
+                                onclick="toggleFavoriteCurrent()"
+                                class="px-2 py-0.5 rounded bg-efb-bg hover:bg-amber-500/15 border border-efb-border hover:border-amber-500/40 font-mono text-xs text-slate-400 transition cursor-pointer"
+                            >
+                                ☆ Favori
+                            </button>
+                            <span id="ap-country-badge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-efb-bg text-slate-300 border border-efb-border">TR</span>
+                        </div>
                     </div>
                     <div class="p-4">
                         <div class="flex items-baseline gap-2.5">
@@ -227,6 +247,19 @@
                         </div>
                         <h3 id="ap-name" class="text-base font-semibold text-slate-100 mt-0.5">İzmir Adnan Menderes Havalimanı</h3>
                         <p id="ap-city" class="text-xs text-slate-400 mt-0.5">İzmir, Türkiye</p>
+
+                        <!-- Dış Trafik & Harita Kısayolları -->
+                        <div class="flex flex-wrap items-center gap-1.5 mt-3">
+                            <a id="link-fr24" href="https://www.flightradar24.com/airport/adb" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md bg-efb-bg hover:bg-cyan-500/15 text-cyan-300 border border-efb-border hover:border-cyan-500/40 font-mono text-[11px] transition">
+                                Flightradar24 ↗
+                            </a>
+                            <a id="link-windy" href="https://www.windy.com/?38.2924,27.157,10" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md bg-efb-bg hover:bg-emerald-500/15 text-emerald-300 border border-efb-border hover:border-emerald-500/40 font-mono text-[11px] transition">
+                                Windy ↗
+                            </a>
+                            <a id="link-skyvector" href="https://skyvector.com/?ll=38.2924,27.157&chart=301&zoom=3" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md bg-efb-bg hover:bg-amber-500/15 text-amber-300 border border-efb-border hover:border-amber-500/40 font-mono text-[11px] transition">
+                                SkyVector ↗
+                            </a>
+                        </div>
 
                         <!-- Rakım & Pist Sayısı -->
                         <div class="grid grid-cols-2 gap-3 mt-4">
@@ -261,20 +294,18 @@
                     </div>
 
                     <div class="p-4">
-                        <!-- Pist Verisi Yok Durumu -->
-                        <div id="xwind-empty-state" class="hidden py-8 text-center font-mono text-xs text-slate-500">
-                            Bu meydan için kayıtlı pist verisi bulunamadı.
+                        <div id="xwind-empty-state" class="py-8 text-center font-mono text-xs text-slate-500">
+                            Rüzgar verisi bekleniyor...
                         </div>
 
-                        <!-- Dolu İçerik -->
-                        <div id="xwind-content" class="space-y-4">
-                            <!-- Kritik Kırmızı Rüzgar Limit Aşımı Banner'ı (Sadece Yan >= 20 kt veya Arka > 10 kt) -->
-                            <div id="xwind-limit-banner" class="hidden p-3 rounded-lg border bg-red-500/15 border-red-500/50 text-red-200 text-xs font-mono leading-relaxed alarm-pulse">
+                        <div id="xwind-content" class="hidden space-y-4">
+                            <!-- Kırmızı Limit Aşımı Uyarı Bandı -->
+                            <div id="xwind-limit-banner" class="hidden p-3 rounded-lg border text-xs font-mono leading-relaxed">
                                 <div class="flex items-start gap-2.5">
-                                    <span id="xwind-limit-dot" class="w-2.5 h-2.5 rounded-full bg-red-500 mt-1 shrink-0 pulse-dot"></span>
+                                    <span id="xwind-limit-dot" class="w-2.5 h-2.5 rounded-full mt-1 shrink-0"></span>
                                     <div>
-                                        <div id="xwind-limit-title" class="font-bold text-red-400 tracking-wide">LİMİT AŞIMI</div>
-                                        <div id="xwind-limit-desc" class="text-[11px] text-red-200/90 mt-0.5"></div>
+                                        <div id="xwind-limit-title" class="font-bold tracking-wide"></div>
+                                        <div id="xwind-limit-desc" class="mt-0.5 opacity-95"></div>
                                     </div>
                                 </div>
                             </div>
@@ -299,7 +330,7 @@
                                 <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                                 </svg>
-                                <span>Aktif pist seçimi ATC, ATIS ve güncel NOTAM'lara göre değişiklik gösterebilir. Limit eşikleri: Yan ≥20 kt, Arka &gt;10 kt.</span>
+                                <span>Aktif pist seçimi ATC, ATIS ve güncel NOTAM'lara göre değişiklik gösterebilir.</span>
                             </div>
 
                             <!-- İnteraktif SVG Crosswind Pusulası -->
@@ -309,20 +340,16 @@
                                     <span id="compass-stats-label" class="text-slate-300 tabular-nums">--</span>
                                 </div>
                                 <svg id="compass-svg" viewBox="0 0 240 240" class="w-52 h-52 sm:w-56 sm:h-56 select-none">
-                                    <!-- Pusula Çemberi -->
                                     <circle cx="120" cy="120" r="96" fill="none" stroke="#1e2d45" stroke-width="2"/>
                                     <circle cx="120" cy="120" r="76" fill="none" stroke="#1e2d45" stroke-width="1" stroke-dasharray="3 3"/>
 
-                                    <!-- Yön İşaretleri -->
                                     <text x="120" y="16" text-anchor="middle" fill="#06b6d4" font-family="JetBrains Mono" font-size="12" font-weight="700">N</text>
                                     <text x="226" y="124" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono" font-size="11" font-weight="600">E</text>
                                     <text x="120" y="233" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono" font-size="11" font-weight="600">S</text>
                                     <text x="14" y="124" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono" font-size="11" font-weight="600">W</text>
 
                                     <g id="compass-ticks" stroke="#334155" stroke-width="1.5"></g>
-                                    <!-- Değişken Rüzgar (VRB) Halkası -->
                                     <circle id="compass-vrb-ring" cx="120" cy="120" r="85" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 5" class="hidden"/>
-                                    <!-- Pist Grubu (Uçuş yönü: aktif eşikten karşı uca, burnu hdg yönüne bakar) -->
                                     <g id="compass-runway-group" transform="rotate(0 120 120)">
                                         <rect x="109" y="60" width="22" height="120" rx="2" fill="#162033" stroke="#475569" stroke-width="1.5"/>
                                         <line x1="120" y1="70" x2="120" y2="170" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
@@ -334,34 +361,28 @@
                                         <line x1="117" y1="172" x2="117" y2="176" stroke="#e2e8f0" stroke-width="1.5"/>
                                         <line x1="123" y1="172" x2="123" y2="176" stroke="#e2e8f0" stroke-width="1.5"/>
                                         <line x1="127" y1="172" x2="127" y2="176" stroke="#e2e8f0" stroke-width="1.5"/>
-                                        <!-- Uçuş Yönü Göstergesi -->
                                         <path d="M116 101 L120 95 L124 101" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
-                                        <!-- Merkezde Seçili Pist Yönüne Bakan Uçak İkonu -->
                                         <path d="M120 107 L122 114 L132 119 L132 122 L122 120 L122 127 L126 130 L126 132 L120 130 L114 132 L114 130 L118 127 L118 120 L108 122 L108 119 L118 114 Z" fill="#06b6d4" opacity="0.95"/>
                                     </g>
 
-                                    <!-- Rüzgar Oku (Dış çemberden içeriye doğru — rüzgarın geldiği yönden eser) -->
-                                    <g id="compass-wind-group" transform="rotate(0 120 120)" style="opacity: 0;">
+                                    <g id="compass-wind-group" transform="rotate(0 120 120)">
                                         <line x1="120" y1="22" x2="120" y2="41" stroke="#10b981" stroke-width="3.2" stroke-linecap="round" id="wind-arrow-line"/>
                                         <polygon points="120,49 113,37 127,37" fill="#10b981" id="wind-arrow-head"/>
                                     </g>
 
-                                    <!-- Aktif Seçili Pist Eşiği Rozeti -->
                                     <g id="compass-active-badge" transform="translate(120, 180)">
                                         <rect x="-20" y="-10" width="40" height="20" rx="5" fill="#083344" stroke="#06b6d4" stroke-width="1.5"/>
                                         <text id="compass-active-badge-text" x="0" y="4" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono" font-size="10.5" font-weight="700">--</text>
                                     </g>
 
-                                    <!-- Karşı (Ters) Pist Eşiği Rozeti (Tıklanınca 180° çevirir) -->
                                     <g id="compass-recip-badge" class="compass-recip-btn cursor-pointer" transform="translate(120, 60)" onclick="flipToReciprocalRunway()">
                                         <title>Karşı pist ucuna geçmek için tıklayın</title>
                                         <rect x="-20" y="-10" width="40" height="20" rx="5" fill="#0f172a" stroke="#475569" stroke-width="1.2"/>
                                         <text id="compass-recip-badge-text" x="0" y="4" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono" font-size="10.5" font-weight="600">--</text>
                                     </g>
 
-                                    <!-- VRB / CALM Durum Rozeti -->
                                     <g id="compass-wind-status-pill" class="hidden" transform="translate(120, 208)">
-                                        <rect id="compass-wind-status-rect" x="-44" y="-9" width="88" height="18" rx="9" fill="#451a03" stroke="#f59e0b" stroke-width="1.2"/>
+                                        <rect id="compass-wind-status-rect" x="-42" y="-9" width="84" height="18" rx="9" fill="#451a03" stroke="#f59e0b" stroke-width="1.2"/>
                                         <text id="compass-wind-status-text" x="0" y="3.5" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono" font-size="9.5" font-weight="700">VRB 3 KT</text>
                                     </g>
                                 </svg>
@@ -395,14 +416,14 @@
                 </section>
             </div>
 
-            <!-- SAĞ KOLON (7 Sütun): METAR / TAF Sekmeli Ham Veri + Çözümlenmiş Kartlar -->
+            <!-- SAĞ KOLON (7 Sütun): METAR / TAF Paneli + Çözümlenmiş Kartlar -->
             <div class="lg:col-span-7 space-y-5">
 
                 <!-- 3. HAM METAR / TAF PANELİ -->
                 <section class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
-                    <div class="px-4 py-2.5 bg-efb-surface border-b border-efb-border flex flex-wrap items-center justify-between gap-2">
-                        <!-- Sol Sekmeler: METAR / TAF -->
-                        <div class="flex items-center gap-1.5 bg-efb-bg p-1 rounded-lg border border-efb-border">
+                    <div class="px-4 py-3 bg-efb-surface border-b border-efb-border flex flex-wrap items-center justify-between gap-2">
+                        <!-- METAR / TAF Sekmeleri -->
+                        <div class="flex items-center gap-1.5">
                             <button
                                 id="tab-btn-metar"
                                 type="button"
@@ -417,13 +438,12 @@
                                 onclick="switchWeatherTab('taf')"
                                 class="px-3.5 py-1.5 rounded-md font-mono text-xs font-bold tracking-wider transition cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent flex items-center gap-1.5"
                             >
-                                <span>TAF</span>
                                 <span id="taf-tab-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+                                <span>TAF</span>
                             </button>
                         </div>
 
-                        <!-- Sağ Kontroller -->
-                        <div class="flex items-center gap-2 flex-wrap">
+                        <div class="flex items-center gap-2">
                             <button
                                 id="btn-refresh-live"
                                 type="button"
@@ -439,7 +459,7 @@
                             <button
                                 type="button"
                                 onclick="copyActiveRawWeather()"
-                                title="Ham Veriyi Kopyala"
+                                title="Aktif Ham Veriyi Kopyala"
                                 class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-efb-bg hover:bg-slate-800 text-slate-300 border border-efb-border font-mono text-xs transition cursor-pointer"
                             >
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -451,58 +471,43 @@
                             <button
                                 type="button"
                                 onclick="loadDemoWeather()"
-                                title="Örnek METAR + TAF ile Paneli Test Et"
-                                class="px-2.5 py-1.5 rounded-lg bg-efb-bg hover:bg-amber-500/15 hover:text-amber-300 text-slate-400 border border-efb-border hover:border-amber-500/40 font-mono text-xs transition cursor-pointer"
+                                class="px-2.5 py-1.5 rounded-lg bg-efb-bg hover:bg-amber-500/15 text-amber-300 border border-efb-border hover:border-amber-500/40 font-mono text-xs transition cursor-pointer"
                             >
-                                Demo Test
+                                Demo
                             </button>
                         </div>
                     </div>
 
                     <div class="p-4 space-y-3">
-                        <!-- METAR Ham Paneli -->
-                        <div id="raw-panel-metar" class="space-y-3">
+                        <!-- Ham METAR Kutusu -->
+                        <div id="raw-panel-metar">
                             <pre id="metar-readonly-box" class="w-full min-h-[64px] bg-efb-bg border border-efb-border rounded-lg p-3.5 font-mono text-sm text-cyan-300 whitespace-pre-wrap break-words leading-relaxed select-all">METAR verisi yükleniyor...</pre>
-
-                            <div id="metar-error-box" class="hidden p-3.5 rounded-lg bg-red-500/10 border border-red-500/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                            <div id="metar-error-box" class="hidden mt-3 p-3.5 rounded-lg bg-red-500/10 border border-red-500/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                                 <div class="text-xs text-red-200 leading-relaxed">
-                                    <strong class="font-mono text-red-400 block mb-0.5">METAR ALINAMADI</strong>
-                                    <span>Canlı METAR sunucusuna şu an ulaşılamadı. Tekrar deneyebilir veya demo veriyle test edebilirsiniz.</span>
+                                    <strong class="font-mono text-red-400 block mb-0.5">METAR VERİSİ ALINAMADI</strong>
+                                    <span>Canlı METAR kaynağına şu an ulaşılamadı. Tekrar deneyebilir veya Demo veriyi açabilirsiniz.</span>
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0">
-                                    <button type="button" onclick="handleManualRefresh()" class="px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 font-mono text-xs font-bold transition cursor-pointer">
-                                        Tekrar Dene
-                                    </button>
-                                    <button type="button" onclick="loadDemoWeather()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-mono text-xs font-bold transition cursor-pointer">
-                                        Demo Test
-                                    </button>
+                                    <button type="button" onclick="loadDemoWeather()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-mono text-xs font-bold transition cursor-pointer">Demo Test</button>
+                                    <button type="button" onclick="handleManualRefresh()" class="px-3.5 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 font-mono text-xs font-bold transition cursor-pointer">Tekrar Dene</button>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- TAF Ham Paneli -->
-                        <div id="raw-panel-taf" class="hidden space-y-3">
-                            <pre id="taf-readonly-box" class="w-full min-h-[76px] bg-efb-bg border border-efb-border rounded-lg p-3.5 font-mono text-xs sm:text-sm text-amber-300 whitespace-pre-wrap break-words leading-relaxed select-all">TAF verisi yükleniyor...</pre>
-
-                            <!-- Aktif TAF Yayını Yok Kutusu -->
-                            <div id="taf-no-data-box" class="hidden p-3.5 rounded-lg bg-slate-800/50 border border-slate-700 text-xs text-slate-300 leading-relaxed">
-                                <strong class="font-mono text-slate-200 block mb-0.5">AKTİF TAF YAYINI BULUNMUYOR</strong>
-                                <span>Bu meydan için şu an yayınlanmış güncel bir Terminal Meydan Tahmini (TAF) bulunmamaktadır. Bazı küçük veya yerel meydanlar yalnızca METAR yayınlar.</span>
+                        <!-- Ham TAF Kutusu -->
+                        <div id="raw-panel-taf" class="hidden">
+                            <pre id="taf-readonly-box" class="w-full min-h-[64px] bg-efb-bg border border-efb-border rounded-lg p-3.5 font-mono text-xs sm:text-sm text-amber-300 whitespace-pre-wrap break-words leading-relaxed select-all">TAF verisi yükleniyor...</pre>
+                            <div id="taf-no-data-box" class="hidden mt-3 p-3 rounded-lg bg-slate-800/70 border border-efb-border text-xs font-mono text-slate-300">
+                                Bu meydan için güncel TAF yayını bulunmuyor (birçok küçük veya yerel meydanda yalnızca METAR yayınlanır).
                             </div>
-
-                            <!-- TAF Bağlantı Hatası Kutusu -->
-                            <div id="taf-error-box" class="hidden p-3.5 rounded-lg bg-red-500/10 border border-red-500/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                            <div id="taf-error-box" class="hidden mt-3 p-3.5 rounded-lg bg-red-500/10 border border-red-500/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                                 <div class="text-xs text-red-200 leading-relaxed">
-                                    <strong class="font-mono text-red-400 block mb-0.5">TAF VERİSİ ÇEKİLEMEDİ</strong>
-                                    <span>TAF sunucularına geçici olarak erişilemedi. Yenile butonunu deneyebilir veya Demo Test ile TAF çözücüyü görebilirsiniz.</span>
+                                    <strong class="font-mono text-red-400 block mb-0.5">TAF VERİSİ ALINAMADI</strong>
+                                    <span>TAF kaynağına şu an ulaşılamadı. Tekrar deneyebilir veya Demo TAF'ı test edebilirsiniz.</span>
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0">
-                                    <button type="button" onclick="handleManualRefresh()" class="px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 font-mono text-xs font-bold transition cursor-pointer">
-                                        Tekrar Dene
-                                    </button>
-                                    <button type="button" onclick="loadDemoWeather()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-mono text-xs font-bold transition cursor-pointer">
-                                        Demo Test
-                                    </button>
+                                    <button type="button" onclick="loadDemoWeather()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-mono text-xs font-bold transition cursor-pointer">Demo Test</button>
+                                    <button type="button" onclick="handleManualRefresh()" class="px-3.5 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 font-mono text-xs font-bold transition cursor-pointer">Tekrar Dene</button>
                                 </div>
                             </div>
                         </div>
@@ -530,17 +535,21 @@
                         </div>
                     </div>
 
+                    <!-- Kısa Türkçe Operasyonel Brifing -->
+                    <div id="dec-briefing-bar" class="hidden px-4 py-2.5 bg-cyan-500/10 border-b border-cyan-500/25 text-xs text-cyan-100 leading-relaxed">
+                        <span class="font-mono text-[10px] uppercase font-bold text-cyan-400 mr-1.5">BRİFİNG:</span>
+                        <span id="dec-briefing-text">--</span>
+                    </div>
+
                     <div id="decoded-loading-state" class="p-10 text-center font-mono text-xs text-slate-400 flex flex-col items-center justify-center gap-3">
                         <svg class="w-6 h-6 animate-spin text-cyan-400" fill="none" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
                         </svg>
-                        <span id="decoded-loading-text">METAR çekiliyor ve çözümleniyor...</span>
+                        <span>METAR çekiliyor ve çözümleniyor...</span>
                     </div>
 
-                    <!-- 6'lı Detay Kartları Izgarası -->
                     <div id="decoded-cards-grid" class="hidden p-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <!-- 1. Rüzgar -->
                         <div class="bg-efb-bg border border-efb-border/90 rounded-xl p-3.5">
                             <div class="flex items-center justify-between mb-1.5">
                                 <span class="text-[11px] font-mono uppercase text-slate-400 font-semibold">RÜZGAR (WIND)</span>
@@ -552,7 +561,6 @@
                             <div id="dec-wind-sub" class="text-xs text-slate-400 mt-1 font-mono tabular-nums">--</div>
                         </div>
 
-                        <!-- 2. Görüş Mesafesi -->
                         <div class="bg-efb-bg border border-efb-border/90 rounded-xl p-3.5">
                             <div class="flex items-center justify-between mb-1.5">
                                 <span class="text-[11px] font-mono uppercase text-slate-400 font-semibold">GÖRÜŞ (VISIBILITY)</span>
@@ -565,7 +573,6 @@
                             <div id="dec-vis-sub" class="text-xs text-slate-400 mt-1 font-mono">--</div>
                         </div>
 
-                        <!-- 3. Bulut Katmanları -->
                         <div class="bg-efb-bg border border-efb-border/90 rounded-xl p-3.5">
                             <div class="flex items-center justify-between mb-1.5">
                                 <span class="text-[11px] font-mono uppercase text-slate-400 font-semibold">BULUTLAR (CLOUDS)</span>
@@ -576,7 +583,6 @@
                             <div id="dec-clouds-list" class="space-y-1 text-sm font-mono text-slate-200">--</div>
                         </div>
 
-                        <!-- 4. Hava Hadiseleri -->
                         <div class="bg-efb-bg border border-efb-border/90 rounded-xl p-3.5">
                             <div class="flex items-center justify-between mb-1.5">
                                 <span class="text-[11px] font-mono uppercase text-slate-400 font-semibold">HAVA OLAYLARI (WX)</span>
@@ -587,7 +593,6 @@
                             <div id="dec-wx-list" class="text-sm text-slate-200 font-medium">--</div>
                         </div>
 
-                        <!-- 5. Sıcaklık & Çiy Noktası -->
                         <div class="bg-efb-bg border border-efb-border/90 rounded-xl p-3.5">
                             <div class="flex items-center justify-between mb-1.5">
                                 <span class="text-[11px] font-mono uppercase text-slate-400 font-semibold">SICAKLIK / ÇİY NOKTASI</span>
@@ -599,7 +604,6 @@
                             <div id="dec-temp-sub" class="text-xs text-slate-400 mt-1 font-mono tabular-nums">--</div>
                         </div>
 
-                        <!-- 6. Basınç (QNH / Altimetre) -->
                         <div class="bg-efb-bg border border-efb-border/90 rounded-xl p-3.5">
                             <div class="flex items-center justify-between mb-1.5">
                                 <span class="text-[11px] font-mono uppercase text-slate-400 font-semibold">BASINÇ (QNH / ALTIMETER)</span>
@@ -612,7 +616,6 @@
                         </div>
                     </div>
 
-                    <!-- Trend / Not Çubuğu -->
                     <div id="dec-remarks-bar" class="hidden px-4 py-2.5 bg-efb-surface/60 border-t border-efb-border text-xs font-mono text-slate-400">
                         <span id="dec-trend-text">TREND: --</span>
                     </div>
@@ -622,28 +625,25 @@
                 <section id="decoded-taf-section" class="hidden bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
                     <div class="px-4 py-3.5 bg-efb-surface border-b border-efb-border flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <div class="text-[10px] font-mono uppercase text-slate-500">TERMİNAL MEYDAN TAHMİNİ (TAF)</div>
+                            <div class="text-[10px] font-mono uppercase text-amber-400 font-semibold">TAF TAHMİN ÖZETİ (KOLAYLAŞTIRILMIŞ)</div>
                             <div class="flex flex-wrap items-center gap-2 mt-0.5">
                                 <span id="taf-station" class="font-mono text-lg font-bold text-white">----</span>
                                 <span class="text-slate-600">•</span>
-                                <span id="taf-validity" class="font-mono tabular-nums text-xs sm:text-sm text-amber-300">Geçerlilik bekleniyor...</span>
+                                <span id="taf-validity" class="font-mono tabular-nums text-xs sm:text-sm text-amber-300">--</span>
                             </div>
                             <div id="taf-issued" class="font-mono tabular-nums text-[11px] text-slate-400 mt-0.5">--</div>
                         </div>
+
                         <div class="flex items-center gap-2">
-                            <span class="text-[10px] font-mono uppercase text-slate-500 hidden sm:inline">EN DÜŞÜK KATEGORİ:</span>
+                            <span class="text-[10px] font-mono uppercase text-slate-500 hidden sm:inline">EN DÜŞÜK ŞART:</span>
                             <span id="taf-worst-cat" class="px-3.5 py-1 rounded-md font-mono text-sm font-bold tracking-wider bg-efb-bg text-slate-400 border border-efb-border">
                                 ---
                             </span>
                         </div>
                     </div>
 
-                    <div id="taf-loading-state" class="p-10 text-center font-mono text-xs text-slate-400 flex flex-col items-center justify-center gap-3">
-                        <svg class="w-6 h-6 animate-spin text-amber-400" fill="none" viewBox="0 0 24 24">
-                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
-                        </svg>
-                        <span id="taf-loading-text">TAF çekiliyor ve Türkçe çözümleniyor...</span>
+                    <div id="taf-loading-state" class="p-8 text-center font-mono text-xs text-slate-400">
+                        TAF tahmin dönemleri çözümleniyor...
                     </div>
 
                     <div id="taf-timeline-container" class="hidden p-4 space-y-3"></div>
@@ -652,33 +652,135 @@
         </div>
     </main>
 
+    <!-- ===================================================================== -->
+    <!-- EKRAN 2: ROTA BRİFİNGİ MODU (DEP ➔ ARR — AYRI EKRAN)                 -->
+    <!-- ===================================================================== -->
+    <main id="view-compare" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+        <!-- Üst Rota Seçim & Hesaplama Şeridi -->
+        <section class="bg-efb-card border border-efb-border rounded-xl p-4 sm:p-5 shadow-lg space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="font-mono text-sm sm:text-base font-bold text-white tracking-wider flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-sm bg-cyan-400"></span>
+                        ROTA BRİFİNGİ (DEP ➔ ARR)
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Kalkış ve varış meydanlarının canlı METAR/TAF durumunu, aktif pistlerini, mesafeyi ve rota başını tek ekranda inceleyin.</p>
+                </div>
+            </div>
+
+            <!-- Kalkış - Yön Değiştir - Varış Seçicileri -->
+            <div class="grid grid-cols-1 md:grid-cols-11 gap-3 items-end">
+                <!-- Kalkış (DEP) -->
+                <div class="md:col-span-5 relative">
+                    <label class="block text-[10px] font-mono uppercase text-cyan-400 font-semibold mb-1">KALKIŞ MEYDANI (DEPARTURE)</label>
+                    <div class="flex gap-2">
+                        <input
+                            type="text"
+                            id="dep-search-input"
+                            autocomplete="off"
+                            value="LTBJ"
+                            placeholder="ICAO veya Şehir (ör. LTBJ)..."
+                            class="w-full bg-efb-bg border border-efb-border focus:border-cyan-400 rounded-lg px-3.5 py-2.5 font-mono text-sm text-white uppercase outline-none transition"
+                        >
+                        <button type="button" onclick="applyCompareInput('dep')" class="px-3.5 py-2.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 font-mono text-xs font-bold transition cursor-pointer shrink-0">
+                            GETİR
+                        </button>
+                    </div>
+                    <div id="dep-search-results" class="hidden absolute left-0 right-0 mt-1 bg-efb-surface border border-efb-border rounded-lg shadow-2xl z-30 max-h-60 overflow-y-auto divide-y divide-efb-border/80"></div>
+                </div>
+
+                <!-- Ters Çevir Butonu -->
+                <div class="md:col-span-1 flex justify-center">
+                    <button
+                        type="button"
+                        onclick="swapCompareAirports()"
+                        title="Kalkış ve Varış Meydanlarını Değiştir"
+                        class="w-full md:w-10 h-10 rounded-lg bg-efb-surface hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-300 border border-efb-border hover:border-cyan-500/40 flex items-center justify-center font-mono text-sm transition cursor-pointer"
+                    >
+                        ⇄
+                    </button>
+                </div>
+
+                <!-- Varış (ARR) -->
+                <div class="md:col-span-5 relative">
+                    <label class="block text-[10px] font-mono uppercase text-emerald-400 font-semibold mb-1">VARIŞ MEYDANI (ARRIVAL)</label>
+                    <div class="flex gap-2">
+                        <input
+                            type="text"
+                            id="arr-search-input"
+                            autocomplete="off"
+                            value="LTFM"
+                            placeholder="ICAO veya Şehir (ör. LTFM)..."
+                            class="w-full bg-efb-bg border border-efb-border focus:border-emerald-400 rounded-lg px-3.5 py-2.5 font-mono text-sm text-white uppercase outline-none transition"
+                        >
+                        <button type="button" onclick="applyCompareInput('arr')" class="px-3.5 py-2.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-mono text-xs font-bold transition cursor-pointer shrink-0">
+                            GETİR
+                        </button>
+                    </div>
+                    <div id="arr-search-results" class="hidden absolute left-0 right-0 mt-1 bg-efb-surface border border-efb-border rounded-lg shadow-2xl z-30 max-h-60 overflow-y-auto divide-y divide-efb-border/80"></div>
+                </div>
+            </div>
+
+            <!-- Rota Özet Kartları (Mesafe, Rota Başı, Yenile) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <div class="bg-efb-bg border border-efb-border/90 rounded-xl p-3">
+                    <div class="text-[10px] font-mono uppercase text-slate-500">KUŞ UÇUŞU MESAFE</div>
+                    <div id="cmp-distance" class="font-mono tabular-nums text-lg font-bold text-white mt-0.5">-- NM</div>
+                    <div id="cmp-distance-km" class="font-mono tabular-nums text-[11px] text-slate-400">-- km</div>
+                </div>
+                <div class="bg-efb-bg border border-efb-border/90 rounded-xl p-3">
+                    <div class="text-[10px] font-mono uppercase text-slate-500">ROTA BAŞI (TRUE TRACK)</div>
+                    <div id="cmp-bearing" class="font-mono tabular-nums text-lg font-bold text-cyan-300 mt-0.5">---°</div>
+                    <div id="cmp-bearing-dir" class="font-mono text-[11px] text-slate-400">--</div>
+                </div>
+                <div class="bg-efb-bg border border-efb-border/90 rounded-xl p-3 flex flex-col justify-center">
+                    <button
+                        type="button"
+                        onclick="refreshCompareBoth(true)"
+                        class="w-full h-full min-h-[48px] rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-xs font-bold transition shadow cursor-pointer flex items-center justify-center gap-1.5"
+                    >
+                        <svg id="cmp-spinner" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        <span>İKİSİNİ DE YENİLE</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Yan Yana Kalkış & Varış Kartları -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- KALKIŞ KARTI -->
+            <section id="compare-card-dep" class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg"></section>
+            <!-- VARIŞ KARTI -->
+            <section id="compare-card-arr" class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg"></section>
+        </div>
+    </main>
+
     <!-- ALT BİLGİ (FOOTER) -->
     <footer class="border-t border-efb-border/80 py-4 mt-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-slate-500">
-            <div>AeroOps // EFB v2.2 — Global Pist Veritabanı (OurAirports) + METAR &amp; TAF Analiz Paneli.</div>
+            <div>AeroOps // EFB v3.0 — Global Pist Veritabanı + METAR/TAF &amp; Rota Brifingi Paneli.</div>
             <div>Gerçek uçuş operasyonlarında resmi AIP, NOTAM, ATIS ve ATC talimatlarını esas alınız.</div>
         </div>
     </footer>
 
     <!-- JAVASCRIPT UYGULAMA MANTIĞI -->
     <script>
-        /**
-         * İSTEĞE BAĞLI ÖZEL PROXY ADRESİ (Örn. Cloudflare Worker)
-         * Kendi proxy'nizi kurduğunuzda şu formatta girin: 'https://worker-adresiniz.workers.dev/?url='
-         */
         const CUSTOM_PROXY_URL = '';
 
         /**
-         * 1. DOĞRULANMIŞ YEREL HAVALİMANI & PİST VERİ TABANI (Anında 0ms Yüklenir)
+         * 1. YEREL HAVALİMANI & PİST VERİ TABANI (Koordinatlı)
          */
         const AIRPORTS_DB = [
             // --- TÜRKİYE & KKTC ---
-            { icao: 'LTBJ', iata: 'ADB', name: 'İzmir Adnan Menderes Havalimanı', city: 'İzmir', country: 'Türkiye', cc: 'TR', elevFt: 412, tz: 'Europe/Istanbul',
+            { icao: 'LTBJ', iata: 'ADB', name: 'İzmir Adnan Menderes Havalimanı', city: 'İzmir', country: 'Türkiye', cc: 'TR', lat: 38.2924, lon: 27.1570, elevFt: 412, tz: 'Europe/Istanbul',
               runways: [
                 { id: '16R/34L', end1: '16R', hdg1: 164, end2: '34L', hdg2: 344, lenM: 3240, surface: 'Beton' },
                 { id: '16L/34R', end1: '16L', hdg1: 164, end2: '34R', hdg2: 344, lenM: 3240, surface: 'Asfalt' }
               ]},
-            { icao: 'LTFM', iata: 'IST', name: 'İstanbul Havalimanı', city: 'İstanbul', country: 'Türkiye', cc: 'TR', elevFt: 325, tz: 'Europe/Istanbul',
+            { icao: 'LTFM', iata: 'IST', name: 'İstanbul Havalimanı', city: 'İstanbul', country: 'Türkiye', cc: 'TR', lat: 41.2753, lon: 28.7519, elevFt: 325, tz: 'Europe/Istanbul',
               runways: [
                 { id: '16L/34R', end1: '16L', hdg1: 167, end2: '34R', hdg2: 347, lenM: 3750, surface: 'Asfalt' },
                 { id: '16R/34L', end1: '16R', hdg1: 167, end2: '34L', hdg2: 347, lenM: 3750, surface: 'Asfalt' },
@@ -687,241 +789,151 @@
                 { id: '18/36',   end1: '18',  hdg1: 172, end2: '36',  hdg2: 352, lenM: 3060, surface: 'Beton' },
                 { id: '09/27',   end1: '09',  hdg1: 82,  end2: '27',  hdg2: 262, lenM: 2819, surface: 'Beton' }
               ]},
-            { icao: 'LTFJ', iata: 'SAW', name: 'İstanbul Sabiha Gökçen Havalimanı', city: 'İstanbul', country: 'Türkiye', cc: 'TR', elevFt: 312, tz: 'Europe/Istanbul',
+            { icao: 'LTFJ', iata: 'SAW', name: 'İstanbul Sabiha Gökçen Havalimanı', city: 'İstanbul', country: 'Türkiye', cc: 'TR', lat: 40.8986, lon: 29.3092, elevFt: 312, tz: 'Europe/Istanbul',
               runways: [
                 { id: '06L/24R', end1: '06L', hdg1: 59, end2: '24R', hdg2: 239, lenM: 3540, surface: 'Asfalt' },
                 { id: '06R/24L', end1: '06R', hdg1: 59, end2: '24L', hdg2: 239, lenM: 3000, surface: 'Beton' }
               ]},
-            { icao: 'LTAC', iata: 'ESB', name: 'Ankara Esenboğa Havalimanı', city: 'Ankara', country: 'Türkiye', cc: 'TR', elevFt: 3125, tz: 'Europe/Istanbul',
+            { icao: 'LTAC', iata: 'ESB', name: 'Ankara Esenboğa Havalimanı', city: 'Ankara', country: 'Türkiye', cc: 'TR', lat: 40.1281, lon: 32.9951, elevFt: 3125, tz: 'Europe/Istanbul',
               runways: [
                 { id: '03L/21R', end1: '03L', hdg1: 34, end2: '21R', hdg2: 214, lenM: 3750, surface: 'Asfalt' },
                 { id: '03R/21L', end1: '03R', hdg1: 34, end2: '21L', hdg2: 214, lenM: 3750, surface: 'Asfalt' }
               ]},
-            { icao: 'LTAI', iata: 'AYT', name: 'Antalya Havalimanı', city: 'Antalya', country: 'Türkiye', cc: 'TR', elevFt: 177, tz: 'Europe/Istanbul',
+            { icao: 'LTAI', iata: 'AYT', name: 'Antalya Havalimanı', city: 'Antalya', country: 'Türkiye', cc: 'TR', lat: 36.8987, lon: 30.8005, elevFt: 177, tz: 'Europe/Istanbul',
               runways: [
                 { id: '18C/36C', end1: '18C', hdg1: 183, end2: '36C', hdg2: 3, lenM: 3400, surface: 'Beton' },
                 { id: '18L/36R', end1: '18L', hdg1: 183, end2: '36R', hdg2: 3, lenM: 3400, surface: 'Asfalt' },
                 { id: '18R/36L', end1: '18R', hdg1: 183, end2: '36L', hdg2: 3, lenM: 2990, surface: 'Asfalt' }
               ]},
-            { icao: 'LTFE', iata: 'BJV', name: 'Milas-Bodrum Havalimanı', city: 'Muğla', country: 'Türkiye', cc: 'TR', elevFt: 21, tz: 'Europe/Istanbul',
+            { icao: 'LTFE', iata: 'BJV', name: 'Milas-Bodrum Havalimanı', city: 'Muğla', country: 'Türkiye', cc: 'TR', lat: 37.2506, lon: 27.6643, elevFt: 21, tz: 'Europe/Istanbul',
               runways: [
                 { id: '10L/28R', end1: '10L', hdg1: 104, end2: '28R', hdg2: 284, lenM: 3000, surface: 'Beton' },
                 { id: '10R/28L', end1: '10R', hdg1: 104, end2: '28L', hdg2: 284, lenM: 3000, surface: 'Asfalt' }
               ]},
-            { icao: 'LTBS', iata: 'DLM', name: 'Dalaman Havalimanı', city: 'Muğla', country: 'Türkiye', cc: 'TR', elevFt: 20, tz: 'Europe/Istanbul',
-              runways: [
-                { id: '01/19', end1: '01', hdg1: 11, end2: '19', hdg2: 191, lenM: 3000, surface: 'Beton' }
-              ]},
-            { icao: 'LTCG', iata: 'TZX', name: 'Trabzon Havalimanı', city: 'Trabzon', country: 'Türkiye', cc: 'TR', elevFt: 104, tz: 'Europe/Istanbul',
-              runways: [
-                { id: '11/29', end1: '11', hdg1: 105, end2: '29', hdg2: 285, lenM: 2640, surface: 'Asfalt' }
-              ]},
-            { icao: 'LTBA', iata: 'ISL', name: 'İstanbul Atatürk Havalimanı', city: 'İstanbul', country: 'Türkiye', cc: 'TR', elevFt: 163, tz: 'Europe/Istanbul',
+            { icao: 'LTBS', iata: 'DLM', name: 'Dalaman Havalimanı', city: 'Muğla', country: 'Türkiye', cc: 'TR', lat: 36.7131, lon: 28.7925, elevFt: 20, tz: 'Europe/Istanbul',
+              runways: [{ id: '01/19', end1: '01', hdg1: 11, end2: '19', hdg2: 191, lenM: 3000, surface: 'Beton' }]},
+            { icao: 'LTCG', iata: 'TZX', name: 'Trabzon Havalimanı', city: 'Trabzon', country: 'Türkiye', cc: 'TR', lat: 40.9951, lon: 39.7897, elevFt: 104, tz: 'Europe/Istanbul',
+              runways: [{ id: '11/29', end1: '11', hdg1: 105, end2: '29', hdg2: 285, lenM: 2640, surface: 'Asfalt' }]},
+            { icao: 'LTBA', iata: 'ISL', name: 'İstanbul Atatürk Havalimanı', city: 'İstanbul', country: 'Türkiye', cc: 'TR', lat: 40.9769, lon: 28.8146, elevFt: 163, tz: 'Europe/Istanbul',
               runways: [
                 { id: '05/23',   end1: '05',  hdg1: 55,  end2: '23',  hdg2: 235, lenM: 2600, surface: 'Asfalt' },
                 { id: '17R/35L', end1: '17R', hdg1: 174, end2: '35L', hdg2: 354, lenM: 3000, surface: 'Beton' }
               ]},
-            { icao: 'LTDB', iata: 'COV', name: 'Çukurova Uluslararası Havalimanı', city: 'Mersin', country: 'Türkiye', cc: 'TR', elevFt: 35, tz: 'Europe/Istanbul',
+            { icao: 'LTDB', iata: 'COV', name: 'Çukurova Uluslararası Havalimanı', city: 'Mersin', country: 'Türkiye', cc: 'TR', lat: 36.8992, lon: 35.0697, elevFt: 35, tz: 'Europe/Istanbul',
               runways: [
                 { id: '03R/21L', end1: '03R', hdg1: 32, end2: '21L', hdg2: 212, lenM: 3500, surface: 'Beton' },
                 { id: '03L/21R', end1: '03L', hdg1: 32, end2: '21R', hdg2: 212, lenM: 3500, surface: 'Beton' }
               ]},
-            { icao: 'LTFO', iata: 'RZV', name: 'Rize-Artvin Havalimanı', city: 'Rize', country: 'Türkiye', cc: 'TR', elevFt: 13, tz: 'Europe/Istanbul',
+            { icao: 'LTFO', iata: 'RZV', name: 'Rize-Artvin Havalimanı', city: 'Rize', country: 'Türkiye', cc: 'TR', lat: 41.1692, lon: 40.8289, elevFt: 13, tz: 'Europe/Istanbul',
               runways: [{ id: '06/24', end1: '06', hdg1: 63, end2: '24', hdg2: 243, lenM: 3000, surface: 'Asfalt' }]},
-            { icao: 'LTCB', iata: 'OGU', name: 'Ordu-Giresun Havalimanı', city: 'Ordu', country: 'Türkiye', cc: 'TR', elevFt: 13, tz: 'Europe/Istanbul',
-              runways: [{ id: '10/28', end1: '10', hdg1: 104, end2: '28', hdg2: 284, lenM: 3000, surface: 'Asfalt' }]},
-            { icao: 'LTAU', iata: 'ASR', name: 'Kayseri Erkilet Havalimanı', city: 'Kayseri', country: 'Türkiye', cc: 'TR', elevFt: 3449, tz: 'Europe/Istanbul',
+            { icao: 'LTAU', iata: 'ASR', name: 'Kayseri Erkilet Havalimanı', city: 'Kayseri', country: 'Türkiye', cc: 'TR', lat: 38.7704, lon: 35.4954, elevFt: 3449, tz: 'Europe/Istanbul',
               runways: [{ id: '07/25', end1: '07', hdg1: 71, end2: '25', hdg2: 251, lenM: 3000, surface: 'Beton' }]},
-            { icao: 'LTAJ', iata: 'GZT', name: 'Gaziantep Oğuzeli Havalimanı', city: 'Gaziantep', country: 'Türkiye', cc: 'TR', elevFt: 2305, tz: 'Europe/Istanbul',
+            { icao: 'LTAJ', iata: 'GZT', name: 'Gaziantep Oğuzeli Havalimanı', city: 'Gaziantep', country: 'Türkiye', cc: 'TR', lat: 36.9472, lon: 37.4787, elevFt: 2305, tz: 'Europe/Istanbul',
               runways: [{ id: '10/28', end1: '10', hdg1: 101, end2: '28', hdg2: 281, lenM: 3000, surface: 'Asfalt' }]},
-            { icao: 'LTCC', iata: 'DIY', name: 'Diyarbakır Havalimanı', city: 'Diyarbakır', country: 'Türkiye', cc: 'TR', elevFt: 2251, tz: 'Europe/Istanbul',
+            { icao: 'LTCC', iata: 'DIY', name: 'Diyarbakır Havalimanı', city: 'Diyarbakır', country: 'Türkiye', cc: 'TR', lat: 37.8939, lon: 40.2010, elevFt: 2251, tz: 'Europe/Istanbul',
               runways: [{ id: '16/34', end1: '16', hdg1: 156, end2: '34', hdg2: 336, lenM: 3550, surface: 'Beton' }]},
-            { icao: 'LTCE', iata: 'ERZ', name: 'Erzurum Havalimanı', city: 'Erzurum', country: 'Türkiye', cc: 'TR', elevFt: 5765, tz: 'Europe/Istanbul',
+            { icao: 'LTCE', iata: 'ERZ', name: 'Erzurum Havalimanı', city: 'Erzurum', country: 'Türkiye', cc: 'TR', lat: 39.9565, lon: 41.1702, elevFt: 5765, tz: 'Europe/Istanbul',
               runways: [
                 { id: '08L/26R', end1: '08L', hdg1: 81, end2: '26R', hdg2: 261, lenM: 3810, surface: 'Beton' },
                 { id: '08R/26L', end1: '08R', hdg1: 81, end2: '26L', hdg2: 261, lenM: 3810, surface: 'Beton' }
               ]},
-            { icao: 'LTCI', iata: 'VAN', name: 'Van Ferit Melen Havalimanı', city: 'Van', country: 'Türkiye', cc: 'TR', elevFt: 5480, tz: 'Europe/Istanbul',
+            { icao: 'LTCI', iata: 'VAN', name: 'Van Ferit Melen Havalimanı', city: 'Van', country: 'Türkiye', cc: 'TR', lat: 38.4682, lon: 43.3323, elevFt: 5480, tz: 'Europe/Istanbul',
               runways: [{ id: '03/21', end1: '03', hdg1: 29, end2: '21', hdg2: 209, lenM: 2750, surface: 'Asfalt' }]},
-            { icao: 'LTFH', iata: 'SZF', name: 'Samsun Çarşamba Havalimanı', city: 'Samsun', country: 'Türkiye', cc: 'TR', elevFt: 18, tz: 'Europe/Istanbul',
+            { icao: 'LTFH', iata: 'SZF', name: 'Samsun Çarşamba Havalimanı', city: 'Samsun', country: 'Türkiye', cc: 'TR', lat: 41.2545, lon: 36.5671, elevFt: 18, tz: 'Europe/Istanbul',
               runways: [{ id: '13/31', end1: '13', hdg1: 128, end2: '31', hdg2: 308, lenM: 3000, surface: 'Beton' }]},
-            { icao: 'LTFG', iata: 'GZP', name: 'Gazipaşa-Alanya Havalimanı', city: 'Antalya', country: 'Türkiye', cc: 'TR', elevFt: 92, tz: 'Europe/Istanbul',
-              runways: [{ id: '08/26', end1: '08', hdg1: 82, end2: '26', hdg2: 262, lenM: 2350, surface: 'Beton' }]},
-            { icao: 'LTAZ', iata: 'NAV', name: 'Nevşehir Kapadokya Havalimanı', city: 'Nevşehir', country: 'Türkiye', cc: 'TR', elevFt: 3100, tz: 'Europe/Istanbul',
-              runways: [{ id: '11/29', end1: '11', hdg1: 110, end2: '29', hdg2: 290, lenM: 3000, surface: 'Beton' }]},
-            { icao: 'LTAY', iata: 'DNZ', name: 'Denizli Çardak Havalimanı', city: 'Denizli', country: 'Türkiye', cc: 'TR', elevFt: 2795, tz: 'Europe/Istanbul',
-              runways: [{ id: '05/23', end1: '05', hdg1: 55, end2: '23', hdg2: 235, lenM: 3000, surface: 'Asfalt' }]},
-            { icao: 'LTAN', iata: 'KYA', name: 'Konya Havalimanı', city: 'Konya', country: 'Türkiye', cc: 'TR', elevFt: 3392, tz: 'Europe/Istanbul',
-              runways: [
-                { id: '01L/19R', end1: '01L', hdg1: 10, end2: '19R', hdg2: 190, lenM: 3350, surface: 'Beton' },
-                { id: '01R/19L', end1: '01R', hdg1: 10, end2: '19L', hdg2: 190, lenM: 3350, surface: 'Beton' }
-              ]},
-            { icao: 'LTAT', iata: 'MLX', name: 'Malatya Erhaç Havalimanı', city: 'Malatya', country: 'Türkiye', cc: 'TR', elevFt: 2828, tz: 'Europe/Istanbul',
-              runways: [
-                { id: '03R/21L', end1: '03R', hdg1: 29, end2: '21L', hdg2: 209, lenM: 3350, surface: 'Asfalt' },
-                { id: '03L/21R', end1: '03L', hdg1: 29, end2: '21R', hdg2: 209, lenM: 3350, surface: 'Asfalt' }
-              ]},
-            { icao: 'LTCA', iata: 'EZS', name: 'Elazığ Havalimanı', city: 'Elazığ', country: 'Türkiye', cc: 'TR', elevFt: 2927, tz: 'Europe/Istanbul',
-              runways: [{ id: '07/25', end1: '07', hdg1: 71, end2: '25', hdg2: 251, lenM: 3000, surface: 'Beton' }]},
-            { icao: 'LTCS', iata: 'GNY', name: 'Şanlıurfa GAP Havalimanı', city: 'Şanlıurfa', country: 'Türkiye', cc: 'TR', elevFt: 2700, tz: 'Europe/Istanbul',
-              runways: [{ id: '04/22', end1: '04', hdg1: 38, end2: '22', hdg2: 218, lenM: 4000, surface: 'Asfalt' }]},
-            { icao: 'LTDA', iata: 'HTY', name: 'Hatay Havalimanı', city: 'Hatay', country: 'Türkiye', cc: 'TR', elevFt: 269, tz: 'Europe/Istanbul',
-              runways: [{ id: '04/22', end1: '04', hdg1: 41, end2: '22', hdg2: 221, lenM: 3000, surface: 'Beton' }]},
-            { icao: 'LTBR', iata: 'YEI', name: 'Bursa Yenişehir Havalimanı', city: 'Bursa', country: 'Türkiye', cc: 'TR', elevFt: 764, tz: 'Europe/Istanbul',
-              runways: [
-                { id: '07L/25R', end1: '07L', hdg1: 72, end2: '25R', hdg2: 252, lenM: 2993, surface: 'Asfalt' },
-                { id: '07R/25L', end1: '07R', hdg1: 72, end2: '25L', hdg2: 252, lenM: 2993, surface: 'Asfalt' }
-              ]},
-            { icao: 'LCEN', iata: 'ECN', name: 'Ercan Uluslararası Havalimanı', city: 'Lefkoşa', country: 'KKTC', cc: 'CY', elevFt: 403, tz: 'Asia/Nicosia',
+            { icao: 'LCEN', iata: 'ECN', name: 'Ercan Uluslararası Havalimanı', city: 'Lefkoşa', country: 'KKTC', cc: 'CY', lat: 35.1547, lon: 33.4961, elevFt: 403, tz: 'Asia/Nicosia',
               runways: [
                 { id: '11R/29L', end1: '11R', hdg1: 108, end2: '29L', hdg2: 288, lenM: 3200, surface: 'Asfalt' },
                 { id: '11L/29R', end1: '11L', hdg1: 108, end2: '29R', hdg2: 288, lenM: 2755, surface: 'Beton' }
               ]},
 
             // --- AVRUPA ---
-            { icao: 'EGLL', iata: 'LHR', name: 'London Heathrow Airport', city: 'Londra', country: 'Birleşik Krallık', cc: 'GB', elevFt: 83, tz: 'Europe/London',
+            { icao: 'EGLL', iata: 'LHR', name: 'London Heathrow Airport', city: 'Londra', country: 'Birleşik Krallık', cc: 'GB', lat: 51.4700, lon: -0.4543, elevFt: 83, tz: 'Europe/London',
               runways: [
                 { id: '09L/27R', end1: '09L', hdg1: 90, end2: '27R', hdg2: 270, lenM: 3901, surface: 'Asfalt' },
                 { id: '09R/27L', end1: '09R', hdg1: 90, end2: '27L', hdg2: 270, lenM: 3660, surface: 'Asfalt' }
               ]},
-            { icao: 'EGKK', iata: 'LGW', name: 'London Gatwick Airport', city: 'Londra', country: 'Birleşik Krallık', cc: 'GB', elevFt: 202, tz: 'Europe/London',
-              runways: [
-                { id: '08R/26L', end1: '08R', hdg1: 79, end2: '26L', hdg2: 259, lenM: 3316, surface: 'Asfalt' },
-                { id: '08L/26R', end1: '08L', hdg1: 79, end2: '26R', hdg2: 259, lenM: 2565, surface: 'Asfalt' }
-              ]},
-            { icao: 'EDDF', iata: 'FRA', name: 'Frankfurt am Main Airport', city: 'Frankfurt', country: 'Almanya', cc: 'DE', elevFt: 364, tz: 'Europe/Berlin',
+            { icao: 'EDDF', iata: 'FRA', name: 'Frankfurt am Main Airport', city: 'Frankfurt', country: 'Almanya', cc: 'DE', lat: 50.0379, lon: 8.5622, elevFt: 364, tz: 'Europe/Berlin',
               runways: [
                 { id: '07C/25C', end1: '07C', hdg1: 69, end2: '25C', hdg2: 249, lenM: 4000, surface: 'Asfalt' },
                 { id: '07R/25L', end1: '07R', hdg1: 69, end2: '25L', hdg2: 249, lenM: 4000, surface: 'Asfalt' },
                 { id: '07L/25R', end1: '07L', hdg1: 69, end2: '25R', hdg2: 249, lenM: 2800, surface: 'Beton' },
                 { id: '18 (Kalkış)', end1: '18', hdg1: 180, end2: null, hdg2: null, lenM: 4000, surface: 'Beton' }
               ]},
-            { icao: 'EDDM', iata: 'MUC', name: 'Munich Airport', city: 'Münih', country: 'Almanya', cc: 'DE', elevFt: 1487, tz: 'Europe/Berlin',
+            { icao: 'EDDM', iata: 'MUC', name: 'Munich Airport', city: 'Münih', country: 'Almanya', cc: 'DE', lat: 48.3537, lon: 11.7750, elevFt: 1487, tz: 'Europe/Berlin',
               runways: [
                 { id: '08L/26R', end1: '08L', hdg1: 80, end2: '26R', hdg2: 260, lenM: 4000, surface: 'Beton' },
                 { id: '08R/26L', end1: '08R', hdg1: 80, end2: '26L', hdg2: 260, lenM: 4000, surface: 'Beton' }
               ]},
-            { icao: 'EHAM', iata: 'AMS', name: 'Amsterdam Airport Schiphol', city: 'Amsterdam', country: 'Hollanda', cc: 'NL', elevFt: -11, tz: 'Europe/Amsterdam',
+            { icao: 'EHAM', iata: 'AMS', name: 'Amsterdam Airport Schiphol', city: 'Amsterdam', country: 'Hollanda', cc: 'NL', lat: 52.3105, lon: 4.7683, elevFt: -11, tz: 'Europe/Amsterdam',
               runways: [
                 { id: '18R/36L', end1: '18R', hdg1: 183, end2: '36L', hdg2: 3,   lenM: 3800, surface: 'Asfalt' },
                 { id: '18C/36C', end1: '18C', hdg1: 183, end2: '36C', hdg2: 3,   lenM: 3300, surface: 'Asfalt' },
                 { id: '18L/36R', end1: '18L', hdg1: 183, end2: '36R', hdg2: 3,   lenM: 3400, surface: 'Asfalt' },
                 { id: '09/27',   end1: '09',  hdg1: 87,  end2: '27',  hdg2: 267, lenM: 3453, surface: 'Asfalt' },
-                { id: '06/24',   end1: '06',  hdg1: 58,  end2: '24',  hdg2: 238, lenM: 3500, surface: 'Asfalt' },
-                { id: '04/22',   end1: '04',  hdg1: 41,  end2: '22',  hdg2: 221, lenM: 2014, surface: 'Asfalt' }
+                { id: '06/24',   end1: '06',  hdg1: 58,  end2: '24',  hdg2: 238, lenM: 3500, surface: 'Asfalt' }
               ]},
-            { icao: 'LFPG', iata: 'CDG', name: 'Paris Charles de Gaulle Airport', city: 'Paris', country: 'Fransa', cc: 'FR', elevFt: 392, tz: 'Europe/Paris',
+            { icao: 'LFPG', iata: 'CDG', name: 'Paris Charles de Gaulle Airport', city: 'Paris', country: 'Fransa', cc: 'FR', lat: 49.0097, lon: 2.5479, elevFt: 392, tz: 'Europe/Paris',
               runways: [
                 { id: '08L/26R', end1: '08L', hdg1: 85, end2: '26R', hdg2: 265, lenM: 4215, surface: 'Asfalt' },
                 { id: '08R/26L', end1: '08R', hdg1: 85, end2: '26L', hdg2: 265, lenM: 2700, surface: 'Asfalt' },
                 { id: '09L/27R', end1: '09L', hdg1: 85, end2: '27R', hdg2: 265, lenM: 2700, surface: 'Asfalt' },
                 { id: '09R/27L', end1: '09R', hdg1: 85, end2: '27L', hdg2: 265, lenM: 4200, surface: 'Asfalt' }
               ]},
-            { icao: 'LEMD', iata: 'MAD', name: 'Adolfo Suárez Madrid-Barajas', city: 'Madrid', country: 'İspanya', cc: 'ES', elevFt: 2001, tz: 'Europe/Madrid',
+            { icao: 'LEMD', iata: 'MAD', name: 'Adolfo Suárez Madrid-Barajas', city: 'Madrid', country: 'İspanya', cc: 'ES', lat: 40.4983, lon: -3.5676, elevFt: 2001, tz: 'Europe/Madrid',
               runways: [
                 { id: '18R/36L', end1: '18R', hdg1: 181, end2: '36L', hdg2: 1,   lenM: 4179, surface: 'Asfalt' },
-                { id: '18L/36R', end1: '18L', hdg1: 181, end2: '36R', hdg2: 1,   lenM: 3500, surface: 'Asfalt' },
-                { id: '14R/32L', end1: '14R', hdg1: 142, end2: '32L', hdg2: 322, lenM: 3988, surface: 'Asfalt' },
-                { id: '14L/32R', end1: '14L', hdg1: 142, end2: '32R', hdg2: 322, lenM: 3500, surface: 'Asfalt' }
+                { id: '18L/36R', end1: '18L', hdg1: 181, end2: '36R', hdg2: 1,   lenM: 3500, surface: 'Asfalt' }
               ]},
-            { icao: 'LIRF', iata: 'FCO', name: 'Roma Fiumicino Airport', city: 'Roma', country: 'İtalya', cc: 'IT', elevFt: 15, tz: 'Europe/Rome',
+            { icao: 'LIRF', iata: 'FCO', name: 'Roma Fiumicino Airport', city: 'Roma', country: 'İtalya', cc: 'IT', lat: 41.8003, lon: 12.2389, elevFt: 15, tz: 'Europe/Rome',
               runways: [
                 { id: '16R/34L', end1: '16R', hdg1: 161, end2: '34L', hdg2: 341, lenM: 3900, surface: 'Asfalt' },
-                { id: '16L/34R', end1: '16L', hdg1: 161, end2: '34R', hdg2: 341, lenM: 3900, surface: 'Asfalt' },
-                { id: '07/25',   end1: '07',  hdg1: 68,  end2: '25',  hdg2: 248, lenM: 3309, surface: 'Asfalt' }
+                { id: '16L/34R', end1: '16L', hdg1: 161, end2: '34R', hdg2: 341, lenM: 3900, surface: 'Asfalt' }
               ]},
-            { icao: 'LSZH', iata: 'ZRH', name: 'Zurich Airport', city: 'Zürih', country: 'İsviçre', cc: 'CH', elevFt: 1417, tz: 'Europe/Zurich',
+            { icao: 'LSZH', iata: 'ZRH', name: 'Zurich Airport', city: 'Zürih', country: 'İsviçre', cc: 'CH', lat: 47.4647, lon: 8.5492, elevFt: 1417, tz: 'Europe/Zurich',
               runways: [
                 { id: '16/34', end1: '16', hdg1: 155, end2: '34', hdg2: 335, lenM: 3700, surface: 'Beton' },
-                { id: '14/32', end1: '14', hdg1: 136, end2: '32', hdg2: 316, lenM: 3300, surface: 'Beton' },
-                { id: '10/28', end1: '10', hdg1: 96,  end2: '28', hdg2: 276, lenM: 2500, surface: 'Asfalt' }
+                { id: '14/32', end1: '14', hdg1: 136, end2: '32', hdg2: 316, lenM: 3300, surface: 'Beton' }
               ]},
-            { icao: 'LOWW', iata: 'VIE', name: 'Vienna International Airport', city: 'Viyana', country: 'Avusturya', cc: 'AT', elevFt: 600, tz: 'Europe/Vienna',
+            { icao: 'LOWW', iata: 'VIE', name: 'Vienna International Airport', city: 'Viyana', country: 'Avusturya', cc: 'AT', lat: 48.1103, lon: 16.5697, elevFt: 600, tz: 'Europe/Vienna',
               runways: [
                 { id: '11/29', end1: '11', hdg1: 114, end2: '29', hdg2: 294, lenM: 3500, surface: 'Asfalt' },
                 { id: '16/34', end1: '16', hdg1: 162, end2: '34', hdg2: 342, lenM: 3600, surface: 'Asfalt' }
               ]},
-            { icao: 'LGAV', iata: 'ATH', name: 'Athens International Airport', city: 'Atina', country: 'Yunanistan', cc: 'GR', elevFt: 308, tz: 'Europe/Athens',
+            { icao: 'LGAV', iata: 'ATH', name: 'Athens International Airport', city: 'Atina', country: 'Yunanistan', cc: 'GR', lat: 37.9364, lon: 23.9445, elevFt: 308, tz: 'Europe/Athens',
               runways: [
                 { id: '03L/21R', end1: '03L', hdg1: 34, end2: '21R', hdg2: 214, lenM: 3800, surface: 'Asfalt' },
                 { id: '03R/21L', end1: '03R', hdg1: 34, end2: '21L', hdg2: 214, lenM: 4000, surface: 'Asfalt' }
               ]},
 
-            // --- AMERİKA ---
-            { icao: 'KJFK', iata: 'JFK', name: 'New York John F. Kennedy Intl', city: 'New York', country: 'ABD', cc: 'US', elevFt: 13, tz: 'America/New_York',
+            // --- AMERİKA, ORTA DOĞU & ASYA ---
+            { icao: 'KJFK', iata: 'JFK', name: 'New York John F. Kennedy Intl', city: 'New York', country: 'ABD', cc: 'US', lat: 40.6413, lon: -73.7781, elevFt: 13, tz: 'America/New_York',
               runways: [
                 { id: '04L/22R', end1: '04L', hdg1: 44,  end2: '22R', hdg2: 224, lenM: 3682, surface: 'Beton' },
-                { id: '04R/22L', end1: '04R', hdg1: 44,  end2: '22L', hdg2: 224, lenM: 2560, surface: 'Asfalt' },
-                { id: '13L/31R', end1: '13L', hdg1: 134, end2: '31R', hdg2: 314, lenM: 3048, surface: 'Beton' },
                 { id: '13R/31L', end1: '13R', hdg1: 134, end2: '31L', hdg2: 314, lenM: 4423, surface: 'Beton' }
               ]},
-            { icao: 'KLAX', iata: 'LAX', name: 'Los Angeles International', city: 'Los Angeles', country: 'ABD', cc: 'US', elevFt: 128, tz: 'America/Los_Angeles',
+            { icao: 'KLAX', iata: 'LAX', name: 'Los Angeles International', city: 'Los Angeles', country: 'ABD', cc: 'US', lat: 33.9416, lon: -118.4085, elevFt: 128, tz: 'America/Los_Angeles',
               runways: [
-                { id: '06L/24R', end1: '06L', hdg1: 69, end2: '24R', hdg2: 249, lenM: 2720, surface: 'Beton' },
                 { id: '06R/24L', end1: '06R', hdg1: 69, end2: '24L', hdg2: 249, lenM: 3135, surface: 'Beton' },
-                { id: '07L/25R', end1: '07L', hdg1: 69, end2: '25R', hdg2: 249, lenM: 3939, surface: 'Beton' },
-                { id: '07R/25L', end1: '07R', hdg1: 69, end2: '25L', hdg2: 249, lenM: 3382, surface: 'Beton' }
+                { id: '07L/25R', end1: '07L', hdg1: 69, end2: '25R', hdg2: 249, lenM: 3939, surface: 'Beton' }
               ]},
-            { icao: 'KORD', iata: 'ORD', name: "Chicago O'Hare International", city: 'Chicago', country: 'ABD', cc: 'US', elevFt: 680, tz: 'America/Chicago',
-              runways: [
-                { id: '09L/27R', end1: '09L', hdg1: 93, end2: '27R', hdg2: 273, lenM: 2286, surface: 'Beton' },
-                { id: '09C/27C', end1: '09C', hdg1: 93, end2: '27C', hdg2: 273, lenM: 3427, surface: 'Beton' },
-                { id: '10L/28R', end1: '10L', hdg1: 93, end2: '28R', hdg2: 273, lenM: 3962, surface: 'Asfalt' },
-                { id: '10C/28C', end1: '10C', hdg1: 93, end2: '28C', hdg2: 273, lenM: 3292, surface: 'Beton' }
-              ]},
-            { icao: 'KATL', iata: 'ATL', name: 'Hartsfield-Jackson Atlanta', city: 'Atlanta', country: 'ABD', cc: 'US', elevFt: 1026, tz: 'America/New_York',
-              runways: [
-                { id: '08L/26R', end1: '08L', hdg1: 95, end2: '26R', hdg2: 275, lenM: 2743, surface: 'Beton' },
-                { id: '08R/26L', end1: '08R', hdg1: 95, end2: '26L', hdg2: 275, lenM: 3048, surface: 'Beton' },
-                { id: '09L/27R', end1: '09L', hdg1: 95, end2: '27R', hdg2: 275, lenM: 3776, surface: 'Beton' },
-                { id: '09R/27L', end1: '09R', hdg1: 95, end2: '27L', hdg2: 275, lenM: 2743, surface: 'Beton' }
-              ]},
-            { icao: 'KSFO', iata: 'SFO', name: 'San Francisco International', city: 'San Francisco', country: 'ABD', cc: 'US', elevFt: 13, tz: 'America/Los_Angeles',
-              runways: [
-                { id: '10L/28R', end1: '10L', hdg1: 104, end2: '28R', hdg2: 284, lenM: 3618, surface: 'Asfalt' },
-                { id: '10R/28L', end1: '10R', hdg1: 104, end2: '28L', hdg2: 284, lenM: 3231, surface: 'Asfalt' },
-                { id: '01L/19R', end1: '01L', hdg1: 14,  end2: '19R', hdg2: 194, lenM: 2332, surface: 'Asfalt' },
-                { id: '01R/19L', end1: '01R', hdg1: 14,  end2: '19L', hdg2: 194, lenM: 2637, surface: 'Asfalt' }
-              ]},
-            { icao: 'CYYZ', iata: 'YYZ', name: 'Toronto Pearson International', city: 'Toronto', country: 'Kanada', cc: 'CA', elevFt: 569, tz: 'America/Toronto',
-              runways: [
-                { id: '05/23',   end1: '05',  hdg1: 57,  end2: '23',  hdg2: 237, lenM: 3389, surface: 'Asfalt' },
-                { id: '06L/24R', end1: '06L', hdg1: 57,  end2: '24R', hdg2: 237, lenM: 2956, surface: 'Asfalt' },
-                { id: '15L/33R', end1: '15L', hdg1: 147, end2: '33R', hdg2: 327, lenM: 3368, surface: 'Asfalt' }
-              ]},
-
-            // --- ORTA DOĞU, ASYA & OKYANUSYA ---
-            { icao: 'OMDB', iata: 'DXB', name: 'Dubai International Airport', city: 'Dubai', country: 'BAE', cc: 'AE', elevFt: 62, tz: 'Asia/Dubai',
+            { icao: 'OMDB', iata: 'DXB', name: 'Dubai International Airport', city: 'Dubai', country: 'BAE', cc: 'AE', lat: 25.2532, lon: 55.3657, elevFt: 62, tz: 'Asia/Dubai',
               runways: [
                 { id: '12L/30R', end1: '12L', hdg1: 120, end2: '30R', hdg2: 300, lenM: 4000, surface: 'Asfalt' },
                 { id: '12R/30L', end1: '12R', hdg1: 120, end2: '30L', hdg2: 300, lenM: 4447, surface: 'Asfalt' }
               ]},
-            { icao: 'OTHH', iata: 'DOH', name: 'Hamad International Airport', city: 'Doha', country: 'Katar', cc: 'QA', elevFt: 13, tz: 'Asia/Qatar',
+            { icao: 'OTHH', iata: 'DOH', name: 'Hamad International Airport', city: 'Doha', country: 'Katar', cc: 'QA', lat: 25.2731, lon: 51.6081, elevFt: 13, tz: 'Asia/Qatar',
               runways: [
                 { id: '16L/34R', end1: '16L', hdg1: 156, end2: '34R', hdg2: 336, lenM: 4850, surface: 'Asfalt' },
                 { id: '16R/34L', end1: '16R', hdg1: 156, end2: '34L', hdg2: 336, lenM: 4250, surface: 'Asfalt' }
               ]},
-            { icao: 'WSSS', iata: 'SIN', name: 'Singapore Changi Airport', city: 'Singapur', country: 'Singapur', cc: 'SG', elevFt: 22, tz: 'Asia/Singapore',
-              runways: [
-                { id: '02L/20R', end1: '02L', hdg1: 23, end2: '20R', hdg2: 203, lenM: 4000, surface: 'Asfalt' },
-                { id: '02C/20C', end1: '02C', hdg1: 23, end2: '20C', hdg2: 203, lenM: 4000, surface: 'Asfalt' }
-              ]},
-            { icao: 'RJTT', iata: 'HND', name: 'Tokyo Haneda Airport', city: 'Tokyo', country: 'Japonya', cc: 'JP', elevFt: 35, tz: 'Asia/Tokyo',
+            { icao: 'RJTT', iata: 'HND', name: 'Tokyo Haneda Airport', city: 'Tokyo', country: 'Japonya', cc: 'JP', lat: 35.5494, lon: 139.7798, elevFt: 35, tz: 'Asia/Tokyo',
               runways: [
                 { id: '16L/34R', end1: '16L', hdg1: 157, end2: '34R', hdg2: 337, lenM: 3000, surface: 'Asfalt' },
-                { id: '16R/34L', end1: '16R', hdg1: 157, end2: '34L', hdg2: 337, lenM: 3000, surface: 'Asfalt' },
-                { id: '04/22',   end1: '04',  hdg1: 42,  end2: '22',  hdg2: 222, lenM: 2500, surface: 'Asfalt' },
-                { id: '05/23',   end1: '05',  hdg1: 52,  end2: '23',  hdg2: 232, lenM: 2500, surface: 'Asfalt' }
-              ]},
-            { icao: 'YSSY', iata: 'SYD', name: 'Sydney Kingsford Smith', city: 'Sidney', country: 'Avustralya', cc: 'AU', elevFt: 21, tz: 'Australia/Sydney',
-              runways: [
-                { id: '16R/34L', end1: '16R', hdg1: 155, end2: '34L', hdg2: 335, lenM: 3962, surface: 'Asfalt' },
-                { id: '16L/34R', end1: '16L', hdg1: 155, end2: '34R', hdg2: 335, lenM: 2438, surface: 'Asfalt' },
-                { id: '07/25',   end1: '07',  hdg1: 63,  end2: '25',  hdg2: 243, lenM: 2530, surface: 'Asfalt' }
+                { id: '04/22',   end1: '04',  hdg1: 42,  end2: '22',  hdg2: 222, lenM: 2500, surface: 'Asfalt' }
               ]}
         ];
 
-        // ISO Ülke Kodları -> Türkçe Adlar
         const COUNTRY_NAMES_TR = {
             TR: 'Türkiye', US: 'ABD', GB: 'Birleşik Krallık', DE: 'Almanya', FR: 'Fransa',
             NL: 'Hollanda', ES: 'İspanya', IT: 'İtalya', CH: 'İsviçre', AT: 'Avusturya',
@@ -932,61 +944,39 @@
             AL: 'Arnavutluk', MT: 'Malta', UA: 'Ukrayna', RU: 'Rusya', AZ: 'Azerbaycan',
             GE: 'Gürcistan', AE: 'BAE', QA: 'Katar', SA: 'Suudi Arabistan', KW: 'Kuveyt',
             OM: 'Umman', BH: 'Bahreyn', JO: 'Ürdün', LB: 'Lübnan', IR: 'İran', IQ: 'Irak',
-            EG: 'Mısır', MA: 'Fas', TN: 'Tunus', DZ: 'Cezayir', ET: 'Etiyopya', KE: 'Kenya',
-            NG: 'Nijerya', ZA: 'Güney Afrika', MU: 'Mauritius', KZ: 'Kazakistan', UZ: 'Özbekistan',
-            CA: 'Kanada', MX: 'Meksika', PA: 'Panama', PE: 'Peru', BR: 'Brezilya',
-            AR: 'Arjantin', CL: 'Şili', CO: 'Kolombiya', JP: 'Japonya', KR: 'Güney Kore',
-            CN: 'Çin', HK: 'Hong Kong', TW: 'Tayvan', SG: 'Singapur', MY: 'Malezya',
-            TH: 'Tayland', VN: 'Vietnam', ID: 'Endonezya', PH: 'Filipinler', IN: 'Hindistan',
-            PK: 'Pakistan', AU: 'Avustralya', NZ: 'Yeni Zelanda'
+            EG: 'Mısır', MA: 'Fas', TN: 'Tunus', DZ: 'Cezayir', ZA: 'Güney Afrika',
+            CA: 'Kanada', MX: 'Meksika', BR: 'Brezilya', AR: 'Arjantin', CL: 'Şili',
+            JP: 'Japonya', KR: 'Güney Kore', CN: 'Çin', HK: 'Hong Kong', TW: 'Tayvan',
+            SG: 'Singapur', MY: 'Malezya', TH: 'Tayland', IN: 'Hindistan', AU: 'Avustralya', NZ: 'Yeni Zelanda'
         };
 
-        // Tek saat dilimli ülkeler için kesin IANA saat dilimi haritası
         const COUNTRY_DEFAULT_TZ = {
             TR: 'Europe/Istanbul', CY: 'Asia/Nicosia', GB: 'Europe/London', IE: 'Europe/Dublin',
             DE: 'Europe/Berlin', FR: 'Europe/Paris', NL: 'Europe/Amsterdam', BE: 'Europe/Brussels',
-            LU: 'Europe/Luxembourg', CH: 'Europe/Zurich', AT: 'Europe/Vienna', IT: 'Europe/Rome',
-            ES: 'Europe/Madrid', PT: 'Europe/Lisbon', GR: 'Europe/Athens', DK: 'Europe/Copenhagen',
-            SE: 'Europe/Stockholm', NO: 'Europe/Oslo', FI: 'Europe/Helsinki', IS: 'Atlantic/Reykjavik',
-            PL: 'Europe/Warsaw', CZ: 'Europe/Prague', SK: 'Europe/Bratislava', HU: 'Europe/Budapest',
-            RO: 'Europe/Bucharest', BG: 'Europe/Sofia', HR: 'Europe/Zagreb', RS: 'Europe/Belgrade',
-            SI: 'Europe/Ljubljana', BA: 'Europe/Sarajevo', MK: 'Europe/Skopje', AL: 'Europe/Tirane',
-            MT: 'Europe/Malta', UA: 'Europe/Kyiv', AZ: 'Asia/Baku', GE: 'Asia/Tbilisi', AM: 'Asia/Yerevan',
+            CH: 'Europe/Zurich', AT: 'Europe/Vienna', IT: 'Europe/Rome', ES: 'Europe/Madrid',
+            PT: 'Europe/Lisbon', GR: 'Europe/Athens', DK: 'Europe/Copenhagen', SE: 'Europe/Stockholm',
+            NO: 'Europe/Oslo', FI: 'Europe/Helsinki', IS: 'Atlantic/Reykjavik', PL: 'Europe/Warsaw',
+            CZ: 'Europe/Prague', HU: 'Europe/Budapest', RO: 'Europe/Bucharest', BG: 'Europe/Sofia',
+            HR: 'Europe/Zagreb', RS: 'Europe/Belgrade', AZ: 'Asia/Baku', GE: 'Asia/Tbilisi',
             AE: 'Asia/Dubai', QA: 'Asia/Qatar', SA: 'Asia/Riyadh', KW: 'Asia/Kuwait',
             OM: 'Asia/Muscat', BH: 'Asia/Bahrain', JO: 'Asia/Amman', LB: 'Asia/Beirut',
-            IL: 'Asia/Jerusalem', IR: 'Asia/Tehran', IQ: 'Asia/Baghdad', EG: 'Africa/Cairo',
-            MA: 'Africa/Casablanca', TN: 'Africa/Tunis', DZ: 'Africa/Algiers', ET: 'Africa/Addis_Ababa',
-            KE: 'Africa/Nairobi', NG: 'Africa/Lagos', ZA: 'Africa/Johannesburg', MU: 'Indian/Mauritius',
-            UZ: 'Asia/Tashkent', PK: 'Asia/Karachi', IN: 'Asia/Kolkata', LK: 'Asia/Colombo',
-            BD: 'Asia/Dhaka', TH: 'Asia/Bangkok', VN: 'Asia/Ho_Chi_Minh', MY: 'Asia/Kuala_Lumpur',
-            SG: 'Asia/Singapore', PH: 'Asia/Manila', HK: 'Asia/Hong_Kong', TW: 'Asia/Taipei',
-            CN: 'Asia/Shanghai', KR: 'Asia/Seoul', JP: 'Asia/Tokyo', NZ: 'Pacific/Auckland',
-            PA: 'America/Panama', CO: 'America/Bogota', PE: 'America/Lima', CL: 'America/Santiago',
-            AR: 'America/Argentina/Buenos_Aires', UY: 'America/Montevideo', VE: 'America/Caracas',
-            DO: 'America/Santo_Domingo', CU: 'America/Havana', JM: 'America/Jamaica', CR: 'America/Costa_Rica'
+            IR: 'Asia/Tehran', IQ: 'Asia/Baghdad', EG: 'Africa/Cairo', MA: 'Africa/Casablanca',
+            TN: 'Africa/Tunis', ZA: 'Africa/Johannesburg', IN: 'Asia/Kolkata', TH: 'Asia/Bangkok',
+            MY: 'Asia/Kuala_Lumpur', SG: 'Asia/Singapore', HK: 'Asia/Hong_Kong', TW: 'Asia/Taipei',
+            CN: 'Asia/Shanghai', KR: 'Asia/Seoul', JP: 'Asia/Tokyo', NZ: 'Pacific/Auckland'
         };
 
-        // Harici ICAO önekleri için saat dilimi yedeği
         const ICAO_PREFIX_TZ = {
-            LT: 'Europe/Istanbul', LC: 'Asia/Nicosia', EG: 'Europe/London', EI: 'Europe/Dublin',
-            ED: 'Europe/Berlin', ET: 'Europe/Berlin', LF: 'Europe/Paris', EH: 'Europe/Amsterdam',
-            EB: 'Europe/Brussels', LS: 'Europe/Zurich', LO: 'Europe/Vienna', LI: 'Europe/Rome',
-            LE: 'Europe/Madrid', LP: 'Europe/Lisbon', LG: 'Europe/Athens', EK: 'Europe/Copenhagen',
-            ES: 'Europe/Stockholm', EN: 'Europe/Oslo', EF: 'Europe/Helsinki', BI: 'Atlantic/Reykjavik',
-            EP: 'Europe/Warsaw', LK: 'Europe/Prague', LH: 'Europe/Budapest', LR: 'Europe/Bucharest',
-            LB: 'Europe/Sofia', LD: 'Europe/Zagreb', LY: 'Europe/Belgrade', OM: 'Asia/Dubai',
-            OT: 'Asia/Qatar', OE: 'Asia/Riyadh', OK: 'Asia/Kuwait', OO: 'Asia/Muscat',
-            OB: 'Asia/Bahrain', OJ: 'Asia/Amman', OL: 'Asia/Beirut', OI: 'Asia/Tehran',
-            OR: 'Asia/Baghdad', HE: 'Africa/Cairo', GM: 'Africa/Casablanca', DT: 'Africa/Tunis',
-            FA: 'Africa/Johannesburg', UB: 'Asia/Baku', UG: 'Asia/Tbilisi', RJ: 'Asia/Tokyo',
-            RK: 'Asia/Seoul', WS: 'Asia/Singapore', WM: 'Asia/Kuala_Lumpur', VT: 'Asia/Bangkok',
-            VH: 'Asia/Hong_Kong', RC: 'Asia/Taipei', ZB: 'Asia/Shanghai', ZS: 'Asia/Shanghai',
-            ZG: 'Asia/Shanghai', ZU: 'Asia/Shanghai', VI: 'Asia/Kolkata', VA: 'Asia/Kolkata',
-            VO: 'Asia/Kolkata', OP: 'Asia/Karachi', NZ: 'Pacific/Auckland'
+            LT: 'Europe/Istanbul', LC: 'Asia/Nicosia', EG: 'Europe/London', ED: 'Europe/Berlin',
+            LF: 'Europe/Paris', EH: 'Europe/Amsterdam', EB: 'Europe/Brussels', LS: 'Europe/Zurich',
+            LO: 'Europe/Vienna', LI: 'Europe/Rome', LE: 'Europe/Madrid', LP: 'Europe/Lisbon',
+            LG: 'Europe/Athens', OM: 'Asia/Dubai', OT: 'Asia/Qatar', OE: 'Asia/Riyadh',
+            HE: 'Africa/Cairo', UB: 'Asia/Baku', UG: 'Asia/Tbilisi', RJ: 'Asia/Tokyo',
+            RK: 'Asia/Seoul', WS: 'Asia/Singapore', ZB: 'Asia/Shanghai', ZS: 'Asia/Shanghai'
         };
 
         /**
-         * 2. UYGULAMA DURUMU (STATE) & YARDIMCILAR
+         * 2. UYGULAMA DURUMU (STATE) & FAVORİLER
          */
         let currentAirport = null;
         let currentMetarParsed = null;
@@ -995,8 +985,13 @@
         let currentRunwayResults = [];
         let selectedRunwayName = null;
         let activeWeatherTab = 'metar';
+        let activeMainView = 'airport';
         let activeWeatherSessionId = 0;
         let dbSyncScheduled = false;
+
+        // Uçuş Kıyaslama Durumu
+        let compareDepIcao = 'LTBJ';
+        let compareArrIcao = 'LTFM';
 
         const WEATHER_CACHE_TTL_MS = 2 * 60 * 1000;
         const weatherCache = new Map();
@@ -1005,28 +1000,23 @@
         const globalAirportsMap = new Map();
         let globalAirportsList = [];
 
+        const FAV_STORAGE_KEY = 'aeroops_favorites_v1';
+        let favoriteIcaos = [];
+
         function normalizeTurkish(str) {
             return (str || '')
                 .toLocaleLowerCase('tr-TR')
-                .replace(/ı/g, 'i')
-                .replace(/ğ/g, 'g')
-                .replace(/ü/g, 'u')
-                .replace(/ş/g, 's')
-                .replace(/ö/g, 'o')
-                .replace(/ç/g, 'c')
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '');
+                .replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u')
+                .replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c')
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         }
 
         function escapeHtml(str) {
             return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         }
 
-        // Yerel meydanları haritaya ve arama indeksine ekle
         AIRPORTS_DB.forEach(ap => {
             ap._normIcao = ap.icao.toLowerCase();
             ap._normIata = (ap.iata || '').toLowerCase();
@@ -1035,8 +1025,104 @@
             localAirportMap.set(ap.icao, ap);
         });
 
+        function loadFavorites() {
+            try {
+                const raw = localStorage.getItem(FAV_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                favoriteIcaos = Array.isArray(parsed) ? parsed.filter(x => /^[A-Z0-9]{4}$/.test(x)) : [];
+            } catch {
+                favoriteIcaos = [];
+            }
+            renderFavoritesBar();
+        }
+
+        function saveFavorites() {
+            try {
+                localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(favoriteIcaos));
+            } catch {}
+        }
+
+        function toggleFavoriteCurrent() {
+            if (!currentAirport) return;
+            const icao = currentAirport.icao;
+            const idx = favoriteIcaos.indexOf(icao);
+            if (idx >= 0) {
+                favoriteIcaos.splice(idx, 1);
+                showToast(`${icao} favorilerden çıkarıldı.`, 'info');
+            } else {
+                favoriteIcaos.unshift(icao);
+                if (favoriteIcaos.length > 15) favoriteIcaos.pop();
+                showToast(`${icao} favorilere eklendi.`, 'success');
+            }
+            saveFavorites();
+            renderFavoritesBar();
+            updateFavoriteButtonUI();
+        }
+
+        function updateFavoriteButtonUI() {
+            const btn = document.getElementById('btn-toggle-favorite');
+            if (!btn || !currentAirport) return;
+            const isFav = favoriteIcaos.includes(currentAirport.icao);
+            if (isFav) {
+                btn.textContent = '★ Favori';
+                btn.className = 'px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/50 font-mono text-xs text-amber-300 font-bold transition cursor-pointer';
+            } else {
+                btn.textContent = '☆ Favori';
+                btn.className = 'px-2 py-0.5 rounded bg-efb-bg hover:bg-amber-500/15 border border-efb-border hover:border-amber-500/40 font-mono text-xs text-slate-400 transition cursor-pointer';
+            }
+        }
+
+        function renderFavoritesBar() {
+            const bar = document.getElementById('favorites-bar');
+            const list = document.getElementById('favorites-list');
+            if (!bar || !list) return;
+            if (!favoriteIcaos.length) {
+                bar.classList.add('hidden');
+                bar.classList.remove('flex');
+                return;
+            }
+            bar.classList.remove('hidden');
+            bar.classList.add('flex');
+            list.innerHTML = favoriteIcaos.map(icao => {
+                const isActive = currentAirport && currentAirport.icao === icao;
+                const cls = isActive
+                    ? 'px-2.5 py-1 rounded-md bg-amber-500/25 text-amber-200 border border-amber-400/70 font-mono text-xs font-bold transition cursor-pointer'
+                    : 'px-2.5 py-1 rounded-md bg-efb-bg hover:bg-amber-500/15 text-amber-300/90 border border-amber-500/30 font-mono text-xs font-medium transition cursor-pointer';
+                return `<button type="button" onclick="selectAirport('${icao}')" class="${cls}">${icao}</button>`;
+            }).join('');
+        }
+
         /**
-         * 3. CANLI ZULU (UTC) & SEÇİLİ MEYDAN YEREL SAATİ
+         * 3. ANA GÖRÜNÜM GEÇİŞİ (MEYDAN ANALİZİ <-> UÇUŞ KIYASLAMA)
+         */
+        function switchMainView(view) {
+            activeMainView = view;
+            const vAirport = document.getElementById('view-airport');
+            const vCompare = document.getElementById('view-compare');
+            const bAirport = document.getElementById('nav-view-airport');
+            const bCompare = document.getElementById('nav-view-compare');
+
+            if (view === 'airport') {
+                vAirport.classList.remove('hidden');
+                vCompare.classList.add('hidden');
+                bAirport.className = 'flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-mono text-xs font-bold tracking-wider transition cursor-pointer bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
+                bCompare.className = 'flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-mono text-xs font-bold tracking-wider transition cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent';
+            } else {
+                vAirport.classList.add('hidden');
+                vCompare.classList.remove('hidden');
+                bCompare.className = 'flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-mono text-xs font-bold tracking-wider transition cursor-pointer bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
+                bAirport.className = 'flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-mono text-xs font-bold tracking-wider transition cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent';
+
+                if (currentAirport && currentAirport.icao !== compareArrIcao) {
+                    compareDepIcao = currentAirport.icao;
+                    document.getElementById('dep-search-input').value = compareDepIcao;
+                }
+                refreshCompareBoth(false);
+            }
+        }
+
+        /**
+         * 4. CANLI ZULU (UTC) & SEÇİLİ MEYDAN YEREL SAATİ
          */
         const MONTHS_TR = ['OCA', 'ŞUB', 'MAR', 'NİS', 'MAY', 'HAZ', 'TEM', 'AĞU', 'EYL', 'EKİ', 'KAS', 'ARA'];
         const MONTHS_EN = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
@@ -1045,12 +1131,8 @@
         function resolveAirportTimezone(ap) {
             if (!ap) return { type: 'iana', tz: 'Europe/Istanbul' };
             if (ap.tz) return { type: 'iana', tz: ap.tz };
-
             const cc = (ap.cc || '').toUpperCase();
-            if (COUNTRY_DEFAULT_TZ[cc]) {
-                return { type: 'iana', tz: COUNTRY_DEFAULT_TZ[cc] };
-            }
-
+            if (COUNTRY_DEFAULT_TZ[cc]) return { type: 'iana', tz: COUNTRY_DEFAULT_TZ[cc] };
             if (typeof ap.lon === 'number' && !isNaN(ap.lon)) {
                 if (cc === 'US') {
                     if (ap.lon < -150) return { type: 'iana', tz: 'Pacific/Honolulu' };
@@ -1062,41 +1144,18 @@
                 }
                 if (cc === 'CA') {
                     if (ap.lon < -115) return { type: 'iana', tz: 'America/Vancouver' };
-                    if (ap.lon < -102) return { type: 'iana', tz: 'America/Edmonton' };
                     if (ap.lon < -88)  return { type: 'iana', tz: 'America/Winnipeg' };
-                    if (ap.lon < -65)  return { type: 'iana', tz: 'America/Toronto' };
-                    return { type: 'iana', tz: 'America/Halifax' };
+                    return { type: 'iana', tz: 'America/Toronto' };
                 }
                 if (cc === 'AU') {
                     if (ap.lon < 129) return { type: 'iana', tz: 'Australia/Perth' };
-                    if (ap.lon < 141) return { type: 'iana', tz: 'Australia/Adelaide' };
                     return { type: 'iana', tz: 'Australia/Sydney' };
-                }
-                if (cc === 'BR') {
-                    if (ap.lon < -58) return { type: 'iana', tz: 'America/Manaus' };
-                    return { type: 'iana', tz: 'America/Sao_Paulo' };
-                }
-                if (cc === 'MX') {
-                    if (ap.lon < -112) return { type: 'iana', tz: 'America/Tijuana' };
-                    if (ap.lon < -104) return { type: 'iana', tz: 'America/Mazatlan' };
-                    return { type: 'iana', tz: 'America/Mexico_City' };
-                }
-                if (cc === 'RU') {
-                    if (ap.lon < 48)  return { type: 'iana', tz: 'Europe/Moscow' };
-                    if (ap.lon < 68)  return { type: 'iana', tz: 'Asia/Yekaterinburg' };
-                    if (ap.lon < 90)  return { type: 'iana', tz: 'Asia/Novosibirsk' };
-                    if (ap.lon < 115) return { type: 'iana', tz: 'Asia/Irkutsk' };
-                    return { type: 'iana', tz: 'Asia/Vladivostok' };
                 }
                 const approxOffsetHours = Math.max(-12, Math.min(14, Math.round(ap.lon / 15)));
                 return { type: 'offset', offsetMin: approxOffsetHours * 60 };
             }
-
             const pfx = (ap.icao || '').slice(0, 2).toUpperCase();
-            if (ICAO_PREFIX_TZ[pfx]) {
-                return { type: 'iana', tz: ICAO_PREFIX_TZ[pfx] };
-            }
-
+            if (ICAO_PREFIX_TZ[pfx]) return { type: 'iana', tz: ICAO_PREFIX_TZ[pfx] };
             return { type: 'browser' };
         }
 
@@ -1123,34 +1182,20 @@
                     const asUtcMs = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
                     const refUtcMs = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), date.getUTCHours(), date.getUTCMinutes(), date.getUTCSeconds());
                     const offsetMin = Math.round((asUtcMs - refUtcMs) / 60000);
-                    return {
-                        year: parts.year, month: parts.month, day: parts.day,
-                        hour: parts.hour, minute: parts.minute, second: parts.second,
-                        offsetLabel: formatOffsetLabel(offsetMin)
-                    };
-                } catch {
-                    // Fallback
-                }
+                    return { year: parts.year, month: parts.month, day: parts.day, hour: parts.hour, minute: parts.minute, second: parts.second, offsetLabel: formatOffsetLabel(offsetMin) };
+                } catch {}
             }
             if (tzInfo.type === 'offset') {
                 const shifted = new Date(date.getTime() + tzInfo.offsetMin * 60000);
-                return {
-                    year: shifted.getUTCFullYear(), month: shifted.getUTCMonth() + 1, day: shifted.getUTCDate(),
-                    hour: shifted.getUTCHours(), minute: shifted.getUTCMinutes(), second: shifted.getUTCSeconds(),
-                    offsetLabel: formatOffsetLabel(tzInfo.offsetMin)
-                };
+                return { year: shifted.getUTCFullYear(), month: shifted.getUTCMonth() + 1, day: shifted.getUTCDate(), hour: shifted.getUTCHours(), minute: shifted.getUTCMinutes(), second: shifted.getUTCSeconds(), offsetLabel: formatOffsetLabel(tzInfo.offsetMin) };
             }
             const browserOffsetMin = -date.getTimezoneOffset();
-            return {
-                year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate(),
-                hour: date.getHours(), minute: date.getMinutes(), second: date.getSeconds(),
-                offsetLabel: formatOffsetLabel(browserOffsetMin)
-            };
+            return { year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate(), hour: date.getHours(), minute: date.getMinutes(), second: date.getSeconds(), offsetLabel: formatOffsetLabel(browserOffsetMin) };
         }
 
         function updateClocks() {
             const now = new Date();
-            document.getElementById('clock-utc').innerHTML = `${pad2(now.getUTCHours())}:${pad2(now.getUTCMinutes())}:${pad2(now.getUTCSeconds())} <span class="text-cyan-400 text-sm sm:text-base">Z</span>`;
+            document.getElementById('clock-utc').innerHTML = `${pad2(now.getUTCHours())}:${pad2(now.getUTCMinutes())}:${pad2(now.getUTCSeconds())} <span class="text-cyan-400 text-sm">Z</span>`;
             document.getElementById('date-utc').textContent = `${pad2(now.getUTCDate())} ${MONTHS_EN[now.getUTCMonth()]} ${now.getUTCFullYear()}`;
 
             const tzInfo = resolveAirportTimezone(currentAirport);
@@ -1162,7 +1207,7 @@
         }
 
         /**
-         * 4. BİLDİRİM (TOAST) & KOPYALAMA
+         * 5. BİLDİRİM (TOAST) & KOPYALAMA
          */
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
@@ -1205,11 +1250,11 @@
         }
 
         /**
-         * 5. OURAIRPORTS GLOBAL PİST VERİTABANI + INDEXEDDB ÖNBELLEK
+         * 6. OURAIRPORTS GLOBAL PİST & KOORDİNAT VERİTABANI + INDEXEDDB
          */
         const IDB_NAME = 'AeroOpsEFB_DB';
         const IDB_STORE = 'cache';
-        const IDB_KEY = 'ourairports_v22_global';
+        const IDB_KEY = 'ourairports_v30_global';
         const IDB_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
         function openCacheDB() {
@@ -1218,9 +1263,7 @@
                 const req = indexedDB.open(IDB_NAME, 1);
                 req.onupgradeneeded = (e) => {
                     const db = e.target.result;
-                    if (!db.objectStoreNames.contains(IDB_STORE)) {
-                        db.createObjectStore(IDB_STORE);
-                    }
+                    if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
                 };
                 req.onsuccess = () => resolve(req.result);
                 req.onerror = () => reject(req.error);
@@ -1236,9 +1279,7 @@
                     req.onsuccess = () => resolve(req.result || null);
                     req.onerror = () => resolve(null);
                 });
-            } catch {
-                return null;
-            }
+            } catch { return null; }
         }
 
         async function writeToIDB(key, value) {
@@ -1250,9 +1291,7 @@
                     tx.oncomplete = () => resolve(true);
                     tx.onerror = () => resolve(false);
                 });
-            } catch {
-                return false;
-            }
+            } catch { return false; }
         }
 
         function parseCsvLine(line) {
@@ -1262,12 +1301,8 @@
             for (let i = 0; i < line.length; i++) {
                 const ch = line[i];
                 if (ch === '"') {
-                    if (inQuotes && line[i + 1] === '"') {
-                        cur += '"';
-                        i++;
-                    } else {
-                        inQuotes = !inQuotes;
-                    }
+                    if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+                    else inQuotes = !inQuotes;
                 } else if (ch === ',' && !inQuotes) {
                     out.push(cur);
                     cur = '';
@@ -1317,23 +1352,21 @@
                 badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>Global DB: ${totalCount.toLocaleString('tr-TR')} Meydan (Pistli)</span>`;
             }
 
-            // Kullanıcı DB yüklenmeden harici bir ICAO açtıysa pistlerini hemen doldur
             if (currentAirport && !localAirportMap.has(currentAirport.icao) && globalAirportsMap.has(currentAirport.icao)) {
                 currentAirport = globalAirportsMap.get(currentAirport.icao);
                 renderAirportCard();
                 updateClocks();
-                if (currentMetarParsed) {
-                    updateCrosswindPanel(currentMetarParsed.wind);
-                } else {
-                    renderPendingRunwaysImmediate();
-                }
+                if (currentMetarParsed) updateCrosswindPanel(currentMetarParsed.wind);
+                else renderPendingRunwaysImmediate();
+            }
+            if (activeMainView === 'compare') {
+                updateFlightRouteStats();
             }
         }
 
         async function loadOurAirportsDatabase(allowNetwork = false) {
             const badge = document.getElementById('db-status-badge');
             try {
-                // Önce IndexedDB önbelleğine bak (çok hızlı)
                 const cached = await readFromIDB(IDB_KEY);
                 if (cached && cached.data && (Date.now() - cached.savedAt < IDB_TTL_MS)) {
                     hydrateGlobalAirports(cached.data);
@@ -1353,7 +1386,6 @@
 
                 const [apText, rwyText] = await Promise.all([apRes.text(), rwyRes.text()]);
 
-                // 1. Pistleri ICAO'ya göre grupla
                 const rwyLines = rwyText.split(/\r?\n/);
                 const rHeader = parseCsvLine(rwyLines[0] || '');
                 const rIdx = {
@@ -1393,32 +1425,26 @@
                     if (end2 && /^\d{1,2}[LCR]?$/.test(end2)) {
                         cleanEnd2 = end2;
                         hdg2 = Math.round(parseFloat(cols[rIdx.heHdg]));
-                        if (isNaN(hdg2) || hdg2 < 0 || hdg2 > 360) {
-                            hdg2 = ((hdg1 + 180 - 1) % 360) + 1;
-                        }
+                        if (isNaN(hdg2) || hdg2 < 0 || hdg2 > 360) hdg2 = ((hdg1 + 180 - 1) % 360) + 1;
                         if (hdg2 === 0) hdg2 = 360;
                     }
 
                     const arr = runwaysByIcao.get(apIdent) || [];
                     arr.push({
                         id: cleanEnd2 ? `${end1}/${cleanEnd2}` : end1,
-                        end1,
-                        hdg1,
-                        end2: cleanEnd2,
-                        hdg2,
-                        lenM,
+                        end1, hdg1, end2: cleanEnd2, hdg2, lenM,
                         surface: translateSurfaceTr(cols[rIdx.surface])
                     });
                     runwaysByIcao.set(apIdent, arr);
                 }
 
-                // 2. Büyük ve orta ölçekli meydanları birleştir
                 const apLines = apText.split(/\r?\n/);
                 const apHeader = parseCsvLine(apLines[0] || '');
                 const aIdx = {
                     ident: apHeader.indexOf('ident'),
                     type: apHeader.indexOf('type'),
                     name: apHeader.indexOf('name'),
+                    lat: apHeader.indexOf('latitude_deg'),
                     lon: apHeader.indexOf('longitude_deg'),
                     elev: apHeader.indexOf('elevation_ft'),
                     country: apHeader.indexOf('iso_country'),
@@ -1446,16 +1472,17 @@
 
                     const cc = (cols[aIdx.country] || 'INTL').trim().toUpperCase();
                     const elevVal = parseInt(cols[aIdx.elev], 10);
+                    const latVal = parseFloat(cols[aIdx.lat]);
                     const lonVal = parseFloat(cols[aIdx.lon]);
 
                     compiled.push({
-                        icao,
-                        iata,
+                        icao, iata,
                         name: (cols[aIdx.name] || `${icao} Airport`).trim(),
                         city: (cols[aIdx.city] || '').trim(),
                         country: COUNTRY_NAMES_TR[cc] || cc,
                         cc,
-                        lon: isNaN(lonVal) ? null : +lonVal.toFixed(2),
+                        lat: isNaN(latVal) ? null : +latVal.toFixed(4),
+                        lon: isNaN(lonVal) ? null : +lonVal.toFixed(4),
                         elevFt: isNaN(elevVal) ? null : elevVal,
                         runways: rwys
                     });
@@ -1471,22 +1498,41 @@
         }
 
         /**
-         * 6. MEYDAN ARAMA VE SEÇİMİ
+         * 7. MEYDAN ARAMA VE SEÇİMİ
          */
         function getAirportByIcao(icao) {
-            const up = icao.trim().toUpperCase();
+            const up = String(icao || '').trim().toUpperCase();
             if (localAirportMap.has(up)) return localAirportMap.get(up);
             if (globalAirportsMap.has(up)) return globalAirportsMap.get(up);
             return {
-                icao: up,
-                iata: '',
+                icao: up, iata: '',
                 name: `${up} Uluslararası İstasyonu`,
-                city: 'Harici Meydan',
-                country: 'Global',
-                cc: up.slice(0, 2),
-                elevFt: null,
-                runways: []
+                city: 'Harici Meydan', country: 'Global', cc: up.slice(0, 2),
+                lat: null, lon: null, elevFt: null, runways: []
             };
+        }
+
+        function searchAirportsList(rawQuery, limit = 10) {
+            const normQ = normalizeTurkish(rawQuery);
+            const matches = [];
+            const scoreMatch = (ap) => {
+                if (ap._normIcao === normQ || ap._normIata === normQ) return 100;
+                if (ap._normIcao.startsWith(normQ) || ap._normIata.startsWith(normQ)) return 80;
+                if (ap._normCity.startsWith(normQ)) return 60;
+                if (ap._normName.includes(normQ) || ap._normCity.includes(normQ)) return 40;
+                return 0;
+            };
+            for (const ap of AIRPORTS_DB) {
+                const sc = scoreMatch(ap);
+                if (sc > 0) matches.push({ ap, sc: sc + 5 });
+            }
+            for (const g of globalAirportsList) {
+                const sc = scoreMatch(g);
+                if (sc > 0) matches.push({ ap: g, sc });
+                if (matches.length > 60) break;
+            }
+            matches.sort((a, b) => b.sc - a.sc);
+            return matches.slice(0, limit).map(m => m.ap);
         }
 
         function updateQuickButtonsHighlight(icao) {
@@ -1508,6 +1554,27 @@
             document.getElementById('ap-iata').textContent = ap.iata ? `/ ${ap.iata}` : '';
             document.getElementById('ap-name').textContent = ap.name;
             document.getElementById('ap-city').textContent = ap.city ? `${ap.city}, ${ap.country}` : ap.country;
+            updateFavoriteButtonUI();
+
+            // Dış Trafik & Harita Kısayollarını Güncelle
+            const fr24El = document.getElementById('link-fr24');
+            const windyEl = document.getElementById('link-windy');
+            const skyEl = document.getElementById('link-skyvector');
+            if (fr24El) {
+                fr24El.href = ap.iata
+                    ? `https://www.flightradar24.com/airport/${ap.iata.toLowerCase()}`
+                    : `https://www.flightradar24.com`;
+            }
+            if (windyEl) {
+                windyEl.href = (typeof ap.lat === 'number' && typeof ap.lon === 'number')
+                    ? `https://www.windy.com/?${ap.lat},${ap.lon},10`
+                    : `https://www.windy.com/?${encodeURIComponent(ap.icao)}`;
+            }
+            if (skyEl) {
+                skyEl.href = (typeof ap.lat === 'number' && typeof ap.lon === 'number')
+                    ? `https://skyvector.com/?ll=${ap.lat},${ap.lon}&chart=301&zoom=3`
+                    : `https://skyvector.com/`;
+            }
 
             if (typeof ap.elevFt === 'number' && !isNaN(ap.elevFt)) {
                 const elevM = Math.round(ap.elevFt * 0.3048);
@@ -1550,13 +1617,12 @@
             currentMetarParsed = null;
             selectedRunwayName = null;
             updateQuickButtonsHighlight(cleanIcao);
+            renderFavoritesBar();
 
-            // 0ms ANINDA GÜNCELLEME: Meydan kartı + Meydan yerel saati + Pistler & Pusula
             renderAirportCard();
             updateClocks();
             renderPendingRunwaysImmediate();
 
-            // 2 dakikalık bellek önbelleğini kontrol et
             const cached = !forceRefresh ? weatherCache.get(cleanIcao) : null;
             if (cached && (Date.now() - cached.timestamp < WEATHER_CACHE_TTL_MS)) {
                 applyCachedWeather(cleanIcao, cached);
@@ -1573,33 +1639,8 @@
 
             function performSearch() {
                 const rawQuery = input.value.trim();
-                if (!rawQuery) {
-                    resultsBox.classList.add('hidden');
-                    return;
-                }
-                const normQ = normalizeTurkish(rawQuery);
-                const matches = [];
-
-                const scoreMatch = (ap) => {
-                    if (ap._normIcao === normQ || ap._normIata === normQ) return 100;
-                    if (ap._normIcao.startsWith(normQ) || ap._normIata.startsWith(normQ)) return 80;
-                    if (ap._normCity.startsWith(normQ)) return 60;
-                    if (ap._normName.includes(normQ) || ap._normCity.includes(normQ)) return 40;
-                    return 0;
-                };
-
-                for (const ap of AIRPORTS_DB) {
-                    const sc = scoreMatch(ap);
-                    if (sc > 0) matches.push({ ap, sc: sc + 5 });
-                }
-                for (const g of globalAirportsList) {
-                    const sc = scoreMatch(g);
-                    if (sc > 0) matches.push({ ap: g, sc });
-                    if (matches.length > 60) break;
-                }
-
-                matches.sort((a, b) => b.sc - a.sc);
-                const top = matches.slice(0, 12).map(m => m.ap);
+                if (!rawQuery) { resultsBox.classList.add('hidden'); return; }
+                const top = searchAirportsList(rawQuery, 12);
 
                 let html = top.map(ap => `
                     <button type="button" onclick="selectAirport('${ap.icao}')" class="w-full text-left px-3.5 py-2.5 hover:bg-cyan-500/15 transition flex items-center justify-between gap-2 cursor-pointer">
@@ -1640,11 +1681,8 @@
                 if (e.key === 'Enter') {
                     e.preventDefault();
                     const firstBtn = resultsBox.querySelector('button');
-                    if (firstBtn && !resultsBox.classList.contains('hidden')) {
-                        firstBtn.click();
-                    } else if (/^[A-Za-z0-9]{4}$/.test(input.value.trim())) {
-                        selectAirport(input.value.trim().toUpperCase());
-                    }
+                    if (firstBtn && !resultsBox.classList.contains('hidden')) firstBtn.click();
+                    else if (/^[A-Za-z0-9]{4}$/.test(input.value.trim())) selectAirport(input.value.trim().toUpperCase());
                 } else if (e.key === 'Escape') {
                     resultsBox.classList.add('hidden');
                 }
@@ -1653,13 +1691,9 @@
             goBtn.addEventListener('click', () => {
                 const raw = input.value.trim();
                 const firstBtn = resultsBox.querySelector('button');
-                if (/^[A-Za-z0-9]{4}$/.test(raw)) {
-                    selectAirport(raw.toUpperCase());
-                } else if (firstBtn && !resultsBox.classList.contains('hidden')) {
-                    firstBtn.click();
-                } else {
-                    performSearch();
-                }
+                if (/^[A-Za-z0-9]{4}$/.test(raw)) selectAirport(raw.toUpperCase());
+                else if (firstBtn && !resultsBox.classList.contains('hidden')) firstBtn.click();
+                else performSearch();
             });
 
             document.addEventListener('click', (e) => {
@@ -1670,7 +1704,7 @@
         }
 
         /**
-         * 7. METAR / TAF SEKMESİ & 2 KADEMELİ CANLI VERİ MOTORU
+         * 8. GELİŞMİŞ METAR & TAF VERİ MOTORU (Vercel /api/wx + Çoklu Yedek)
          */
         function switchWeatherTab(tab) {
             activeWeatherTab = tab;
@@ -1684,17 +1718,13 @@
             if (tab === 'metar') {
                 btnM.className = 'px-3.5 py-1.5 rounded-md font-mono text-xs font-bold tracking-wider transition cursor-pointer bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
                 btnT.className = 'px-3.5 py-1.5 rounded-md font-mono text-xs font-bold tracking-wider transition cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent flex items-center gap-1.5';
-                rawM.classList.remove('hidden');
-                rawT.classList.add('hidden');
-                decM.classList.remove('hidden');
-                decT.classList.add('hidden');
+                rawM.classList.remove('hidden'); rawT.classList.add('hidden');
+                decM.classList.remove('hidden'); decT.classList.add('hidden');
             } else {
                 btnT.className = 'px-3.5 py-1.5 rounded-md font-mono text-xs font-bold tracking-wider transition cursor-pointer bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1.5';
                 btnM.className = 'px-3.5 py-1.5 rounded-md font-mono text-xs font-bold tracking-wider transition cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent';
-                rawT.classList.remove('hidden');
-                rawM.classList.add('hidden');
-                decT.classList.remove('hidden');
-                decM.classList.add('hidden');
+                rawT.classList.remove('hidden'); rawM.classList.add('hidden');
+                decT.classList.remove('hidden'); decM.classList.add('hidden');
             }
         }
 
@@ -1736,13 +1766,30 @@
             return isValidTafText(joined, icao) ? joined : null;
         }
 
-        function raceFetchCandidates(candidates, timeoutMs = 8000) {
-            if (!candidates.length) {
-                return Promise.resolve({ ok: false, noDataConfirmed: false, hasEmptyOr404: false });
+        // Vercel üzerinde kendi /api/wx uç noktasını dener (varsa 150ms'de hem METAR hem TAF döner)
+        async function fetchFromLocalVercelApi(icao, type = 'both') {
+            if (!window.location.protocol.startsWith('http')) return null;
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 5500);
+            try {
+                const res = await fetch(`/api/wx?icao=${icao}&type=${type}`, { signal: ctrl.signal });
+                clearTimeout(timer);
+                if (!res.ok) return null;
+                const ct = res.headers.get('content-type') || '';
+                if (!ct.includes('application/json')) return null;
+                const data = await res.json();
+                if (data && (data.metar || data.taf)) return data;
+                return null;
+            } catch {
+                clearTimeout(timer);
+                return null;
             }
+        }
+
+        function raceFetchCandidates(candidates, timeoutMs = 8000) {
+            if (!candidates.length) return Promise.resolve({ ok: false, hasEmptyOr404: false });
             const controllers = [];
             let emptyOr404Count = 0;
-            let networkErrorCount = 0;
 
             const promises = candidates.map(c => new Promise(async (resolve, reject) => {
                 const ctrl = new AbortController();
@@ -1755,25 +1802,29 @@
                         emptyOr404Count++;
                         return reject(new Error('NO_DATA'));
                     }
-                    if (!res.ok) {
-                        networkErrorCount++;
-                        return reject(new Error(`HTTP_${res.status}`));
-                    }
-                    const text = (await res.text()).trim();
+                    if (!res.ok) return reject(new Error(`HTTP_${res.status}`));
+                    let text = (await res.text()).trim();
                     if (!text || text === '[]') {
                         emptyOr404Count++;
                         return reject(new Error('EMPTY'));
                     }
+                    // allorigins /get JSON sarmalayıcısı desteği
+                    if (c.unwrapJsonContents) {
+                        try {
+                            const wrapped = JSON.parse(text);
+                            text = (wrapped && wrapped.contents) ? String(wrapped.contents).trim() : '';
+                        } catch {
+                            return reject(new Error('WRAP_ERR'));
+                        }
+                    }
                     const parsed = c.parse(text);
-                    if (parsed) {
-                        resolve({ ok: true, data: parsed, source: c.source });
-                    } else {
+                    if (parsed) resolve({ ok: true, data: parsed, source: c.source });
+                    else {
                         emptyOr404Count++;
                         reject(new Error('PARSE_EMPTY'));
                     }
                 } catch (err) {
                     clearTimeout(timer);
-                    networkErrorCount++;
                     reject(err);
                 }
             }));
@@ -1783,11 +1834,7 @@
                     controllers.forEach(c => { try { c.abort(); } catch {} });
                     return winner;
                 })
-                .catch(() => ({
-                    ok: false,
-                    noDataConfirmed: emptyOr404Count > 0 && networkErrorCount === 0,
-                    hasEmptyOr404: emptyOr404Count > 0
-                }));
+                .catch(() => ({ ok: false, hasEmptyOr404: emptyOr404Count > 0 }));
         }
 
         function buildMetarRaceCandidates(icao) {
@@ -1808,11 +1855,8 @@
                     const metar = (item.rawOb || '').trim();
                     const taf = (item.rawTaf || '').trim();
                     if (!metar || !metar.toUpperCase().includes(icao)) return null;
-                    const validTaf = isValidTafText(taf, icao) ? taf : null;
-                    return { metar, taf: validTaf };
-                } catch {
-                    return null;
-                }
+                    return { metar, taf: isValidTafText(taf, icao) ? taf : null };
+                } catch { return null; }
             };
 
             const wave1 = [
@@ -1823,9 +1867,9 @@
             }
 
             const wave2 = [
+                { url: `https://api.allorigins.win/get?url=${encodeURIComponent(awcJsonUrl)}`, unwrapJsonContents: true, source: 'AWC', parse: parseAwcJson },
                 { url: `https://corsproxy.io/?url=${encodeURIComponent(awcJsonUrl)}`, source: 'AWC', parse: parseAwcJson },
-                { url: `https://api.allorigins.win/raw?url=${encodeURIComponent(noaaUrl)}`, source: 'NOAA', parse: parseRawMetar },
-                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(awcJsonUrl)}`, source: 'AWC', parse: parseAwcJson }
+                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(noaaUrl)}`, source: 'NOAA', parse: parseRawMetar }
             ];
             return { wave1, wave2 };
         }
@@ -1846,9 +1890,7 @@
                     if (!Array.isArray(arr) || !arr.length) return null;
                     const taf = (arr[0].rawTaf || '').trim();
                     return isValidTafText(taf, icao) ? { taf } : null;
-                } catch {
-                    return null;
-                }
+                } catch { return null; }
             };
 
             const wave1 = [];
@@ -1856,19 +1898,76 @@
                 wave1.push({ url: `${CUSTOM_PROXY_URL}${encodeURIComponent(awcRawUrl)}`, source: 'PROXY', parse: parseRawTaf });
             }
             wave1.push(
-                { url: `https://corsproxy.io/?url=${encodeURIComponent(awcRawUrl)}`, source: 'AWC', parse: parseRawTaf },
-                { url: `https://api.allorigins.win/raw?url=${encodeURIComponent(awcRawUrl)}`, source: 'AWC', parse: parseRawTaf },
-                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(noaaUrl)}`, source: 'NOAA', parse: parseRawTaf }
+                { url: `https://api.allorigins.win/get?url=${encodeURIComponent(awcRawUrl)}`, unwrapJsonContents: true, source: 'AWC', parse: parseRawTaf },
+                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(noaaUrl)}`, source: 'NOAA', parse: parseRawTaf },
+                { url: `https://corsproxy.io/?url=${encodeURIComponent(awcRawUrl)}`, source: 'AWC', parse: parseRawTaf }
             );
 
             const wave2 = [
-                { url: `https://api.allorigins.win/raw?url=${encodeURIComponent(noaaUrl)}`, source: 'NOAA', parse: parseRawTaf },
+                { url: `https://api.allorigins.win/get?url=${encodeURIComponent(noaaUrl)}`, unwrapJsonContents: true, source: 'NOAA', parse: parseRawTaf },
+                { url: `https://api.allorigins.win/get?url=${encodeURIComponent(awcJsonUrl)}`, unwrapJsonContents: true, source: 'AWC-JSON', parse: parseAwcJsonTaf },
                 { url: `https://corsproxy.io/?url=${encodeURIComponent(noaaUrl)}`, source: 'NOAA', parse: parseRawTaf },
-                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(awcRawUrl)}`, source: 'AWC', parse: parseRawTaf },
-                { url: `https://api.allorigins.win/raw?url=${encodeURIComponent(awcJsonUrl)}`, source: 'AWC-JSON', parse: parseAwcJsonTaf }
+                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(awcRawUrl)}`, source: 'AWC', parse: parseRawTaf }
             ];
 
             return { wave1, wave2 };
+        }
+
+        // Arka planda sessizce veri çeken genel yardımcı (Uçuş Kıyaslama modu da kullanır)
+        async function fetchWeatherRawPair(icao) {
+            const cached = weatherCache.get(icao);
+            if (cached && (Date.now() - cached.timestamp < WEATHER_CACHE_TTL_MS)) {
+                return cached;
+            }
+
+            // 1. Önce Vercel /api/wx sunucu fonksiyonunu dene (varsa tek seferde METAR + TAF verir)
+            const apiRes = await fetchFromLocalVercelApi(icao, 'both');
+            if (apiRes && (apiRes.metar || apiRes.taf)) {
+                const entry = {
+                    metar: apiRes.metar || null,
+                    taf: apiRes.taf || null,
+                    tafStatus: apiRes.taf ? 'OK' : 'NO_TAF',
+                    timestamp: Date.now()
+                };
+                weatherCache.set(icao, entry);
+                return entry;
+            }
+
+            // 2. Fallback: Tarayıcı proxy yarışı
+            const entry = { metar: null, taf: null, tafStatus: 'ERROR', timestamp: Date.now() };
+            const metarWaves = buildMetarRaceCandidates(icao);
+            let mRes = await raceFetchCandidates(metarWaves.wave1, 4500);
+            if (!mRes.ok) mRes = await raceFetchCandidates(metarWaves.wave2, 7500);
+            if (mRes.ok) {
+                entry.metar = mRes.data.metar;
+                if (mRes.data.taf) {
+                    entry.taf = mRes.data.taf;
+                    entry.tafStatus = 'OK';
+                }
+            }
+
+            if (!entry.taf) {
+                const tafWaves = buildTafRaceWaves(icao);
+                let tRes1 = await raceFetchCandidates(tafWaves.wave1, 7500);
+                if (tRes1.ok && tRes1.data.taf) {
+                    entry.taf = tRes1.data.taf;
+                    entry.tafStatus = 'OK';
+                } else {
+                    const tRes2 = await raceFetchCandidates(tafWaves.wave2, 8000);
+                    if (tRes2.ok && tRes2.data.taf) {
+                        entry.taf = tRes2.data.taf;
+                        entry.tafStatus = 'OK';
+                    } else if (tRes1.hasEmptyOr404 && tRes2.hasEmptyOr404) {
+                        entry.tafStatus = 'NO_TAF';
+                    }
+                }
+            }
+
+            if (entry.metar || entry.tafStatus === 'OK') {
+                entry.timestamp = Date.now();
+                weatherCache.set(icao, entry);
+            }
+            return entry;
         }
 
         function showTafNoDataState(icao) {
@@ -1905,9 +2004,7 @@
             document.getElementById('taf-error-box').classList.add('hidden');
             document.getElementById('taf-no-data-box').classList.add('hidden');
 
-            if (cached.metar) {
-                applyMetarString(cached.metar);
-            }
+            if (cached.metar) applyMetarString(cached.metar);
             if (cached.tafStatus === 'OK' && cached.taf) {
                 applyTafString(cached.taf);
                 setTafTabDot('ok');
@@ -1926,98 +2023,43 @@
             spinner.classList.add('animate-spin');
             setTafTabDot('loading');
 
-            // METAR UI yükleniyor
             document.getElementById('metar-error-box').classList.add('hidden');
             document.getElementById('metar-readonly-box').textContent = `${icao} için güncel METAR çekiliyor...`;
             document.getElementById('decoded-loading-state').classList.remove('hidden');
             document.getElementById('decoded-cards-grid').classList.add('hidden');
+            document.getElementById('dec-briefing-bar').classList.add('hidden');
             document.getElementById('dec-remarks-bar').classList.add('hidden');
 
-            // TAF UI yükleniyor
             document.getElementById('taf-error-box').classList.add('hidden');
             document.getElementById('taf-no-data-box').classList.add('hidden');
             document.getElementById('taf-readonly-box').textContent = `${icao} için güncel TAF çekiliyor...`;
             document.getElementById('taf-loading-state').classList.remove('hidden');
             document.getElementById('taf-timeline-container').classList.add('hidden');
 
-            let tafResolvedEarly = false;
-            const cacheEntry = { metar: null, taf: null, tafStatus: 'ERROR', timestamp: Date.now() };
-
-            // METAR 2 kademeli çekim
-            const metarWaves = buildMetarRaceCandidates(icao);
-            const metarPromise = (async () => {
-                let res = await raceFetchCandidates(metarWaves.wave1, 4500);
-                if (sessionId !== activeWeatherSessionId) return;
-                if (!res.ok) {
-                    res = await raceFetchCandidates(metarWaves.wave2, 7500);
-                }
-                if (sessionId !== activeWeatherSessionId) return;
-
-                if (res.ok) {
-                    cacheEntry.metar = res.data.metar;
-                    applyMetarString(res.data.metar);
-                    if (res.data.taf && !tafResolvedEarly) {
-                        tafResolvedEarly = true;
-                        cacheEntry.taf = res.data.taf;
-                        cacheEntry.tafStatus = 'OK';
-                        applyTafString(res.data.taf);
-                        setTafTabDot('ok');
-                    }
-                } else {
-                    currentRawMetar = '';
-                    document.getElementById('metar-readonly-box').textContent = `${icao} için canlı METAR verisi alınamadı.`;
-                    document.getElementById('metar-error-box').classList.remove('hidden');
-                    document.getElementById('decoded-loading-state').classList.add('hidden');
-                    document.getElementById('xwind-wind-badge').textContent = 'VERİ YOK';
-                }
-            })();
-
-            // TAF 2 kademeli çekim
-            const tafWaves = buildTafRaceWaves(icao);
-            const tafPromise = (async () => {
-                let res1 = await raceFetchCandidates(tafWaves.wave1, 8000);
-                if (sessionId !== activeWeatherSessionId || tafResolvedEarly) return;
-
-                if (res1.ok && res1.data.taf) {
-                    tafResolvedEarly = true;
-                    cacheEntry.taf = res1.data.taf;
-                    cacheEntry.tafStatus = 'OK';
-                    applyTafString(res1.data.taf);
-                    setTafTabDot('ok');
-                    return;
-                }
-
-                await new Promise(r => setTimeout(r, 350));
-                if (sessionId !== activeWeatherSessionId || tafResolvedEarly) return;
-
-                const res2 = await raceFetchCandidates(tafWaves.wave2, 8500);
-                if (sessionId !== activeWeatherSessionId || tafResolvedEarly) return;
-
-                if (res2.ok && res2.data.taf) {
-                    tafResolvedEarly = true;
-                    cacheEntry.taf = res2.data.taf;
-                    cacheEntry.tafStatus = 'OK';
-                    applyTafString(res2.data.taf);
-                    setTafTabDot('ok');
-                } else if (res1.hasEmptyOr404 && res2.hasEmptyOr404) {
-                    cacheEntry.tafStatus = 'NO_TAF';
-                    showTafNoDataState(icao);
-                    setTafTabDot('none');
-                } else {
-                    cacheEntry.tafStatus = 'ERROR';
-                    showTafErrorState(icao);
-                    setTafTabDot('error');
-                }
-            })();
-
-            await Promise.all([metarPromise, tafPromise]);
+            const data = await fetchWeatherRawPair(icao);
             if (sessionId !== activeWeatherSessionId) return;
 
             spinner.classList.remove('animate-spin');
 
-            if (cacheEntry.metar || cacheEntry.tafStatus === 'OK') {
-                cacheEntry.timestamp = Date.now();
-                weatherCache.set(icao, cacheEntry);
+            if (data.metar) {
+                applyMetarString(data.metar);
+            } else {
+                currentRawMetar = '';
+                document.getElementById('metar-readonly-box').textContent = `${icao} için canlı METAR verisi alınamadı.`;
+                document.getElementById('metar-error-box').classList.remove('hidden');
+                document.getElementById('decoded-loading-state').classList.add('hidden');
+                document.getElementById('xwind-wind-badge').textContent = 'VERİ YOK';
+            }
+
+            if (data.tafStatus === 'OK' && data.taf) {
+                applyTafString(data.taf);
+                setTafTabDot('ok');
+            } else if (data.tafStatus === 'NO_TAF') {
+                showTafNoDataState(icao);
+                setTafTabDot('none');
+            } else {
+                showTafErrorState(icao);
+                setTafTabDot('error');
             }
 
             if (!dbSyncScheduled) {
@@ -2055,13 +2097,10 @@
         }
 
         /**
-         * 8. METAR ÇÖZÜMLEYİCİ (PARSER) & KART GÖRÜNÜMÜ
+         * 9. METAR ÇÖZÜMLEYİCİ & KISA TÜRKÇE BRİFİNG
          */
         const WX_INTENSITY = { '-': 'Hafif', '+': 'Kuvvetli', VC: 'Civarında' };
-        const WX_DESC = {
-            MI: 'Sığ', PR: 'Kısmi', BC: 'Parçalı', DR: 'Alçak Savrulan',
-            BL: 'Savrulan', SH: 'Sağanak', TS: 'Orajlı / Gök Gürültülü', FZ: 'Dondurucu'
-        };
+        const WX_DESC = { MI: 'Sığ', PR: 'Kısmi', BC: 'Parçalı', DR: 'Alçak Savrulan', BL: 'Savrulan', SH: 'Sağanak', TS: 'Orajlı / Gök Gürültülü', FZ: 'Dondurucu' };
         const WX_PHENOM = {
             DZ: 'Çisenti', RA: 'Yağmur', SN: 'Kar', SG: 'Kar Greni', IC: 'Buz Kristali',
             PL: 'Buz Paleti', GR: 'Dolu', GS: 'Küçük Dolu', UP: 'Bilinmeyen Yağış',
@@ -2069,13 +2108,9 @@
             SA: 'Kum', HZ: 'Kuru Pus', PY: 'Serpinti', PO: 'Toz Hortumu',
             SQ: 'Bora / Fırtına', FC: 'Hortum', SS: 'Kum Fırtınası', DS: 'Toz Fırtınası'
         };
-
         const CLOUD_LABELS = {
-            FEW: 'Az Bulutlu (1-2/8)',
-            SCT: 'Parçalı Bulutlu (3-4/8)',
-            BKN: 'Çok Bulutlu (5-7/8)',
-            OVC: 'Kapalı (8/8)',
-            VV: 'Dikey Görüş (Tavan)'
+            FEW: 'Az Bulutlu (1-2/8)', SCT: 'Parçalı Bulutlu (3-4/8)',
+            BKN: 'Çok Bulutlu (5-7/8)', OVC: 'Kapalı (8/8)', VV: 'Dikey Görüş (Tavan)'
         };
 
         function decodeWeatherToken(tok) {
@@ -2096,12 +2131,8 @@
         function parseVisibilityTokens(tokens) {
             for (let i = 0; i < tokens.length; i++) {
                 const t = tokens[i];
-                if (t === 'CAVOK') {
-                    return { meters: 10000, text: 'CAVOK (≥10 km)', sub: 'Görüş açık, 5000 ft altı bulut & hava olayı yok', cavok: true };
-                }
-                if (t === '9999') {
-                    return { meters: 10000, text: '10 km ve üzeri', sub: 'Görüş mesafesi açık (9999)', cavok: false };
-                }
+                if (t === 'CAVOK') return { meters: 10000, text: 'CAVOK (≥10 km)', sub: 'Görüş açık, 5000 ft altı bulut & hava olayı yok', cavok: true };
+                if (t === '9999') return { meters: 10000, text: '10 km ve üzeri', sub: 'Görüş mesafesi açık (9999)', cavok: false };
                 if (/^\d{4}$/.test(t) && i > 0) {
                     const m = parseInt(t, 10);
                     return { meters: m, text: m >= 1000 ? `${(m / 1000).toFixed(1)} km (${m} m)` : `${m} metre`, sub: `${(m / 1609.34).toFixed(1)} SM`, cavok: false };
@@ -2112,13 +2143,8 @@
                     if (smClean.includes('/')) {
                         const [a, b] = smClean.split('/').map(Number);
                         smVal = b ? a / b : 1;
-                    } else {
-                        smVal = parseFloat(smClean) || 10;
-                    }
-                    // Önceki token tam sayıysa (ör. "1 1/2SM") ekle
-                    if (i > 0 && /^\d+$/.test(tokens[i - 1]) && smClean.includes('/')) {
-                        smVal += parseInt(tokens[i - 1], 10);
-                    }
+                    } else smVal = parseFloat(smClean) || 10;
+                    if (i > 0 && /^\d+$/.test(tokens[i - 1]) && smClean.includes('/')) smVal += parseInt(tokens[i - 1], 10);
                     const meters = Math.round(smVal * 1609.34);
                     const prefix = t.startsWith('P') ? '≥ ' : (t.startsWith('M') ? '< ' : '');
                     return { meters, text: `${prefix}${smVal} SM (${(meters / 1000).toFixed(1)} km)`, sub: `Yaklaşık ${meters} metre`, cavok: false };
@@ -2135,7 +2161,6 @@
                 }
             }
             const visSm = typeof visMeters === 'number' ? visMeters / 1609.34 : 10;
-
             if (ceilingFt < 500 || visSm < 1) return 'LIFR';
             if (ceilingFt < 1000 || visSm < 3) return 'IFR';
             if (ceilingFt <= 3000 || visSm <= 5) return 'MVFR';
@@ -2152,7 +2177,7 @@
             return styles[cat] || 'bg-efb-bg text-slate-400 border-efb-border';
         }
 
-        function parseMetar(raw) {
+        function parseMetar(raw, fallbackStation = '----') {
             const cleaned = String(raw || '').replace(/^(METAR|SPECI)\s+/i, '').trim();
             const rmkIdx = cleaned.search(/\bRMK\b/);
             const mainPart = rmkIdx >= 0 ? cleaned.slice(0, rmkIdx).trim() : cleaned;
@@ -2160,39 +2185,18 @@
 
             const tokens = mainPart.split(/\s+/);
             const result = {
-                raw: cleaned,
-                station: currentAirport ? currentAirport.icao : '----',
-                time: null,
-                wind: null,
-                vis: null,
-                clouds: [],
-                clearSkyText: '',
-                wx: [],
-                temp: null,
-                dew: null,
-                qnhHpa: null,
-                altInHg: null,
-                trend: '',
-                rmk: rmkPart,
-                flightCat: 'VFR'
+                raw: cleaned, station: fallbackStation, time: null, wind: null, vis: null,
+                clouds: [], clearSkyText: '', wx: [], temp: null, dew: null,
+                qnhHpa: null, altInHg: null, trend: '', rmk: rmkPart, flightCat: 'VFR'
             };
 
             let trendStart = -1;
             for (let i = 0; i < tokens.length; i++) {
                 const tok = tokens[i];
-                if (i === 0 && /^[A-Z0-9]{4}$/.test(tok)) {
-                    result.station = tok;
-                    continue;
-                }
-                if (/^(NOSIG|BECMG|TEMPO)$/.test(tok)) {
-                    trendStart = i;
-                    break;
-                }
+                if (i === 0 && /^[A-Z0-9]{4}$/.test(tok)) { result.station = tok; continue; }
+                if (/^(NOSIG|BECMG|TEMPO)$/.test(tok)) { trendStart = i; break; }
                 const tm = tok.match(/^(\d{2})(\d{2})(\d{2})Z$/);
-                if (tm) {
-                    result.time = { day: parseInt(tm[1], 10), hour: parseInt(tm[2], 10), min: parseInt(tm[3], 10) };
-                    continue;
-                }
+                if (tm) { result.time = { day: parseInt(tm[1], 10), hour: parseInt(tm[2], 10), min: parseInt(tm[3], 10) }; continue; }
                 const wm = tok.match(/^(VRB|\d{3})(\d{2,3})(?:G(\d{2,3}))?(KT|MPS)$/);
                 if (wm) {
                     const isMps = wm[4] === 'MPS';
@@ -2200,33 +2204,14 @@
                     const dir = wm[1] === 'VRB' ? 'VRB' : parseInt(wm[1], 10);
                     const spd = toKt(parseInt(wm[2], 10));
                     const gust = wm[3] ? toKt(parseInt(wm[3], 10)) : null;
-                    result.wind = {
-                        dir,
-                        speedKt: spd,
-                        gustKt: gust,
-                        isCalm: spd === 0 && dir !== 'VRB',
-                        isVrb: dir === 'VRB',
-                        varFrom: null,
-                        varTo: null
-                    };
+                    result.wind = { dir, speedKt: spd, gustKt: gust, isCalm: spd === 0 && dir !== 'VRB', isVrb: dir === 'VRB', varFrom: null, varTo: null };
                     continue;
                 }
                 const vm = tok.match(/^(\d{3})V(\d{3})$/);
-                if (vm && result.wind) {
-                    result.wind.varFrom = parseInt(vm[1], 10);
-                    result.wind.varTo = parseInt(vm[2], 10);
-                    continue;
-                }
-                if (/^(NSC|NCD|SKC|CLR)$/.test(tok)) {
-                    result.clearSkyText = tok === 'NSC' ? 'Önemli Bulut Yok (NSC)' : `Gökyüzü Açık (${tok})`;
-                    continue;
-                }
+                if (vm && result.wind) { result.wind.varFrom = parseInt(vm[1], 10); result.wind.varTo = parseInt(vm[2], 10); continue; }
+                if (/^(NSC|NCD|SKC|CLR)$/.test(tok)) { result.clearSkyText = tok === 'NSC' ? 'Önemli Bulut Yok (NSC)' : `Gökyüzü Açık (${tok})`; continue; }
                 const cm = tok.match(/^(FEW|SCT|BKN|OVC|VV)(\d{3}|\/\/\/)(CB|TCU)?$/);
-                if (cm) {
-                    const altFt = cm[2] === '///' ? null : parseInt(cm[2], 10) * 100;
-                    result.clouds.push({ code: cm[1], altFt, type: cm[3] || '' });
-                    continue;
-                }
+                if (cm) { result.clouds.push({ code: cm[1], altFt: cm[2] === '///' ? null : parseInt(cm[2], 10) * 100, type: cm[3] || '' }); continue; }
                 const tdm = tok.match(/^(M?\d{2})\/(M?\d{2})?$/);
                 if (tdm) {
                     const parseT = s => s ? (s.startsWith('M') ? -parseInt(s.slice(1), 10) : parseInt(s, 10)) : null;
@@ -2235,37 +2220,50 @@
                     continue;
                 }
                 const qm = tok.match(/^Q(\d{4})$/);
-                if (qm) {
-                    result.qnhHpa = parseInt(qm[1], 10);
-                    result.altInHg = +(result.qnhHpa * 0.02953).toFixed(2);
-                    continue;
-                }
+                if (qm) { result.qnhHpa = parseInt(qm[1], 10); result.altInHg = +(result.qnhHpa * 0.02953).toFixed(2); continue; }
                 const am = tok.match(/^A(\d{4})$/);
-                if (am) {
-                    result.altInHg = parseInt(am[1], 10) / 100;
-                    result.qnhHpa = Math.round(result.altInHg / 0.02953);
-                    continue;
-                }
+                if (am) { result.altInHg = parseInt(am[1], 10) / 100; result.qnhHpa = Math.round(result.altInHg / 0.02953); continue; }
                 const wxDec = decodeWeatherToken(tok);
-                if (wxDec) {
-                    result.wx.push({ raw: tok, text: wxDec });
-                }
+                if (wxDec) result.wx.push({ raw: tok, text: wxDec });
             }
 
-            if (trendStart >= 0) {
-                result.trend = tokens.slice(trendStart).join(' ');
-            }
-
+            if (trendStart >= 0) result.trend = tokens.slice(trendStart).join(' ');
             const preTrendTokens = trendStart >= 0 ? tokens.slice(0, trendStart) : tokens;
             result.vis = parseVisibilityTokens(preTrendTokens);
             result.flightCat = computeFlightCategory(result.vis ? result.vis.meters : 10000, result.clouds);
             return result;
         }
 
+        function buildMetarBriefingSentence(m, ap) {
+            const parts = [];
+            if (m.wind) {
+                if (m.wind.isCalm) parts.push('Rüzgar sakin');
+                else if (m.wind.isVrb) parts.push(`Rüzgar değişken yönden ${m.wind.speedKt} kt`);
+                else parts.push(`Rüzgar ${String(m.wind.dir).padStart(3, '0')}°/${m.wind.speedKt} kt${m.wind.gustKt ? ' (Ani ' + m.wind.gustKt + ' kt)' : ''}`);
+            }
+            if (m.vis) {
+                parts.push(m.vis.cavok ? 'görüş açık (CAVOK)' : `görüş ${m.vis.text}`);
+            }
+            if (m.wx.length) {
+                parts.push(`hadise: ${m.wx.map(w => w.text.toLowerCase()).join(', ')}`);
+            }
+            parts.push(`uçuş şartları ${m.flightCat}`);
+
+            if (ap && ap.runways && ap.runways.length && m.wind && !m.wind.isCalm && !m.wind.isVrb) {
+                const bestList = getRecommendedRunwaysForAirport(ap, m.wind);
+                if (bestList.length) {
+                    const names = bestList.map(r => `RWY ${r.name}`).join(' / ');
+                    parts.push(`rüzgara göre en uygun: ${names}`);
+                }
+            }
+            const sentence = `${m.station}: ${parts.join(', ')}.`;
+            return sentence;
+        }
+
         function applyMetarString(rawMetar) {
             currentRawMetar = rawMetar;
             document.getElementById('metar-readonly-box').textContent = rawMetar;
-            const parsed = parseMetar(rawMetar);
+            const parsed = parseMetar(rawMetar, currentAirport ? currentAirport.icao : '----');
             currentMetarParsed = parsed;
             renderDecodedMetar(parsed);
             updateCrosswindPanel(parsed.wind);
@@ -2293,6 +2291,11 @@
             const catEl = document.getElementById('dec-flight-cat');
             catEl.textContent = m.flightCat;
             catEl.className = `px-3.5 py-1 rounded-md font-mono text-sm font-bold tracking-wider border ${getFlightCatBadgeStyle(m.flightCat)}`;
+
+            // Kısa Türkçe Operasyonel Brifing
+            const briefBar = document.getElementById('dec-briefing-bar');
+            document.getElementById('dec-briefing-text').textContent = buildMetarBriefingSentence(m, currentAirport);
+            briefBar.classList.remove('hidden');
 
             // 1. Rüzgar
             if (m.wind) {
@@ -2373,7 +2376,6 @@
                 document.getElementById('dec-press-sub').textContent = 'Basınç verisi yok';
             }
 
-            // Trend / RMK
             const rmkBar = document.getElementById('dec-remarks-bar');
             if (m.trend || m.rmk) {
                 const parts = [];
@@ -2387,12 +2389,10 @@
         }
 
         /**
-         * 9. KOLAYLAŞTIRILMIŞ TÜRKÇE TAF ÇÖZÜMLEYİCİ
+         * 10. KOLAYLAŞTIRILMIŞ TÜRKÇE TAF ÇÖZÜMLEYİCİ
          */
         function formatRawTafReadable(raw) {
-            return String(raw || '')
-                .replace(/\s+(FM\d{6}|BECMG|TEMPO|PROB[34]0(?:\s+TEMPO)?)\b/g, '\n  $1')
-                .trim();
+            return String(raw || '').replace(/\s+(FM\d{6}|BECMG|TEMPO|PROB[34]0(?:\s+TEMPO)?)\b/g, '\n  $1').trim();
         }
 
         function formatTafRangeTr(rangeStr) {
@@ -2409,22 +2409,12 @@
                 if (wm) {
                     const isMps = wm[4] === 'MPS';
                     const toKt = v => isMps ? Math.round(v * 1.94384) : v;
-                    p.wind = {
-                        dir: wm[1] === 'VRB' ? 'VRB' : parseInt(wm[1], 10),
-                        speedKt: toKt(parseInt(wm[2], 10)),
-                        gustKt: wm[3] ? toKt(parseInt(wm[3], 10)) : null
-                    };
+                    p.wind = { dir: wm[1] === 'VRB' ? 'VRB' : parseInt(wm[1], 10), speedKt: toKt(parseInt(wm[2], 10)), gustKt: wm[3] ? toKt(parseInt(wm[3], 10)) : null };
                     continue;
                 }
-                if (/^(NSC|SKC|CLR)$/.test(tok)) {
-                    p.clearSky = tok === 'NSC' ? 'Önemli bulut yok' : 'Gökyüzü açık';
-                    continue;
-                }
+                if (/^(NSC|SKC|CLR)$/.test(tok)) { p.clearSky = tok === 'NSC' ? 'Önemli bulut yok' : 'Gökyüzü açık'; continue; }
                 const cm = tok.match(/^(FEW|SCT|BKN|OVC|VV)(\d{3}|\/\/\/)(CB|TCU)?$/);
-                if (cm) {
-                    p.clouds.push({ code: cm[1], altFt: cm[2] === '///' ? null : parseInt(cm[2], 10) * 100, type: cm[3] || '' });
-                    continue;
-                }
+                if (cm) { p.clouds.push({ code: cm[1], altFt: cm[2] === '///' ? null : parseInt(cm[2], 10) * 100, type: cm[3] || '' }); continue; }
                 const wxDec = decodeWeatherToken(tok);
                 if (wxDec) p.wx.push(wxDec);
             }
@@ -2436,26 +2426,19 @@
         function buildSimpleTafSentence(p) {
             const parts = [];
             if (p.wind) {
-                if (p.wind.speedKt === 0 && p.wind.dir !== 'VRB') {
-                    parts.push('Rüzgar sakin');
-                } else {
+                if (p.wind.speedKt === 0 && p.wind.dir !== 'VRB') parts.push('Rüzgar sakin');
+                else {
                     const d = p.wind.dir === 'VRB' ? 'değişken yönden' : `${String(p.wind.dir).padStart(3, '0')}° yönünden`;
                     const g = p.wind.gustKt ? ` (${p.wind.gustKt} kt ani rüzgar)` : '';
                     parts.push(`Rüzgar ${d} ${p.wind.speedKt} kt${g}`);
                 }
             }
-            if (p.vis) {
-                parts.push(p.vis.cavok ? 'görüş ve gökyüzü tamamen açık (CAVOK)' : `görüş ${p.vis.text}`);
-            }
-            if (p.wx.length) {
-                parts.push(`hava olayı: ${p.wx.join(', ')}`);
-            }
+            if (p.vis) parts.push(p.vis.cavok ? 'görüş ve gökyüzü tamamen açık (CAVOK)' : `görüş ${p.vis.text}`);
+            if (p.wx.length) parts.push(`hava olayı: ${p.wx.join(', ')}`);
             if (p.clouds.length) {
                 const cText = p.clouds.map(c => `${c.code} ${c.altFt !== null ? c.altFt + ' ft' : ''}${c.type ? ' ' + c.type : ''}`.trim()).join(', ');
                 parts.push(`bulutlar: ${cText}`);
-            } else if (p.clearSky) {
-                parts.push(p.clearSky.toLowerCase());
-            }
+            } else if (p.clearSky) parts.push(p.clearSky.toLowerCase());
             if (!parts.length) return 'Mevcut koşulların devamı bekleniyor.';
             const s = parts.join('; ');
             return s.charAt(0).toUpperCase() + s.slice(1) + '.';
@@ -2475,9 +2458,7 @@
                 issued = { day: parseInt(m[1], 10), hour: parseInt(m[2], 10), min: parseInt(m[3], 10) };
             }
             let validity = '';
-            if (/^\d{4}\/\d{4}$/.test(tokens[idx] || '')) {
-                validity = tokens[idx++];
-            }
+            if (/^\d{4}\/\d{4}$/.test(tokens[idx] || '')) validity = tokens[idx++];
 
             const periods = [];
             let current = { type: 'BASE', label: 'ANA TAHMİN', timeRange: formatTafRangeTr(validity), tokens: [] };
@@ -2487,14 +2468,8 @@
                 if (/^FM\d{6}$/.test(tok)) {
                     periods.push(current);
                     const fm = tok.match(/^FM(\d{2})(\d{2})(\d{2})$/);
-                    current = {
-                        type: 'FM',
-                        label: 'KESİN GEÇİŞ (FM)',
-                        timeRange: `${parseInt(fm[1], 10)}. Gün ${fm[2]}:${fm[3]}Z itibarıyla`,
-                        tokens: []
-                    };
-                    idx++;
-                    continue;
+                    current = { type: 'FM', label: 'KESİN GEÇİŞ (FM)', timeRange: `${parseInt(fm[1], 10)}. Gün ${fm[2]}:${fm[3]}Z itibarıyla`, tokens: [] };
+                    idx++; continue;
                 }
                 if (tok === 'BECMG' || tok === 'TEMPO' || tok === 'PROB30' || tok === 'PROB40') {
                     periods.push(current);
@@ -2506,17 +2481,11 @@
                         idx++;
                     }
                     let range = '';
-                    if (/^\d{4}\/\d{4}$/.test(tokens[idx + 1] || '')) {
-                        range = formatTafRangeTr(tokens[++idx]);
-                    }
+                    if (/^\d{4}\/\d{4}$/.test(tokens[idx + 1] || '')) range = formatTafRangeTr(tokens[++idx]);
                     current = { type: type.startsWith('PROB') ? 'PROB' : type, label, timeRange: range || 'Belirtilen aralıkta', tokens: [] };
-                    idx++;
-                    continue;
+                    idx++; continue;
                 }
-                if (/^T[XN]/.test(tok)) {
-                    idx++;
-                    continue;
-                }
+                if (/^T[XN]/.test(tok)) { idx++; continue; }
                 current.tokens.push(tok);
                 idx++;
             }
@@ -2527,11 +2496,7 @@
             const decodedPeriods = periods.map(seg => {
                 const parsed = parseTafPeriodTokens(seg.tokens);
                 if (catOrder[parsed.flightCat] > catOrder[worstCat]) worstCat = parsed.flightCat;
-                return {
-                    ...seg,
-                    ...parsed,
-                    summary: buildSimpleTafSentence(parsed)
-                };
+                return { ...seg, ...parsed, summary: buildSimpleTafSentence(parsed) };
             });
 
             return { station, issued, validity, worstCat, periods: decodedPeriods };
@@ -2577,18 +2542,10 @@
             };
 
             container.innerHTML = t.periods.map(p => {
-                const windChip = p.wind
-                    ? `<span class="px-2 py-0.5 rounded bg-efb-surface border border-efb-border text-slate-200">Rüzgar: ${p.wind.dir === 'VRB' ? 'VRB' : String(p.wind.dir).padStart(3, '0') + '°'} / ${p.wind.speedKt} kt${p.wind.gustKt ? ' (Ani ' + p.wind.gustKt + ' kt)' : ''}</span>`
-                    : '';
-                const visChip = p.vis
-                    ? `<span class="px-2 py-0.5 rounded bg-efb-surface border border-efb-border text-slate-200">Görüş: ${escapeHtml(p.vis.text)}</span>`
-                    : '';
-                const cloudChip = p.clouds.length
-                    ? `<span class="px-2 py-0.5 rounded bg-efb-surface border border-efb-border text-slate-200">Bulut: ${p.clouds.map(c => c.code + (c.altFt !== null ? ' ' + c.altFt + 'ft' : '') + (c.type ? ' ' + c.type : '')).join(', ')}</span>`
-                    : '';
-                const wxChip = p.wx.length
-                    ? `<span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-200">Hadise: ${escapeHtml(p.wx.join(', '))}</span>`
-                    : '';
+                const windChip = p.wind ? `<span class="px-2 py-0.5 rounded bg-efb-surface border border-efb-border text-slate-200">Rüzgar: ${p.wind.dir === 'VRB' ? 'VRB' : String(p.wind.dir).padStart(3, '0') + '°'} / ${p.wind.speedKt} kt${p.wind.gustKt ? ' (Ani ' + p.wind.gustKt + ' kt)' : ''}</span>` : '';
+                const visChip = p.vis ? `<span class="px-2 py-0.5 rounded bg-efb-surface border border-efb-border text-slate-200">Görüş: ${escapeHtml(p.vis.text)}</span>` : '';
+                const cloudChip = p.clouds.length ? `<span class="px-2 py-0.5 rounded bg-efb-surface border border-efb-border text-slate-200">Bulut: ${p.clouds.map(c => c.code + (c.altFt !== null ? ' ' + c.altFt + 'ft' : '') + (c.type ? ' ' + c.type : '')).join(', ')}</span>` : '';
+                const wxChip = p.wx.length ? `<span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-200">Hadise: ${escapeHtml(p.wx.join(', '))}</span>` : '';
 
                 return `
                     <div class="bg-efb-bg border border-efb-border/90 rounded-xl p-3.5 space-y-2">
@@ -2600,16 +2557,14 @@
                             <span class="px-2 py-0.5 rounded border font-mono text-[10px] font-bold ${getFlightCatBadgeStyle(p.flightCat)}">${p.flightCat}</span>
                         </div>
                         <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${escapeHtml(p.summary)}</p>
-                        <div class="flex flex-wrap gap-1.5 font-mono text-[11px] pt-0.5">
-                            ${windChip}${visChip}${cloudChip}${wxChip}
-                        </div>
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[11px] pt-0.5">${windChip}${visChip}${cloudChip}${wxChip}</div>
                     </div>
                 `;
             }).join('');
         }
 
         /**
-         * 10. CROSSWIND HESAPLAMA, LİMİT KONTROLÜ & İNTERAKTİF SVG PUSULA
+         * 11. CROSSWIND HESAPLAMA & İNTERAKTİF SVG PUSULA
          */
         function initCompassTicks() {
             const ticksGroup = document.getElementById('compass-ticks');
@@ -2647,31 +2602,33 @@
             const xwLevel = effXw >= 20 ? 'red' : (effXw >= 15 ? 'amber' : 'ok');
             const tailLevel = effTail > 10 ? 'red' : (effTail >= 5 ? 'amber' : 'ok');
             const overall = (xwLevel === 'red' || tailLevel === 'red') ? 'red' : ((xwLevel === 'amber' || tailLevel === 'amber') ? 'amber' : 'ok');
-
             return { xwLevel, tailLevel, overall };
         }
 
         function getFlattenedRunwayEnds(ap) {
             const ends = [];
             (ap.runways || []).forEach(pair => {
-                ends.push({
-                    name: pair.end1,
-                    reciprocal: pair.end2 || null,
-                    hdg: pair.hdg1,
-                    lenM: pair.lenM,
-                    surface: pair.surface
-                });
+                ends.push({ name: pair.end1, reciprocal: pair.end2 || null, hdg: pair.hdg1, lenM: pair.lenM, surface: pair.surface });
                 if (pair.end2 && pair.hdg2 !== null) {
-                    ends.push({
-                        name: pair.end2,
-                        reciprocal: pair.end1,
-                        hdg: pair.hdg2,
-                        lenM: pair.lenM,
-                        surface: pair.surface
-                    });
+                    ends.push({ name: pair.end2, reciprocal: pair.end1, hdg: pair.hdg2, lenM: pair.lenM, surface: pair.surface });
                 }
             });
             return ends;
+        }
+
+        function getRecommendedRunwaysForAirport(ap, wind) {
+            if (!ap || !ap.runways || !ap.runways.length || !wind || wind.isCalm || wind.isVrb) return [];
+            const ends = getFlattenedRunwayEnds(ap).map(e => {
+                const c = calcWindComponents(wind.dir, wind.speedKt, e.hdg);
+                return { ...e, headwind: c.headwind, crosswind: c.crosswind, crossSide: c.crossSide };
+            });
+            ends.sort((a, b) => {
+                if (b.headwind !== a.headwind) return b.headwind - a.headwind;
+                if (a.crosswind !== b.crosswind) return a.crosswind - b.crosswind;
+                return b.lenM - a.lenM;
+            });
+            const best = ends[0];
+            return ends.filter(r => r.headwind === best.headwind && r.crosswind === best.crosswind);
         }
 
         function renderPendingRunwaysImmediate() {
@@ -2695,15 +2652,9 @@
 
             const ends = getFlattenedRunwayEnds(ap);
             currentRunwayResults = ends.map(e => ({
-                ...e,
-                headwind: null,
-                crosswind: null,
-                crossSide: '',
-                gustHw: null,
-                gustXw: null,
+                ...e, headwind: null, crosswind: null, crossSide: '', gustHw: null, gustXw: null,
                 limits: { xwLevel: 'ok', tailLevel: 'ok', overall: 'ok' }
             }));
-
             selectedRunwayName = currentRunwayResults[0].name;
 
             document.getElementById('recommended-rwy-box').className = 'p-3 rounded-lg bg-efb-bg border border-efb-border transition-colors';
@@ -2734,45 +2685,25 @@
             emptyEl.classList.add('hidden');
             contentEl.classList.remove('hidden');
 
-            if (!wind) {
-                renderPendingRunwaysImmediate();
-                return;
-            }
+            if (!wind) { renderPendingRunwaysImmediate(); return; }
 
-            if (wind.isCalm) {
-                badgeEl.textContent = 'SAKİN (0 KT)';
-            } else if (wind.isVrb) {
-                badgeEl.textContent = `VRB ${wind.speedKt}${wind.gustKt ? 'G' + wind.gustKt : ''} KT`;
-            } else {
-                badgeEl.textContent = `${String(wind.dir).padStart(3, '0')}° / ${wind.speedKt}${wind.gustKt ? 'G' + wind.gustKt : ''} KT`;
-            }
+            if (wind.isCalm) badgeEl.textContent = 'SAKİN (0 KT)';
+            else if (wind.isVrb) badgeEl.textContent = `VRB ${wind.speedKt}${wind.gustKt ? 'G' + wind.gustKt : ''} KT`;
+            else badgeEl.textContent = `${String(wind.dir).padStart(3, '0')}° / ${wind.speedKt}${wind.gustKt ? 'G' + wind.gustKt : ''} KT`;
 
             const isFixedWind = !wind.isCalm && !wind.isVrb;
             const ends = getFlattenedRunwayEnds(ap);
 
             currentRunwayResults = ends.map(e => {
                 if (!isFixedWind) {
-                    return {
-                        ...e,
-                        headwind: 0,
-                        crosswind: 0,
-                        crossSide: '',
-                        gustHw: null,
-                        gustXw: null,
-                        limits: { xwLevel: 'ok', tailLevel: 'ok', overall: 'ok' }
-                    };
+                    return { ...e, headwind: 0, crosswind: 0, crossSide: '', gustHw: null, gustXw: null, limits: { xwLevel: 'ok', tailLevel: 'ok', overall: 'ok' } };
                 }
                 const steady = calcWindComponents(wind.dir, wind.speedKt, e.hdg);
                 const gust = wind.gustKt ? calcWindComponents(wind.dir, wind.gustKt, e.hdg) : null;
                 const limits = evaluateRunwayLimits(steady.headwind, steady.crosswind, gust ? gust.headwind : null, gust ? gust.crosswind : null);
                 return {
-                    ...e,
-                    headwind: steady.headwind,
-                    crosswind: steady.crosswind,
-                    crossSide: steady.crossSide,
-                    gustHw: gust ? gust.headwind : null,
-                    gustXw: gust ? gust.crosswind : null,
-                    limits
+                    ...e, headwind: steady.headwind, crosswind: steady.crosswind, crossSide: steady.crossSide,
+                    gustHw: gust ? gust.headwind : null, gustXw: gust ? gust.crosswind : null, limits
                 };
             });
 
@@ -2789,7 +2720,6 @@
                 selectedRunwayName = best.name;
             }
 
-            // Önerilen pist(ler) kutusunu güncelle
             const recBox = document.getElementById('recommended-rwy-box');
             const recSub = document.getElementById('rec-rwy-subtitle');
             const recTitle = document.getElementById('rec-rwy-title');
@@ -2859,9 +2789,7 @@
 
                 return `
                     <tr onclick="selectCompassRunway('${r.name}')" class="cursor-pointer transition ${rowBg}">
-                        <td class="py-2 pr-2 font-bold ${isSelected ? 'text-cyan-300' : 'text-slate-200'}">
-                            ${isSelected ? '▸ ' : ''}${escapeHtml(r.name)}
-                        </td>
+                        <td class="py-2 pr-2 font-bold ${isSelected ? 'text-cyan-300' : 'text-slate-200'}">${isSelected ? '▸ ' : ''}${escapeHtml(r.name)}</td>
                         <td class="py-2 px-1.5 text-slate-400">${String(r.hdg).padStart(3, '0')}°</td>
                         <td class="py-2 px-1.5 text-slate-400">${r.lenM ? r.lenM + 'm' : '--'}</td>
                         <td class="py-2 px-1.5">${hwCell}</td>
@@ -2882,20 +2810,16 @@
 
         function flipToReciprocalRunway() {
             const current = currentRunwayResults.find(r => r.name === selectedRunwayName);
-            if (current && current.reciprocal) {
-                selectCompassRunway(current.reciprocal);
-            }
+            if (current && current.reciprocal) selectCompassRunway(current.reciprocal);
         }
 
         function updateCompass(rwy, wind) {
             if (!rwy) return;
             const isFixedWind = wind && !wind.isCalm && !wind.isVrb;
 
-            // Pist rotasyonu (uçuş başı hdg)
             document.getElementById('compass-runway-group').setAttribute('transform', `rotate(${rwy.hdg} 120 120)`);
             document.getElementById('compass-rwy-label').textContent = `RWY ${rwy.name} (${String(rwy.hdg).padStart(3, '0')}°)`;
 
-            // Eşik rozetlerini gerçek coğrafi konumlarına yerleştir (daima yatay)
             const activeAngleRad = ((rwy.hdg + 180 - 90) * Math.PI) / 180;
             const recipAngleRad = ((rwy.hdg - 90) * Math.PI) / 180;
             const badgeRadius = 64;
@@ -2916,7 +2840,6 @@
                 recipBadge.classList.add('hidden');
             }
 
-            // Rüzgar oku & durum göstergeleri
             const windGroup = document.getElementById('compass-wind-group');
             const vrbRing = document.getElementById('compass-vrb-ring');
             const statusPill = document.getElementById('compass-wind-status-pill');
@@ -2949,20 +2872,16 @@
                 windGroup.style.opacity = '0';
                 vrbRing.classList.remove('hidden');
                 statusPill.classList.remove('hidden');
-                statusRect.setAttribute('fill', '#451a03');
-                statusRect.setAttribute('stroke', '#f59e0b');
-                statusText.setAttribute('fill', '#fbbf24');
-                statusText.textContent = `VRB ${wind.speedKt} KT`;
+                statusRect.setAttribute('fill', '#451a03'); statusRect.setAttribute('stroke', '#f59e0b');
+                statusText.setAttribute('fill', '#fbbf24'); statusText.textContent = `VRB ${wind.speedKt} KT`;
                 statsLabel.textContent = `Değişken ${wind.speedKt} kt`;
                 gustNote.classList.add('hidden');
             } else if (wind && wind.isCalm) {
                 windGroup.style.opacity = '0';
                 vrbRing.classList.add('hidden');
                 statusPill.classList.remove('hidden');
-                statusRect.setAttribute('fill', '#083344');
-                statusRect.setAttribute('stroke', '#06b6d4');
-                statusText.setAttribute('fill', '#22d3ee');
-                statusText.textContent = 'SAKİN (0 KT)';
+                statusRect.setAttribute('fill', '#083344'); statusRect.setAttribute('stroke', '#06b6d4');
+                statusText.setAttribute('fill', '#22d3ee'); statusText.textContent = 'SAKİN (0 KT)';
                 statsLabel.textContent = 'Rüzgar Sakin';
                 gustNote.classList.add('hidden');
             } else {
@@ -2973,7 +2892,6 @@
                 gustNote.classList.add('hidden');
             }
 
-            // Limit Uyarı Banner'ı (Yalnızca kritik kırmızı limit aşımında görünür)
             const banner = document.getElementById('xwind-limit-banner');
             const dot = document.getElementById('xwind-limit-dot');
             const title = document.getElementById('xwind-limit-title');
@@ -2987,16 +2905,10 @@
                 title.textContent = `LİMİT AŞIMI — RWY ${rwy.name}`;
 
                 const reasons = [];
-                if (rwy.limits.xwLevel === 'red') {
-                    reasons.push(`${rwy.crosswind} kt Yan Rüzgar${rwy.gustXw ? ' (Ani Rüzgar: ' + rwy.gustXw + ' kt)' : ''}`);
-                }
-                if (rwy.limits.tailLevel === 'red') {
-                    reasons.push(`${Math.abs(rwy.headwind)} kt Arka Rüzgar${rwy.gustHw !== null && rwy.gustHw < 0 ? ' (Ani Rüzgar: ' + Math.abs(rwy.gustHw) + ' kt)' : ''}`);
-                }
+                if (rwy.limits.xwLevel === 'red') reasons.push(`${rwy.crosswind} kt Yan Rüzgar${rwy.gustXw ? ' (Ani Rüzgar: ' + rwy.gustXw + ' kt)' : ''}`);
+                if (rwy.limits.tailLevel === 'red') reasons.push(`${Math.abs(rwy.headwind)} kt Arka Rüzgar${rwy.gustHw !== null && rwy.gustHw < 0 ? ' (Ani Rüzgar: ' + Math.abs(rwy.gustHw) + ' kt)' : ''}`);
                 let descText = reasons.length ? `Seçili ${rwy.name} pistinde ${reasons.join(' ve ')} tespit edildi!` : '';
-                if (allExceedXw) {
-                    descText += (descText ? ' ' : '') + 'Meydandaki TÜM pistlerde yan rüzgar 20 kt limitini aşıyor!';
-                }
+                if (allExceedXw) descText += (descText ? ' ' : '') + 'Meydandaki TÜM pistlerde yan rüzgar 20 kt limitini aşıyor!';
                 desc.textContent = descText;
                 banner.classList.remove('hidden');
             } else {
@@ -3005,21 +2917,275 @@
         }
 
         /**
-         * 11. BAŞLATMA (BOOT)
+         * 12. UÇUŞ KIYASLAMA MODU (DEP -> ARR) MANTIĞI
+         */
+        function calcGreatCircleNmAndTrack(lat1, lon1, lat2, lon2) {
+            const toRad = d => (d * Math.PI) / 180;
+            const toDeg = r => (r * 180) / Math.PI;
+            const R_NM = 3440.065;
+            const dLat = toRad(lat2 - lat1);
+            const dLon = toRad(lon2 - lon1);
+            const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            const distNm = Math.round(R_NM * c);
+
+            const y = Math.sin(dLon) * Math.cos(toRad(lat2));
+            const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) - Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(dLon);
+            const brng = (Math.round(toDeg(Math.atan2(y, x))) + 360) % 360;
+            return { distNm, track: brng === 0 ? 360 : brng };
+        }
+
+        function cardinalFromDeg(deg) {
+            const dirs = ['Kuzey (N)', 'Kuzeydoğu (NE)', 'Doğu (E)', 'Güneydoğu (SE)', 'Güney (S)', 'Güneybatı (SW)', 'Batı (W)', 'Kuzeybatı (NW)'];
+            return dirs[Math.round(((deg % 360) / 45)) % 8];
+        }
+
+        function updateFlightRouteStats() {
+            const depAp = getAirportByIcao(compareDepIcao);
+            const arrAp = getAirportByIcao(compareArrIcao);
+
+            if (typeof depAp.lat === 'number' && typeof depAp.lon === 'number' && typeof arrAp.lat === 'number' && typeof arrAp.lon === 'number') {
+                const { distNm, track } = calcGreatCircleNmAndTrack(depAp.lat, depAp.lon, arrAp.lat, arrAp.lon);
+                const distKm = Math.round(distNm * 1.852);
+
+                document.getElementById('cmp-distance').textContent = `${distNm.toLocaleString('tr-TR')} NM`;
+                document.getElementById('cmp-distance-km').textContent = `${distKm.toLocaleString('tr-TR')} km`;
+                document.getElementById('cmp-bearing').textContent = `${String(track).padStart(3, '0')}°`;
+                document.getElementById('cmp-bearing-dir').textContent = cardinalFromDeg(track);
+            } else {
+                document.getElementById('cmp-distance').textContent = '-- NM';
+                document.getElementById('cmp-distance-km').textContent = 'Koordinat bekleniyor';
+                document.getElementById('cmp-bearing').textContent = '---°';
+                document.getElementById('cmp-bearing-dir').textContent = '--';
+            }
+        }
+
+        function renderCompareSideCard(side, ap, weatherData, isLoading) {
+            const el = document.getElementById(side === 'dep' ? 'compare-card-dep' : 'compare-card-arr');
+            if (!el) return;
+
+            const badgeLabel = side === 'dep' ? 'KALKIŞ (DEP)' : 'VARIŞ (ARR)';
+            const badgeColor = side === 'dep' ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+
+            if (isLoading) {
+                el.innerHTML = `
+                    <div class="px-4 py-3 bg-efb-surface border-b border-efb-border flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded border font-mono text-[11px] font-bold ${badgeColor}">${badgeLabel} • ${ap.icao}</span>
+                        <span class="font-mono text-xs text-slate-400">Yükleniyor...</span>
+                    </div>
+                    <div class="p-8 text-center font-mono text-xs text-slate-400">
+                        ${ap.icao} canlı METAR ve TAF verisi çekiliyor...
+                    </div>
+                `;
+                return;
+            }
+
+            const metar = weatherData && weatherData.metar ? parseMetar(weatherData.metar, ap.icao) : null;
+            const catHtml = metar
+                ? `<span class="px-3 py-0.5 rounded border font-mono text-xs font-bold ${getFlightCatBadgeStyle(metar.flightCat)}">${metar.flightCat}</span>`
+                : `<span class="px-3 py-0.5 rounded border font-mono text-xs font-bold bg-efb-bg text-slate-400 border-efb-border">---</span>`;
+
+            let windStr = 'Veri Yok';
+            let visStr = '--';
+            let tempQnhStr = '--';
+            let rwyStr = 'Pist verisi yok';
+
+            if (metar) {
+                if (metar.wind) {
+                    if (metar.wind.isCalm) windStr = 'SAKİN (0 kt)';
+                    else if (metar.wind.isVrb) windStr = `VRB / ${metar.wind.speedKt} kt`;
+                    else windStr = `${String(metar.wind.dir).padStart(3, '0')}° / ${metar.wind.speedKt}${metar.wind.gustKt ? 'G' + metar.wind.gustKt : ''} kt`;
+                }
+                visStr = metar.vis ? metar.vis.text : '--';
+                const tPart = metar.temp !== null ? `${metar.temp}°C/${metar.dew !== null ? metar.dew + '°C' : '--'}` : '--';
+                const qPart = metar.qnhHpa !== null ? `QNH ${metar.qnhHpa} hPa` : '--';
+                tempQnhStr = `${tPart} • ${qPart}`;
+
+                if (ap.runways && ap.runways.length && metar.wind) {
+                    if (metar.wind.isCalm) rwyStr = 'Tüm Pistler Uygun (Sakin)';
+                    else if (metar.wind.isVrb) rwyStr = 'ATC Aktif Pist (Değişken)';
+                    else {
+                        const bestList = getRecommendedRunwaysForAirport(ap, metar.wind);
+                        if (bestList.length) {
+                            const b = bestList[0];
+                            rwyStr = `${bestList.map(r => 'RWY ' + r.name).join(' / ')} (${b.headwind >= 0 ? b.headwind + 'kt Kafa' : Math.abs(b.headwind) + 'kt Arka'}, ${b.crosswind}kt Yan)`;
+                        }
+                    }
+                }
+            }
+
+            const rawMetarHtml = weatherData && weatherData.metar
+                ? escapeHtml(weatherData.metar)
+                : `<span class="text-red-400">Canlı METAR alınamadı.</span>`;
+
+            const rawTafHtml = weatherData && weatherData.taf
+                ? escapeHtml(formatRawTafReadable(weatherData.taf))
+                : `<span class="text-slate-500">Aktif TAF bulunamadı veya çekilemedi.</span>`;
+
+            el.innerHTML = `
+                <div class="px-4 py-3 bg-efb-surface border-b border-efb-border flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded border font-mono text-[11px] font-bold ${badgeColor}">${badgeLabel}</span>
+                    <div class="flex items-center gap-2">
+                        ${catHtml}
+                        <button type="button" onclick="openAirportFromCompare('${ap.icao}')" class="px-2.5 py-1 rounded bg-efb-bg hover:bg-cyan-500/20 text-cyan-300 border border-efb-border hover:border-cyan-500/40 font-mono text-[11px] font-semibold transition cursor-pointer">
+                            Pusulayı Aç ➔
+                        </button>
+                    </div>
+                </div>
+                <div class="p-4 space-y-3.5">
+                    <div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="font-mono text-2xl font-bold text-white">${escapeHtml(ap.icao)}</span>
+                            ${ap.iata ? `<span class="font-mono text-sm text-slate-400">/ ${escapeHtml(ap.iata)}</span>` : ''}
+                        </div>
+                        <div class="text-xs text-slate-300 font-medium">${escapeHtml(ap.name)}</div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 font-mono">
+                        <div class="bg-efb-bg border border-efb-border/90 rounded-lg p-2.5">
+                            <div class="text-[10px] text-slate-500 uppercase">RÜZGAR</div>
+                            <div class="text-sm font-bold text-white mt-0.5">${escapeHtml(windStr)}</div>
+                        </div>
+                        <div class="bg-efb-bg border border-efb-border/90 rounded-lg p-2.5">
+                            <div class="text-[10px] text-slate-500 uppercase">GÖRÜŞ</div>
+                            <div class="text-sm font-bold text-white mt-0.5">${escapeHtml(visStr)}</div>
+                        </div>
+                        <div class="bg-efb-bg border border-efb-border/90 rounded-lg p-2.5 col-span-2">
+                            <div class="text-[10px] text-slate-500 uppercase">EN UYGUN PİST(LER)</div>
+                            <div class="text-xs font-bold text-emerald-300 mt-0.5">${escapeHtml(rwyStr)}</div>
+                        </div>
+                        <div class="bg-efb-bg border border-efb-border/90 rounded-lg p-2.5 col-span-2">
+                            <div class="text-[10px] text-slate-500 uppercase">SICAKLIK &amp; QNH</div>
+                            <div class="text-xs font-semibold text-slate-200 mt-0.5">${escapeHtml(tempQnhStr)}</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="text-[10px] font-mono uppercase text-slate-500 mb-1">HAM METAR</div>
+                        <pre class="bg-efb-bg border border-efb-border rounded-lg p-2.5 font-mono text-xs text-cyan-300 whitespace-pre-wrap break-words">${rawMetarHtml}</pre>
+                    </div>
+
+                    <div>
+                        <div class="text-[10px] font-mono uppercase text-slate-500 mb-1">HAM TAF</div>
+                        <pre class="bg-efb-bg border border-efb-border rounded-lg p-2.5 font-mono text-[11px] text-amber-300 whitespace-pre-wrap break-words max-h-36 overflow-y-auto">${rawTafHtml}</pre>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function refreshCompareBoth(forceRefresh = false) {
+            const spinner = document.getElementById('cmp-spinner');
+            if (spinner) spinner.classList.add('animate-spin');
+
+            if (forceRefresh) {
+                weatherCache.delete(compareDepIcao);
+                weatherCache.delete(compareArrIcao);
+            }
+
+            const depAp = getAirportByIcao(compareDepIcao);
+            const arrAp = getAirportByIcao(compareArrIcao);
+            updateFlightRouteStats();
+
+            renderCompareSideCard('dep', depAp, null, true);
+            renderCompareSideCard('arr', arrAp, null, true);
+
+            const [depWx, arrWx] = await Promise.all([
+                fetchWeatherRawPair(compareDepIcao),
+                fetchWeatherRawPair(compareArrIcao)
+            ]);
+
+            if (spinner) spinner.classList.remove('animate-spin');
+            renderCompareSideCard('dep', depAp, depWx, false);
+            renderCompareSideCard('arr', arrAp, arrWx, false);
+        }
+
+        function applyCompareInput(side) {
+            const input = document.getElementById(side === 'dep' ? 'dep-search-input' : 'arr-search-input');
+            const resBox = document.getElementById(side === 'dep' ? 'dep-search-results' : 'arr-search-results');
+            resBox.classList.add('hidden');
+            const val = input.value.trim().toUpperCase();
+            if (/^[A-Z0-9]{4}$/.test(val)) {
+                if (side === 'dep') compareDepIcao = val;
+                else compareArrIcao = val;
+                input.value = val;
+                refreshCompareBoth(false);
+            } else {
+                const found = searchAirportsList(val, 1);
+                if (found.length) {
+                    if (side === 'dep') compareDepIcao = found[0].icao;
+                    else compareArrIcao = found[0].icao;
+                    input.value = found[0].icao;
+                    refreshCompareBoth(false);
+                } else {
+                    showToast('Geçerli bir ICAO kodu veya şehir girin.', 'warning');
+                }
+            }
+        }
+
+        function selectCompareDropdown(side, icao) {
+            const input = document.getElementById(side === 'dep' ? 'dep-search-input' : 'arr-search-input');
+            const resBox = document.getElementById(side === 'dep' ? 'dep-search-results' : 'arr-search-results');
+            input.value = icao;
+            resBox.classList.add('hidden');
+            if (side === 'dep') compareDepIcao = icao;
+            else compareArrIcao = icao;
+            refreshCompareBoth(false);
+        }
+
+        function swapCompareAirports() {
+            const tmp = compareDepIcao;
+            compareDepIcao = compareArrIcao;
+            compareArrIcao = tmp;
+            document.getElementById('dep-search-input').value = compareDepIcao;
+            document.getElementById('arr-search-input').value = compareArrIcao;
+            refreshCompareBoth(false);
+        }
+
+        function openAirportFromCompare(icao) {
+            switchMainView('airport');
+            selectAirport(icao);
+        }
+
+        function setupCompareSearchEvents() {
+            ['dep', 'arr'].forEach(side => {
+                const input = document.getElementById(`${side}-search-input`);
+                const box = document.getElementById(`${side}-search-results`);
+                input.addEventListener('input', () => {
+                    const q = input.value.trim();
+                    if (!q) { box.classList.add('hidden'); return; }
+                    const top = searchAirportsList(q, 8);
+                    if (!top.length) { box.classList.add('hidden'); return; }
+                    box.innerHTML = top.map(ap => `
+                        <button type="button" onclick="selectCompareDropdown('${side}', '${ap.icao}')" class="w-full text-left px-3 py-2 hover:bg-cyan-500/15 transition flex items-center justify-between gap-2 cursor-pointer">
+                            <div>
+                                <span class="font-mono text-xs font-bold text-cyan-400">${escapeHtml(ap.icao)}</span>
+                                <span class="text-xs text-slate-200 ml-1.5">${escapeHtml(ap.name)}</span>
+                            </div>
+                            <span class="font-mono text-[10px] text-slate-400">${escapeHtml(ap.cc)}</span>
+                        </button>
+                    `).join('');
+                    box.classList.remove('hidden');
+                });
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') { e.preventDefault(); applyCompareInput(side); }
+                });
+            });
+        }
+
+        /**
+         * 13. BAŞLATMA (BOOT)
          */
         window.addEventListener('DOMContentLoaded', () => {
             initCompassTicks();
             setupSearchEvents();
+            setupCompareSearchEvents();
+            loadFavorites();
             updateClocks();
             setInterval(updateClocks, 1000);
 
-            // Önbellekte OurAirports varsa anında yükle (ağa çıkmadan)
             loadOurAirportsDatabase(false);
-
-            // Varsayılan meydan: LTBJ (İzmir Adnan Menderes)
             selectAirport('LTBJ');
 
-            // Güvenlik ağı: ilk istek uzarsa 6.5 sn sonra yine de global DB indirmesini başlat
             setTimeout(() => {
                 if (!dbSyncScheduled) {
                     dbSyncScheduled = true;
