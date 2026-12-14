@@ -9,6 +9,20 @@
     <meta property="og:title" content="AeroOps // EFB v4.0 — Havacılık Operasyon &amp; METAR/TAF Analiz Paneli">
     <meta property="og:description" content="Canlı METAR/TAF çözümleyici, kalkış-varış rota brifingi ve interaktif crosswind pusulası.">
     <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="AeroOps // EFB v4.0 — Havacılık Operasyon &amp; METAR/TAF Paneli">
+    <meta name="twitter:description" content="Canlı METAR/TAF çözümleyici, kalkış-varış rota brifingi, EFB araçları ve interaktif crosswind pusulası.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AeroOps EFB",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "tr",
+        "description": "Dünya genelindeki havalimanları için canlı METAR ve TAF çözücü, kalkış-varış rota brifingi, IATA delay kodları ve interaktif crosswind pusulası."
+    }
+    </script>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D10'/%3E%3Crect x='29' y='12' width='6' height='40' rx='1' fill='%233B82F6'/%3E%3Cpath d='M18 32h28' stroke='%23F5F7FA' stroke-width='2.5'/%3E%3C/svg%3E">
 
     <meta name="color-scheme" content="dark light">
@@ -89,7 +103,7 @@
         };
     </script>
     <style>
-        /* ============ AVIONICS / JEPPESEN DESIGN SYSTEM ============ */
+        /* ============ AVIONICS / EFB DESIGN SYSTEM ============ */
         /* Gece Kokpit Modu (Varsayılan) */
         :root {
             color-scheme: dark;
@@ -110,7 +124,7 @@
             --slate-800: 36 41 50;
             --slate-900: 24 28 35;
             --slate-950: 15 17 22;
-            /* Jeppesen Instrument Cobalt (cyan slot mapped to crisp aviation blue) */
+            /* Avionics Instrument Cobalt (cyan slot mapped to crisp aviation blue) */
             --cyan-50: 235 243 255;
             --cyan-100: 212 229 255;
             --cyan-200: 179 209 255;
@@ -238,7 +252,7 @@
             --orange-950: 56 26 12;
         }
 
-        /* Gündüz Jeppesen Chart Modu */
+        /* Gündüz Chart Modu */
         html[data-theme="light"] {
             color-scheme: light;
             --white: 18 21 26;
@@ -1729,7 +1743,7 @@
     <footer class="border-t border-efb-border/80 py-4 mt-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-slate-500">
             <div>AeroOps // EFB v4.0 — Global Pist Veritabanı + METAR/TAF, Rota Brifingi &amp; EFB Araçları Paneli.</div>
-            <div>Gerçek uçuş operasyonlarında resmi AIP, NOTAM, ATIS ve ATC talimatlarını esas alınız.</div>
+            <div>Resmi IATA/ICAO yayını değildir. Gerçek uçuş operasyonlarında resmi AIP, NOTAM, ATIS ve ATC talimatlarını esas alınız.</div>
         </div>
     </footer>
 

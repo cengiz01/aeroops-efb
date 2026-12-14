@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Canli domainin belli olunca asagidaki satirdaki alan adini guncelle:
+Sitemap: https://SENIN-SITE-ADIN.vercel.app/sitemap.xml
