@@ -1238,6 +1238,16 @@
                                 <span>TAF</span>
                             </button>
                             <button
+                                id="tab-btn-atis"
+                                type="button"
+                                onclick="switchWeatherTab('atis')"
+                                class="efb-seg-btn flex items-center gap-1.5"
+                            >
+                                <span id="atis-tab-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+                                <span>ATIS</span>
+                                <span id="atis-tab-code" class="text-[11px] opacity-80"></span>
+                            </button>
+                            <button
                                 id="tab-btn-notam"
                                 type="button"
                                 onclick="switchWeatherTab('notam')"
@@ -1336,6 +1346,20 @@
                                 <div class="flex items-center gap-2 shrink-0">
                                     <button type="button" onclick="handleManualRefresh()" class="px-3.5 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 font-mono text-xs font-bold transition cursor-pointer">Tekrar Dene</button>
                                 </div>
+                            </div>
+                        </div>
+
+                        <!-- ATIS Paneli -->
+                        <div id="raw-panel-atis" class="hidden space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-efb-border">
+                                <span id="atis-meta-status" class="text-xs text-slate-400">Hazırlanıyor...</span>
+                                <a id="atis-external-link" href="https://atis.guru/" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-cyan-500 dark:text-cyan-400 hover:underline">
+                                    ATIS.guru'da Aç ↗
+                                </a>
+                            </div>
+                            <div id="atis-active-rwy-banner" class="hidden py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-600 dark:text-emerald-300 font-medium"></div>
+                            <div id="atis-content-container" class="space-y-3">
+                                <div class="py-6 text-center text-xs text-slate-400">D-ATIS verisi kontrol ediliyor...</div>
                             </div>
                         </div>
 
@@ -2471,9 +2495,11 @@
         }
 
         function copyActiveRawWeather() {
-            const text = activeWeatherTab === 'notam'
-                ? (currentNotamData?.notams || []).map(n => `${n.id} (${n.category.toUpperCase()})\n${n.text}`).join('\n\n')
-                : (activeWeatherTab === 'taf' ? currentRawTaf : currentRawMetar);
+            const text = activeWeatherTab === 'atis'
+                ? (currentAtisData?.items || []).map(i => i.datis).join('\n\n')
+                : activeWeatherTab === 'notam'
+                    ? (currentNotamData?.notams || []).map(n => `${n.id} (${n.category.toUpperCase()})\n${n.text}`).join('\n\n')
+                    : (activeWeatherTab === 'taf' ? currentRawTaf : currentRawMetar);
             if (!text) {
                 showToast('Kopyalanacak geçerli veri yok.', 'warning');
                 return;
@@ -2882,6 +2908,7 @@
             renderPendingRunwaysImmediate();
 
             fetchNotamForAirport(cleanIcao, forceRefresh);
+            fetchAtisForAirport(cleanIcao, forceRefresh);
 
             const cached = !forceRefresh ? weatherCache.get(cleanIcao) : null;
             if (cached && (Date.now() - cached.timestamp < WEATHER_CACHE_TTL_MS)) {
@@ -2970,18 +2997,22 @@
             activeWeatherTab = tab;
             const btnM = document.getElementById('tab-btn-metar');
             const btnT = document.getElementById('tab-btn-taf');
+            const btnA = document.getElementById('tab-btn-atis');
             const btnN = document.getElementById('tab-btn-notam');
             const rawM = document.getElementById('raw-panel-metar');
             const rawT = document.getElementById('raw-panel-taf');
+            const rawA = document.getElementById('raw-panel-atis');
             const rawN = document.getElementById('raw-panel-notam');
             const decM = document.getElementById('decoded-metar-section');
             const decT = document.getElementById('decoded-taf-section');
 
             btnM.className = 'efb-seg-btn';
             btnT.className = 'efb-seg-btn flex items-center gap-1.5';
+            if (btnA) btnA.className = 'efb-seg-btn flex items-center gap-1.5';
             if (btnN) btnN.className = 'efb-seg-btn flex items-center gap-1.5';
             rawM.classList.add('hidden');
             rawT.classList.add('hidden');
+            if (rawA) rawA.classList.add('hidden');
             if (rawN) rawN.classList.add('hidden');
             decM.classList.add('hidden');
             decT.classList.add('hidden');
@@ -2994,6 +3025,9 @@
                 btnT.className = 'efb-seg-btn is-active-amber flex items-center gap-1.5';
                 rawT.classList.remove('hidden');
                 decT.classList.remove('hidden');
+            } else if (tab === 'atis') {
+                if (btnA) btnA.className = 'efb-seg-btn is-active flex items-center gap-1.5';
+                if (rawA) rawA.classList.remove('hidden');
             } else if (tab === 'notam') {
                 if (btnN) btnN.className = (currentNotamData && currentNotamData.criticalCount > 0)
                     ? 'efb-seg-btn is-active-red flex items-center gap-1.5'
@@ -3221,6 +3255,178 @@
 
             renderNotamPanel();
             renderAirportCard();
+            if (currentMetarParsed && currentMetarParsed.wind) {
+                updateCrosswindPanel(currentMetarParsed.wind);
+            }
+        }
+
+        // =========================================================================
+        // D-ATIS SERVİSİ (/api/atis -> FAA datis.clowd.io + ATIS.guru kısayolu)
+        // =========================================================================
+        const ATIS_CACHE_TTL_MS = 2 * 60 * 1000;
+        const atisCache = new Map();
+        let currentAtisData = null;
+        let activeAtisFetchSeq = 0;
+
+        function getAtisActiveRunwaySetForCurrentAirport() {
+            if (!currentAirport || !currentAtisData || !currentAtisData.available || currentAtisData.isFresh === false || currentAtisData.icao !== currentAirport.icao) {
+                return new Set();
+            }
+            return new Set((currentAtisData.activeRunways || []).map(normalizeRwyDesignator));
+        }
+
+        function setAtisTabStatus(state, code = null) {
+            const dot = document.getElementById('atis-tab-dot');
+            const codeEl = document.getElementById('atis-tab-code');
+            if (dot) {
+                const map = {
+                    loading: 'w-1.5 h-1.5 rounded-full bg-amber-400 pulse-dot',
+                    ok: 'w-1.5 h-1.5 rounded-full bg-emerald-400',
+                    none: 'w-1.5 h-1.5 rounded-full bg-slate-500',
+                    error: 'w-1.5 h-1.5 rounded-full bg-red-400'
+                };
+                dot.className = map[state] || map.none;
+            }
+            if (codeEl) {
+                codeEl.textContent = code ? `(${code})` : '';
+            }
+        }
+
+        function renderAtisPanel() {
+            const container = document.getElementById('atis-content-container');
+            const statusEl = document.getElementById('atis-meta-status');
+            const linkEl = document.getElementById('atis-external-link');
+            const bannerEl = document.getElementById('atis-active-rwy-banner');
+            if (!container) return;
+
+            const icao = currentAirport?.icao || 'LTBJ';
+            const extUrl = (currentAtisData && currentAtisData.externalUrl) || `https://atis.guru/atis/${encodeURIComponent(icao)}`;
+            if (linkEl) linkEl.href = extUrl;
+
+            const data = currentAtisData;
+            if (!data) {
+                if (statusEl) statusEl.textContent = 'Kontrol ediliyor...';
+                if (bannerEl) bannerEl.classList.add('hidden');
+                container.innerHTML = `<div class="py-6 text-center text-xs text-slate-400">D-ATIS verisi kontrol ediliyor...</div>`;
+                return;
+            }
+
+            if (data.error) {
+                if (statusEl) statusEl.textContent = 'Bağlantı hatası';
+                if (bannerEl) bannerEl.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-red-400">
+                        <span>${escapeHtml(data.error)}</span>
+                        <a href="${escapeHtml(extUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-cyan-500/15 text-cyan-400 font-semibold hover:underline">ATIS.guru'da Aç ↗</a>
+                    </div>
+                `;
+                return;
+            }
+
+            if (!data.available || !data.items || !data.items.length) {
+                if (statusEl) statusEl.textContent = `${icao} için aktif D-ATIS bulunamadı`;
+                if (bannerEl) bannerEl.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="py-5 space-y-3 text-xs text-slate-400 leading-relaxed">
+                        <div class="font-semibold text-slate-200">${escapeHtml(icao)} için şu an canlı D-ATIS yayını bulunamadı</div>
+                        <p>Bu meydanda D-ATIS yayını yoksa veya son saatlerde ACARS kaydı düşmediyse aktif pist sol panelde rüzgar ve NOTAM analizine göre hesaplanır.</p>
+                        <div class="pt-1">
+                            <a href="${escapeHtml(extUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-semibold transition">
+                                <span>ATIS.guru'da ${escapeHtml(icao)} Kontrol Et</span>
+                                <span>↗</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const srcLabel = data.source === 'faa-datis' ? 'Canlı FAA D-ATIS' : 'Canlı D-ATIS (ACARS)';
+            const firstCode = data.items.find(i => i.code)?.code;
+            const firstTime = data.items.find(i => i.timeUtc)?.timeUtc;
+            if (statusEl) {
+                statusEl.textContent = `${srcLabel}${firstCode ? ` • INFO ${firstCode}` : ''}${firstTime ? ` • ${firstTime}` : ''}${data.isFresh === false ? ' • Eski kayıt' : ''}`;
+            }
+
+            if (bannerEl) {
+                const parts = [];
+                if (data.arrRunways && data.arrRunways.length) parts.push(`İniş: ${data.arrRunways.map(r => 'RWY ' + r).join(', ')}`);
+                if (data.depRunways && data.depRunways.length) parts.push(`Kalkış: ${data.depRunways.map(r => 'RWY ' + r).join(', ')}`);
+                if (parts.length) {
+                    bannerEl.textContent = `ATIS Aktif Pistleri — ${parts.join(' • ')}`;
+                    bannerEl.classList.remove('hidden');
+                } else {
+                    bannerEl.classList.add('hidden');
+                }
+            }
+
+            const formatAge = (mins) => {
+                if (typeof mins !== 'number') return '';
+                if (mins < 60) return `${mins} dk önce`;
+                const h = Math.floor(mins / 60);
+                const m = mins % 60;
+                return m ? `${h} sa ${m} dk önce` : `${h} sa önce`;
+            };
+
+            const typeLabels = { arr: 'Arrival (İniş) ATIS', dep: 'Departure (Kalkış) ATIS', combined: 'Birleşik (Combined) ATIS' };
+            container.innerHTML = data.items.map(item => {
+                const ageStr = formatAge(item.ageMinutes);
+                const staleTag = item.isFresh === false ? `<span class="text-amber-400 font-medium">• Eski kayıt</span>` : '';
+                return `
+                <article class="notam-row">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5 text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="font-semibold text-white">${escapeHtml(typeLabels[item.type] || 'D-ATIS')}</span>
+                            ${item.code ? `<span class="text-slate-400">•</span><span class="font-semibold text-emerald-500 dark:text-emerald-400">INFO ${escapeHtml(item.code)}</span>` : ''}
+                            ${staleTag}
+                        </div>
+                        <span class="text-[11px] text-slate-400 tabular-nums">${[item.timeUtc, ageStr].filter(Boolean).map(escapeHtml).join(' • ')}</span>
+                    </div>
+                    <div class="notam-body-text text-slate-200">${escapeHtml(item.datis)}</div>
+                </article>
+            `;
+            }).join('');
+        }
+
+        async function fetchAtisForAirport(icao, forceRefresh = false) {
+            const clean = String(icao || '').trim().toUpperCase();
+            if (!clean) return;
+            const seq = ++activeAtisFetchSeq;
+            currentAtisData = null;
+            setAtisTabStatus('loading');
+            renderAtisPanel();
+
+            const cached = !forceRefresh ? atisCache.get(clean) : null;
+            if (cached && (Date.now() - cached.ts < ATIS_CACHE_TTL_MS)) {
+                currentAtisData = cached.data;
+                const code = cached.data.items?.find(i => i.code)?.code || null;
+                setAtisTabStatus(cached.data.available ? 'ok' : 'none', code);
+                renderAtisPanel();
+                if (currentMetarParsed && currentMetarParsed.wind) updateCrosswindPanel(currentMetarParsed.wind);
+                return;
+            }
+
+            try {
+                const resp = await fetch(`/api/atis?icao=${encodeURIComponent(clean)}`, { cache: 'no-store' });
+                const json = await resp.json().catch(() => null);
+                if (seq !== activeAtisFetchSeq || !currentAirport || currentAirport.icao !== clean) return;
+
+                if (!resp.ok || !json) {
+                    currentAtisData = { available: false, icao: clean, externalUrl: `https://atis.guru/atis/${encodeURIComponent(clean)}`, items: [], arrRunways: [], depRunways: [], activeRunways: [] };
+                    setAtisTabStatus('none');
+                } else {
+                    currentAtisData = json;
+                    atisCache.set(clean, { ts: Date.now(), data: json });
+                    const code = json.items?.find(i => i.code)?.code || null;
+                    setAtisTabStatus(json.available ? 'ok' : 'none', code);
+                }
+            } catch {
+                if (seq !== activeAtisFetchSeq || !currentAirport || currentAirport.icao !== clean) return;
+                currentAtisData = { available: false, icao: clean, externalUrl: `https://atis.guru/atis/${encodeURIComponent(clean)}`, items: [], arrRunways: [], depRunways: [], activeRunways: [] };
+                setAtisTabStatus('none');
+            }
+
+            renderAtisPanel();
             if (currentMetarParsed && currentMetarParsed.wind) {
                 updateCrosswindPanel(currentMetarParsed.wind);
             }
@@ -4241,7 +4447,9 @@
             }
 
             const openRunways = currentRunwayResults.filter(r => !r.notamClosed);
-            const best = openRunways[0] || currentRunwayResults[0];
+            const atisActiveSet = getAtisActiveRunwaySetForCurrentAirport();
+            const atisMatchedRunways = openRunways.filter(r => atisActiveSet.has(normalizeRwyDesignator(r.name)));
+            const best = atisMatchedRunways[0] || openRunways[0] || currentRunwayResults[0];
             if (!selectedRunwayName || !currentRunwayResults.some(r => r.name === selectedRunwayName)) {
                 selectedRunwayName = best.name;
             }
@@ -4271,12 +4479,28 @@
                 recXw.textContent = `Maks. ${wind.gustKt || wind.speedKt} kt`;
                 recNote.textContent = 'Rüzgar yönü değişken olduğu için sabit kafa/yan bileşen hesaplanmaz; ATC aktif pisti esas alınmalıdır.';
                 recNote.classList.remove('hidden');
+            } else if (atisMatchedRunways.length > 0) {
+                const atisCode = currentAtisData?.items?.find(i => i.code)?.code;
+                const rwyLabel = atisMatchedRunways.map(r => `RWY ${r.name}`).join(' / ');
+                recBox.className = 'p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 transition-colors';
+                recSub.className = 'text-[10px] font-mono uppercase text-emerald-400 font-semibold';
+                recSub.textContent = atisCode ? `ATIS INFO ${atisCode} — AKTİF PİST` : 'CANLI D-ATIS — AKTİF PİST';
+                recTitle.textContent = rwyLabel;
+                recHw.textContent = best.headwind >= 0 ? `${best.headwind} kt Kafa` : `${Math.abs(best.headwind)} kt Arka`;
+                recXw.textContent = `${best.crosswind} kt Yan${best.crossSide ? ' (' + best.crossSide + ')' : ''}`;
+                const atisParts = [];
+                if (currentAtisData?.arrRunways?.length) atisParts.push(`İniş: ${currentAtisData.arrRunways.map(r => 'RWY ' + r).join(', ')}`);
+                if (currentAtisData?.depRunways?.length) atisParts.push(`Kalkış: ${currentAtisData.depRunways.map(r => 'RWY ' + r).join(', ')}`);
+                recNote.textContent = atisParts.length
+                    ? `Canlı D-ATIS (${atisParts.join(' • ')}); rüzgar bileşenleri güncel METAR'a göredir.`
+                    : 'Aktif pist canlı D-ATIS yayınından alındı; rüzgar bileşenleri güncel METAR rüzgarına göredir.';
+                recNote.classList.remove('hidden');
             } else {
                 const parallelBest = (openRunways.length ? openRunways : currentRunwayResults).filter(r => r.headwind === best.headwind && r.crosswind === best.crosswind);
                 const rwyLabel = parallelBest.map(r => `RWY ${r.name}`).join(' / ');
                 recBox.className = 'p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 transition-colors';
                 recSub.className = 'text-[10px] font-mono uppercase text-emerald-400 font-semibold';
-                recSub.textContent = parallelBest.length > 1 ? 'RÜZGAR HESABINA GÖRE EN UYGUN PARALEL PİSTLER' : 'RÜZGAR HESABINA GÖRE EN UYGUN PİST';
+                recSub.textContent = parallelBest.length > 1 ? 'Rüzgara göre en uygun paralel pistler' : 'Rüzgara göre en uygun pist';
                 recTitle.textContent = rwyLabel;
                 recHw.textContent = best.headwind >= 0 ? `${best.headwind} kt Kafa` : `${Math.abs(best.headwind)} kt Arka`;
                 recXw.textContent = `${best.crosswind} kt Yan${best.crossSide ? ' (' + best.crossSide + ')' : ''}`;
