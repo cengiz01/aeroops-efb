@@ -26,7 +26,7 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D10'/%3E%3Crect x='29' y='12' width='6' height='40' rx='1' fill='%233B82F6'/%3E%3Cpath d='M18 32h28' stroke='%23F5F7FA' stroke-width='2.5'/%3E%3C/svg%3E">
 
     <meta name="color-scheme" content="dark light">
-    <meta name="theme-color" content="#0B0D10" id="meta-theme-color">
+    <meta name="theme-color" content="#0C1118" id="meta-theme-color">
 
     <!-- Tema: sayfa boyanmadan önce uygula (yanıp sönmeyi önler) -->
     <script>
@@ -44,10 +44,10 @@
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-    <!-- Google Fonts: IBM Plex Sans & IBM Plex Mono -->
+    <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <script>
         const scale = (n) => Object.fromEntries(
@@ -58,24 +58,24 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-                        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                        sans: ['"Inter"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+                        mono: ['"Inter"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
                     },
                     borderRadius: {
-                        sm: '2px',
-                        DEFAULT: '3px',
-                        md: '4px',
-                        lg: '5px',
-                        xl: '6px',
-                        '2xl': '8px',
+                        sm: '4px',
+                        DEFAULT: '6px',
+                        md: '7px',
+                        lg: '8px',
+                        xl: '11px',
+                        '2xl': '14px',
                     },
                     boxShadow: {
-                        sm: 'none',
-                        DEFAULT: 'none',
-                        md: 'none',
-                        lg: 'none',
-                        xl: '0 8px 24px rgb(0 0 0 / 0.24)',
-                        '2xl': '0 14px 36px rgb(0 0 0 / 0.34)',
+                        sm: '0 1px 2px rgb(15 23 42 / 0.04)',
+                        DEFAULT: '0 1px 3px rgb(15 23 42 / 0.06), 0 1px 2px rgb(15 23 42 / 0.04)',
+                        md: '0 2px 6px rgb(15 23 42 / 0.06)',
+                        lg: '0 1px 3px rgb(15 23 42 / 0.05), 0 1px 2px rgb(15 23 42 / 0.03)',
+                        xl: '0 10px 28px rgb(15 23 42 / 0.16)',
+                        '2xl': '0 16px 40px rgb(15 23 42 / 0.22)',
                     },
                     colors: {
                         white: 'rgb(var(--white) / <alpha-value>)',
@@ -103,470 +103,581 @@
         };
     </script>
     <style>
-        /* ============ AVIONICS / EFB DESIGN SYSTEM ============ */
-        /* Gece Kokpit Modu (Varsayılan) */
+        /* ============ AÇIK, FERAH MODERN WEB TASARIMI (KUTUSUZ DÜZEN) ============ */
         :root {
             color-scheme: dark;
-            --white: 244 246 250;
-            --efb-bg: 11 13 16;
-            --efb-card: 18 21 26;
-            --efb-surface: 23 27 34;
-            --efb-border: 36 42 52;
-            --efb-border-strong: 56 65 80;
-            --slate-50: 244 246 250;
-            --slate-100: 232 236 242;
-            --slate-200: 207 213 223;
-            --slate-300: 176 184 198;
-            --slate-400: 141 150 166;
-            --slate-500: 110 119 135;
-            --slate-600: 82 90 105;
-            --slate-700: 56 63 76;
-            --slate-800: 36 41 50;
-            --slate-900: 24 28 35;
-            --slate-950: 15 17 22;
-            /* Avionics Instrument Cobalt (cyan slot mapped to crisp aviation blue) */
-            --cyan-50: 235 243 255;
-            --cyan-100: 212 229 255;
-            --cyan-200: 179 209 255;
-            --cyan-300: 138 184 252;
-            --cyan-400: 96 160 250;
+            --white: 248 250 252;
+            --efb-bg: 13 17 23;
+            --efb-card: 13 17 23;
+            --efb-surface: 21 27 36;
+            --efb-border: 36 45 58;
+            --efb-border-strong: 58 72 92;
+            --slate-50: 248 250 252;
+            --slate-100: 238 242 247;
+            --slate-200: 214 222 232;
+            --slate-300: 176 189 206;
+            --slate-400: 138 153 173;
+            --slate-500: 105 120 142;
+            --slate-600: 78 92 112;
+            --slate-700: 52 64 82;
+            --slate-800: 33 42 56;
+            --slate-900: 21 28 38;
+            --slate-950: 13 17 23;
+            --cyan-50: 239 246 255;
+            --cyan-100: 219 234 254;
+            --cyan-200: 191 219 254;
+            --cyan-300: 147 197 253;
+            --cyan-400: 96 165 250;
             --cyan-500: 59 130 246;
             --cyan-600: 37 99 235;
             --cyan-700: 29 78 216;
             --cyan-800: 30 64 175;
-            --cyan-900: 23 47 115;
-            --cyan-950: 15 29 72;
-            /* VFR Emerald */
-            --emerald-50: 236 250 243;
-            --emerald-100: 209 243 226;
-            --emerald-200: 167 232 201;
-            --emerald-300: 118 217 171;
-            --emerald-400: 74 201 143;
-            --emerald-500: 46 184 114;
-            --emerald-600: 31 153 93;
-            --emerald-700: 24 122 75;
-            --emerald-800: 20 94 59;
-            --emerald-900: 16 70 45;
-            --emerald-950: 10 44 29;
-            /* Caution / Gust Amber */
-            --amber-50: 254 248 232;
-            --amber-100: 252 238 202;
-            --amber-200: 249 221 154;
-            --amber-300: 245 200 105;
-            --amber-400: 240 177 62;
-            --amber-500: 229 152 25;
-            --amber-600: 201 124 14;
-            --amber-700: 163 97 12;
-            --amber-800: 125 74 14;
-            --amber-900: 94 56 14;
-            --amber-950: 58 34 8;
-            /* IFR / Limit Red */
-            --red-50: 253 238 238;
-            --red-100: 250 216 216;
-            --red-200: 246 184 184;
-            --red-300: 241 144 144;
-            --red-400: 236 106 106;
-            --red-500: 226 74 74;
-            --red-600: 202 48 48;
-            --red-700: 168 37 37;
-            --red-800: 132 30 30;
-            --red-900: 98 25 25;
-            --red-950: 62 16 16;
-            /* LIFR Magenta */
-            --purple-50: 250 238 252;
-            --purple-100: 242 216 248;
-            --purple-200: 230 184 241;
-            --purple-300: 215 144 232;
-            --purple-400: 199 109 222;
-            --purple-500: 180 78 206;
-            --purple-600: 152 54 178;
-            --purple-700: 124 42 146;
-            --purple-800: 96 34 114;
-            --purple-900: 72 28 86;
-            --purple-950: 46 18 56;
-            --indigo-50: 238 240 250;
-            --indigo-100: 220 224 244;
-            --indigo-200: 196 202 234;
-            --indigo-300: 168 176 222;
-            --indigo-400: 140 150 210;
-            --indigo-500: 110 122 196;
-            --indigo-600: 84 96 176;
-            --indigo-700: 66 76 144;
-            --indigo-800: 50 58 112;
-            --indigo-900: 38 44 84;
-            --indigo-950: 24 28 54;
-            --sky-50: 236 245 252;
-            --sky-100: 215 234 248;
-            --sky-200: 184 218 242;
-            --sky-300: 146 198 234;
-            --sky-400: 108 176 224;
-            --sky-500: 74 152 210;
-            --sky-600: 52 126 184;
-            --sky-700: 42 102 150;
-            --sky-800: 34 80 118;
-            --sky-900: 26 60 88;
-            --sky-950: 17 38 56;
-            --blue-50: 235 243 255;
-            --blue-100: 212 229 255;
-            --blue-200: 179 209 255;
-            --blue-300: 138 184 252;
-            --blue-400: 96 160 250;
+            --cyan-900: 30 58 138;
+            --cyan-950: 23 37 84;
+            --emerald-50: 236 253 245;
+            --emerald-100: 209 250 229;
+            --emerald-200: 167 243 208;
+            --emerald-300: 110 231 183;
+            --emerald-400: 52 211 153;
+            --emerald-500: 16 185 129;
+            --emerald-600: 5 150 105;
+            --emerald-700: 4 120 87;
+            --emerald-800: 6 95 70;
+            --emerald-900: 6 78 59;
+            --emerald-950: 2 44 34;
+            --amber-50: 255 251 235;
+            --amber-100: 254 243 199;
+            --amber-200: 253 230 138;
+            --amber-300: 252 211 77;
+            --amber-400: 251 191 36;
+            --amber-500: 245 158 11;
+            --amber-600: 217 119 6;
+            --amber-700: 180 83 9;
+            --amber-800: 146 64 14;
+            --amber-900: 120 53 15;
+            --amber-950: 69 26 3;
+            --red-50: 254 242 242;
+            --red-100: 254 226 226;
+            --red-200: 254 202 202;
+            --red-300: 252 165 165;
+            --red-400: 248 113 113;
+            --red-500: 239 68 68;
+            --red-600: 220 38 38;
+            --red-700: 185 28 28;
+            --red-800: 153 27 27;
+            --red-900: 127 29 29;
+            --red-950: 69 10 10;
+            --purple-50: 250 245 255;
+            --purple-100: 243 232 255;
+            --purple-200: 233 213 255;
+            --purple-300: 216 180 254;
+            --purple-400: 192 132 252;
+            --purple-500: 168 85 247;
+            --purple-600: 147 51 234;
+            --purple-700: 126 34 206;
+            --purple-800: 107 33 168;
+            --purple-900: 88 28 135;
+            --purple-950: 59 7 100;
+            --indigo-50: 238 242 255;
+            --indigo-100: 224 231 255;
+            --indigo-200: 199 210 254;
+            --indigo-300: 165 180 252;
+            --indigo-400: 129 140 248;
+            --indigo-500: 99 102 241;
+            --indigo-600: 79 70 229;
+            --indigo-700: 67 56 202;
+            --indigo-800: 55 48 163;
+            --indigo-900: 49 46 129;
+            --indigo-950: 30 27 75;
+            --sky-50: 240 249 255;
+            --sky-100: 224 242 254;
+            --sky-200: 186 230 253;
+            --sky-300: 125 211 252;
+            --sky-400: 56 189 248;
+            --sky-500: 14 165 233;
+            --sky-600: 2 132 199;
+            --sky-700: 3 105 161;
+            --sky-800: 7 89 133;
+            --sky-900: 12 74 110;
+            --sky-950: 8 47 73;
+            --blue-50: 239 246 255;
+            --blue-100: 219 234 254;
+            --blue-200: 191 219 254;
+            --blue-300: 147 197 253;
+            --blue-400: 96 165 250;
             --blue-500: 59 130 246;
             --blue-600: 37 99 235;
             --blue-700: 29 78 216;
             --blue-800: 30 64 175;
-            --blue-900: 23 47 115;
-            --blue-950: 15 29 72;
-            --teal-50: 236 248 247;
-            --teal-100: 214 239 237;
-            --teal-200: 182 226 222;
-            --teal-300: 144 210 205;
-            --teal-400: 106 192 186;
-            --teal-500: 72 172 165;
-            --teal-600: 52 142 136;
-            --teal-700: 42 114 110;
-            --teal-800: 34 88 85;
-            --teal-900: 26 66 64;
-            --teal-950: 17 42 41;
-            --rose-50: 252 238 242;
-            --rose-100: 247 216 226;
-            --rose-200: 240 184 202;
-            --rose-300: 230 144 172;
-            --rose-400: 218 106 142;
-            --rose-500: 202 74 114;
-            --rose-600: 176 52 90;
-            --rose-700: 144 42 74;
-            --rose-800: 112 34 58;
-            --rose-900: 84 26 44;
-            --rose-950: 54 17 28;
-            --orange-50: 253 242 235;
-            --orange-100: 249 224 208;
-            --orange-200: 243 198 172;
-            --orange-300: 236 168 130;
-            --orange-400: 228 136 88;
-            --orange-500: 216 108 52;
-            --orange-600: 188 86 36;
-            --orange-700: 152 68 28;
-            --orange-800: 118 54 24;
-            --orange-900: 88 41 19;
-            --orange-950: 56 26 12;
+            --blue-900: 30 58 138;
+            --blue-950: 23 37 84;
+            --teal-50: 240 253 250;
+            --teal-100: 204 251 241;
+            --teal-200: 153 246 228;
+            --teal-300: 94 234 212;
+            --teal-400: 45 212 191;
+            --teal-500: 20 184 166;
+            --teal-600: 13 148 136;
+            --teal-700: 15 118 110;
+            --teal-800: 17 94 89;
+            --teal-900: 19 78 74;
+            --teal-950: 4 47 46;
+            --rose-50: 255 241 242;
+            --rose-100: 255 228 230;
+            --rose-200: 254 205 211;
+            --rose-300: 253 164 175;
+            --rose-400: 251 113 133;
+            --rose-500: 244 63 94;
+            --rose-600: 225 29 72;
+            --rose-700: 190 18 60;
+            --rose-800: 159 18 57;
+            --rose-900: 136 19 55;
+            --rose-950: 76 5 25;
+            --orange-50: 255 247 237;
+            --orange-100: 255 237 213;
+            --orange-200: 254 215 170;
+            --orange-300: 253 186 116;
+            --orange-400: 251 146 60;
+            --orange-500: 249 115 22;
+            --orange-600: 234 88 12;
+            --orange-700: 194 65 12;
+            --orange-800: 154 52 18;
+            --orange-900: 124 45 18;
+            --orange-950: 67 20 7;
         }
 
-        /* Gündüz Chart Modu */
         html[data-theme="light"] {
             color-scheme: light;
-            --white: 18 21 26;
-            --efb-bg: 243 241 236;
+            --white: 15 23 42;
+            --efb-bg: 255 255 255;
             --efb-card: 255 255 255;
-            --efb-surface: 248 247 244;
-            --efb-border: 216 212 203;
-            --efb-border-strong: 164 159 148;
-            --slate-50: 14 17 22;
-            --slate-100: 22 26 33;
-            --slate-200: 36 41 50;
-            --slate-300: 58 64 76;
-            --slate-400: 88 95 108;
-            --slate-500: 112 118 130;
-            --slate-600: 148 153 162;
-            --slate-700: 198 195 188;
-            --slate-800: 228 225 219;
-            --slate-900: 240 238 233;
-            --slate-950: 250 249 246;
-            --cyan-50: 12 34 86;
-            --cyan-100: 18 48 120;
-            --cyan-200: 22 62 156;
-            --cyan-300: 26 76 192;
-            --cyan-400: 29 78 216;
+            --efb-surface: 246 248 251;
+            --efb-border: 229 234 240;
+            --efb-border-strong: 203 213 225;
+            --slate-50: 15 23 42;
+            --slate-100: 23 33 52;
+            --slate-200: 38 50 71;
+            --slate-300: 64 78 99;
+            --slate-400: 94 109 132;
+            --slate-500: 120 134 156;
+            --slate-600: 154 167 184;
+            --slate-700: 203 213 225;
+            --slate-800: 229 235 243;
+            --slate-900: 241 245 249;
+            --slate-950: 255 255 255;
+            --cyan-50: 15 35 88;
+            --cyan-100: 20 48 124;
+            --cyan-200: 24 62 162;
+            --cyan-300: 29 78 216;
+            --cyan-400: 37 99 235;
             --cyan-500: 37 99 235;
             --cyan-600: 59 130 246;
             --cyan-700: 118 168 248;
             --cyan-800: 182 209 252;
             --cyan-900: 220 234 254;
-            --cyan-950: 238 244 255;
-            --emerald-50: 12 52 34;
-            --emerald-100: 18 76 49;
-            --emerald-200: 22 100 64;
-            --emerald-300: 25 124 80;
-            --emerald-400: 26 142 90;
-            --emerald-500: 32 164 104;
-            --emerald-600: 58 188 128;
-            --emerald-700: 118 214 168;
-            --emerald-800: 178 234 206;
-            --emerald-900: 218 246 232;
-            --emerald-950: 236 251 244;
-            --amber-50: 66 38 6;
-            --amber-100: 96 56 8;
-            --amber-200: 126 74 10;
-            --amber-300: 154 92 12;
-            --amber-400: 178 108 12;
-            --amber-500: 204 128 14;
-            --amber-600: 226 154 34;
-            --amber-700: 238 188 94;
-            --amber-800: 246 218 162;
-            --amber-900: 251 236 206;
-            --amber-950: 254 247 232;
-            --red-50: 64 14 14;
-            --red-100: 94 20 20;
-            --red-200: 126 26 26;
-            --red-300: 158 32 32;
-            --red-400: 185 38 38;
-            --red-500: 208 48 48;
-            --red-600: 224 76 76;
-            --red-700: 236 128 128;
-            --red-800: 245 182 182;
-            --red-900: 251 218 218;
-            --red-950: 253 238 238;
-            --purple-50: 46 18 56;
-            --purple-100: 70 26 86;
-            --purple-200: 94 34 116;
-            --purple-300: 118 42 146;
-            --purple-400: 142 50 174;
-            --purple-500: 164 62 196;
-            --purple-600: 186 92 214;
-            --purple-700: 208 138 228;
-            --purple-800: 228 184 240;
-            --purple-900: 242 218 248;
-            --purple-950: 250 238 252;
-            --indigo-50: 24 28 54;
-            --indigo-100: 36 42 82;
-            --indigo-200: 48 56 110;
-            --indigo-300: 62 72 138;
-            --indigo-400: 76 88 164;
-            --indigo-500: 94 106 186;
-            --indigo-600: 120 132 204;
-            --indigo-700: 156 166 220;
-            --indigo-800: 196 202 236;
-            --indigo-900: 224 228 246;
-            --indigo-950: 240 242 252;
-            --sky-50: 16 38 56;
-            --sky-100: 24 56 84;
-            --sky-200: 32 76 112;
-            --sky-300: 40 96 142;
-            --sky-400: 48 116 172;
-            --sky-500: 60 138 198;
-            --sky-600: 88 162 216;
-            --sky-700: 136 192 232;
-            --sky-800: 186 218 242;
-            --sky-900: 220 236 248;
-            --sky-950: 238 246 252;
-            --blue-50: 12 34 86;
-            --blue-100: 18 48 120;
-            --blue-200: 22 62 156;
-            --blue-300: 26 76 192;
-            --blue-400: 29 78 216;
-            --blue-500: 37 99 235;
-            --blue-600: 59 130 246;
-            --blue-700: 118 168 248;
-            --blue-800: 182 209 252;
-            --blue-900: 220 234 254;
-            --blue-950: 238 244 255;
-            --teal-50: 16 44 42;
-            --teal-100: 24 66 64;
-            --teal-200: 32 88 85;
-            --teal-300: 40 112 108;
-            --teal-400: 48 134 130;
-            --teal-500: 60 156 150;
-            --teal-600: 86 178 172;
-            --teal-700: 134 204 198;
-            --teal-800: 184 226 222;
-            --teal-900: 218 240 238;
-            --teal-950: 236 249 248;
-            --rose-50: 54 16 28;
-            --rose-100: 82 24 42;
-            --rose-200: 110 32 56;
-            --rose-300: 138 40 70;
-            --rose-400: 164 48 84;
-            --rose-500: 188 60 98;
-            --rose-600: 208 88 124;
-            --rose-700: 224 136 164;
-            --rose-800: 238 184 202;
-            --rose-900: 247 218 228;
-            --rose-950: 252 238 242;
-            --orange-50: 58 26 12;
-            --orange-100: 86 38 18;
-            --orange-200: 116 52 24;
-            --orange-300: 146 66 30;
-            --orange-400: 174 78 34;
-            --orange-500: 198 94 42;
-            --orange-600: 216 120 68;
-            --orange-700: 230 160 118;
-            --orange-800: 242 200 174;
-            --orange-900: 249 226 210;
-            --orange-950: 253 242 235;
+            --cyan-950: 239 246 255;
+            --emerald-50: 6 78 59;
+            --emerald-100: 6 95 70;
+            --emerald-200: 4 120 87;
+            --emerald-300: 5 150 105;
+            --emerald-400: 10 156 108;
+            --emerald-500: 16 185 129;
+            --emerald-600: 52 211 153;
+            --emerald-700: 110 231 183;
+            --emerald-800: 167 243 208;
+            --emerald-900: 209 250 229;
+            --emerald-950: 236 253 245;
+            --amber-50: 92 46 8;
+            --amber-100: 120 53 15;
+            --amber-200: 146 64 14;
+            --amber-300: 180 83 9;
+            --amber-400: 196 104 10;
+            --amber-500: 217 119 6;
+            --amber-600: 245 158 11;
+            --amber-700: 251 191 36;
+            --amber-800: 253 230 138;
+            --amber-900: 254 243 199;
+            --amber-950: 255 251 235;
+            --red-50: 100 18 18;
+            --red-100: 127 29 29;
+            --red-200: 153 27 27;
+            --red-300: 185 28 28;
+            --red-400: 204 34 34;
+            --red-500: 220 38 38;
+            --red-600: 239 68 68;
+            --red-700: 248 113 113;
+            --red-800: 254 202 202;
+            --red-900: 254 226 226;
+            --red-950: 254 242 242;
+            --purple-50: 59 7 100;
+            --purple-100: 88 28 135;
+            --purple-200: 107 33 168;
+            --purple-300: 126 34 206;
+            --purple-400: 147 51 234;
+            --purple-500: 168 85 247;
+            --purple-600: 192 132 252;
+            --purple-700: 216 180 254;
+            --purple-800: 233 213 255;
+            --purple-900: 243 232 255;
+            --purple-950: 250 245 255;
+            --indigo-50: 30 27 75;
+            --indigo-100: 49 46 129;
+            --indigo-200: 55 48 163;
+            --indigo-300: 67 56 202;
+            --indigo-400: 79 70 229;
+            --indigo-500: 99 102 241;
+            --indigo-600: 129 140 248;
+            --indigo-700: 165 180 252;
+            --indigo-800: 199 210 254;
+            --indigo-900: 224 231 255;
+            --indigo-950: 238 242 255;
+            --sky-50: 8 47 73;
+            --sky-100: 12 74 110;
+            --sky-200: 7 89 133;
+            --sky-300: 3 105 161;
+            --sky-400: 2 132 199;
+            --sky-500: 14 165 233;
+            --sky-600: 56 189 248;
+            --sky-700: 125 211 252;
+            --sky-800: 186 230 253;
+            --sky-900: 224 242 254;
+            --sky-950: 240 249 255;
+            --blue-50: 23 37 84;
+            --blue-100: 30 58 138;
+            --blue-200: 30 64 175;
+            --blue-300: 29 78 216;
+            --blue-400: 37 99 235;
+            --blue-500: 59 130 246;
+            --blue-600: 96 165 250;
+            --blue-700: 147 197 253;
+            --blue-800: 191 219 254;
+            --blue-900: 219 234 254;
+            --blue-950: 239 246 255;
+            --teal-50: 4 47 46;
+            --teal-100: 19 78 74;
+            --teal-200: 17 94 89;
+            --teal-300: 15 118 110;
+            --teal-400: 13 148 136;
+            --teal-500: 20 184 166;
+            --teal-600: 45 212 191;
+            --teal-700: 94 234 212;
+            --teal-800: 153 246 228;
+            --teal-900: 204 251 241;
+            --teal-950: 240 253 250;
+            --rose-50: 76 5 25;
+            --rose-100: 136 19 55;
+            --rose-200: 159 18 57;
+            --rose-300: 190 18 60;
+            --rose-400: 225 29 72;
+            --rose-500: 244 63 94;
+            --rose-600: 251 113 133;
+            --rose-700: 253 164 175;
+            --rose-800: 254 205 211;
+            --rose-900: 255 228 230;
+            --rose-950: 255 241 242;
+            --orange-50: 67 20 7;
+            --orange-100: 124 45 18;
+            --orange-200: 154 52 18;
+            --orange-300: 194 65 12;
+            --orange-400: 234 88 12;
+            --orange-500: 249 115 22;
+            --orange-600: 251 146 60;
+            --orange-700: 253 186 116;
+            --orange-800: 254 215 170;
+            --orange-900: 255 237 213;
+            --orange-950: 255 247 237;
         }
 
-        /* ============ TEMEL TİPOGRAFİ VE YÜZEYLER ============ */
-        html { font-size: 14.5px; }
+        html { font-size: 15px; }
         body {
             background: rgb(var(--efb-bg));
             color: rgb(var(--slate-200));
+            font-family: "Inter", system-ui, -apple-system, sans-serif;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
-        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: rgb(var(--efb-bg)); }
-        ::-webkit-scrollbar-thumb { background: rgb(var(--efb-border-strong)); border-radius: 2px; }
+        ::-webkit-scrollbar-thumb { background: rgb(var(--efb-border-strong)); border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: rgb(var(--slate-500)); }
-        :focus-visible { outline: 2px solid rgb(var(--cyan-500)); outline-offset: 1px; }
+        :focus-visible { outline: 2px solid rgb(var(--cyan-500)); outline-offset: 2px; }
         input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }
         .tabular-nums { font-variant-numeric: tabular-nums; }
 
-        /* Gösterişli AI efektlerini tamamen kaldır */
         .efb-glow { box-shadow: none !important; }
         .pulse-dot { animation: none !important; }
         .alarm-pulse { animation: none !important; box-shadow: inset 3px 0 0 rgb(var(--red-500)); }
 
-        /* Disiplinli teknik harf aralığı */
-        html body .tracking-widest { letter-spacing: 0.06em; }
-        html body .tracking-wider  { letter-spacing: 0.03em; }
-        html body .font-mono.font-bold { font-weight: 600; }
+        /* ============ KUTU İÇİNDE KUTU GÖRÜNÜMÜNÜ KALDIR ============ */
+        /* Ana bölümler kapalı kutu değil, açık web akışı + ince ayırıcı çizgi olsun */
+        main section.bg-efb-card {
+            background: transparent !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+        }
+        /* Bölüm üst şeritleri gri kutu başlığı değil, temiz alt çizgili web başlığı */
+        main section > div.bg-efb-surface.border-b {
+            background: transparent !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            padding-top: 0.25rem !important;
+            padding-bottom: 0.7rem !important;
+            border-bottom: 1px solid rgb(var(--efb-border)) !important;
+        }
+        main section > div.p-4,
+        main section > div.p-5 {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            padding-top: 1rem !important;
+        }
+        /* Arama bölümü kutu değil, ferah üst hero şeridi */
+        #view-airport > section:first-child {
+            padding: 0 0 1.25rem 0 !important;
+            border-bottom: 1px solid rgb(var(--efb-border)) !important;
+        }
+        /* Meydan kartındaki Rakım, Pist Sayısı ve Pist listesi kutusuz açık düzen */
+        #ap-elev, #ap-rwy-count { font-size: 1rem; }
+        #view-airport .grid.grid-cols-2 > div.bg-efb-bg {
+            background: transparent !important;
+            border: none !important;
+            border-left: 2px solid rgb(var(--efb-border)) !important;
+            border-radius: 0 !important;
+            padding: 0.15rem 0 0.15rem 0.75rem !important;
+        }
+        #ap-runways-list > div {
+            background: transparent !important;
+            border: none !important;
+            border-bottom: 1px solid rgb(var(--efb-border) / 0.7) !important;
+            border-radius: 0 !important;
+            padding: 0.45rem 0 !important;
+        }
+        #ap-runways-list > div:last-child { border-bottom: none !important; }
 
-        /* ============ DİSİPLİNLİ KOMPAKT DÜZEN ============ */
-        html body .p-5 { padding: 0.95rem; }
-        html body .p-4 { padding: 0.85rem; }
-        html body .p-3\.5 { padding: 0.7rem; }
-        html body .p-3 { padding: 0.65rem; }
-        html body .px-4 { padding-left: 0.85rem; padding-right: 0.85rem; }
-        html body .py-3 { padding-top: 0.55rem; padding-bottom: 0.55rem; }
-        html body .py-5 { padding-top: 0.85rem; padding-bottom: 0.85rem; }
-        html body .py-6 { padding-top: 1rem; padding-bottom: 1rem; }
-        html body .gap-5 { gap: 0.85rem; }
-        html body .gap-4 { gap: 0.75rem; }
-        html body .gap-3\.5 { gap: 0.65rem; }
-        html body .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.85rem; }
-        html body .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.7rem; }
-        html body .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.55rem; }
-        html body .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.55rem; }
-        html body .max-w-7xl { max-width: 78rem; }
-        @media (min-width: 640px) {
-            html body .sm\:px-6 { padding-left: 1.25rem; padding-right: 1.25rem; }
-            html body .sm\:p-5 { padding: 0.95rem; }
-            html body .sm\:p-4 { padding: 0.85rem; }
+        /* Dış linkler (Flightradar24, Windy, SkyVector) kutu değil temiz metin bağlantısı */
+        a#link-fr24, a#link-windy, a#link-skyvector {
+            background: transparent !important;
+            border: none !important;
+            padding: 0.15rem 0 !important;
+            margin-right: 0.85rem;
+            color: rgb(var(--cyan-500)) !important;
+            font-weight: 500;
+            font-size: 0.8rem !important;
+        }
+        a#link-fr24:hover, a#link-windy:hover, a#link-skyvector:hover {
+            text-decoration: underline;
+            text-underline-offset: 3px;
         }
 
-        /* ============ KOKPİT ÜST BAR & SEKMELER ============ */
+        /* Çözümlenmiş METAR 6 veri alanı: 6 ayrı kutu yerine temiz açık ızgara */
+        #decoded-cards-grid > div {
+            background: transparent !important;
+            border: none !important;
+            border-bottom: 1px solid rgb(var(--efb-border) / 0.8) !important;
+            border-radius: 0 !important;
+            padding: 0.85rem 0.25rem !important;
+        }
+        /* Ham METAR/TAF tek yumuşak vurgu şeridi olarak kalsın (sert çerçeve yok) */
+        #metar-readonly-box, #taf-readonly-box {
+            background: rgb(var(--efb-surface)) !important;
+            border: none !important;
+            border-left: 3px solid rgb(var(--cyan-500)) !important;
+            border-radius: 8px !important;
+            padding: 0.9rem 1rem !important;
+        }
+        #taf-readonly-box { border-left-color: rgb(var(--amber-500)) !important; }
+
+        /* Rüzgar & Pusula içindeki iç içe kutuları sadeleştir */
+        #xwind-content > div.bg-efb-bg,
+        #xwind-content .bg-efb-bg.border {
+            background: rgb(var(--efb-surface)) !important;
+            border: none !important;
+            border-radius: 10px !important;
+        }
+
+        /* EFB Araçları ve Delay Kodları daha açık ve nefes alan yüzeyler */
+        #tool-panel-units > div,
+        #tool-panel-fuel > div,
+        #tool-panel-fuel > div > div,
+        #tool-panel-decoder > div {
+            background: rgb(var(--efb-surface) / 0.55) !important;
+            border: 1px solid rgb(var(--efb-border) / 0.7) !important;
+            box-shadow: none !important;
+        }
+        #delay-codes-grid > div {
+            background: rgb(var(--efb-surface) / 0.45) !important;
+            border: 1px solid rgb(var(--efb-border) / 0.75) !important;
+            box-shadow: none !important;
+        }
+
+        /* İki ana kolon arasında masaüstünde ferah boşluk ve ince ayırıcı */
+        @media (min-width: 1024px) {
+            #view-airport > .grid.lg\:grid-cols-12 {
+                gap: 2.25rem !important;
+            }
+            #view-airport > .grid.lg\:grid-cols-12 > .lg\:col-span-5 {
+                border-right: 1px solid rgb(var(--efb-border) / 0.85);
+                padding-right: 2rem;
+            }
+        }
+
+        /* Başlıklar, butonlar, arama ve etiketler temiz Sans-Serif */
+        section h2,
+        section h3,
+        label,
+        button:not(.quick-btn):not(.efb-info-btn),
+        a#link-fr24, a#link-windy, a#link-skyvector,
+        #airport-search,
+        #dep-search-input,
+        #arr-search-input,
+        #delay-search-input,
+        footer {
+            font-family: "Inter", system-ui, -apple-system, sans-serif !important;
+            letter-spacing: -0.01em !important;
+        }
+        section > div:first-child h2,
+        section > div:first-child h3 {
+            font-size: 0.96rem !important;
+            font-weight: 700 !important;
+            text-transform: none !important;
+            color: rgb(var(--white)) !important;
+        }
+        html body .tracking-widest { letter-spacing: 0.02em; }
+        html body .tracking-wider  { letter-spacing: 0.01em; }
+        html body .font-mono.font-bold { font-weight: 600; }
+
+        html body .max-w-7xl { max-width: 76rem; }
+        html body .py-5 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        html body .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.65rem; }
+
+        /* Üst bar navigasyon */
         .efb-nav-tab {
             position: relative;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 0.65rem 0.75rem;
-            font-family: "IBM Plex Mono", ui-monospace, monospace;
-            font-size: 0.74rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: 7px;
+            font-family: "Inter", system-ui, sans-serif;
+            font-size: 0.85rem;
             font-weight: 500;
-            letter-spacing: 0.04em;
             color: rgb(var(--slate-400));
-            border-bottom: 2px solid transparent;
-            transition: color 0.14s ease, border-color 0.14s ease;
+            transition: color 0.14s ease, background-color 0.14s ease;
             white-space: nowrap;
             cursor: pointer;
         }
         .efb-nav-tab:hover {
-            color: rgb(var(--slate-100));
+            color: rgb(var(--white));
+            background: rgb(var(--efb-surface));
         }
         .efb-nav-tab.is-active {
-            color: rgb(var(--white));
+            color: rgb(var(--cyan-500));
+            background: rgb(var(--cyan-500) / 0.09);
             font-weight: 600;
-            border-bottom-color: rgb(var(--cyan-500));
         }
         @media (max-width: 1023px) {
             .efb-nav-tab {
                 flex: 1 1 auto;
-                padding: 0.5rem 0.55rem;
-                font-size: 0.7rem;
+                padding: 0.45rem 0.6rem;
+                font-size: 0.78rem;
             }
         }
 
-        /* Segmented kontroller (METAR/TAF, Araçlar) */
+        /* METAR / TAF & Araçlar sekme geçişi: kutusuz alt çizgili sekme */
         .efb-seg-btn {
-            padding: 0.35rem 0.75rem;
-            border-radius: 3px;
-            font-family: "IBM Plex Mono", ui-monospace, monospace;
-            font-size: 0.74rem;
+            padding: 0.35rem 0.65rem;
+            border-radius: 6px;
+            font-family: "Inter", system-ui, sans-serif;
+            font-size: 0.84rem;
             font-weight: 500;
-            letter-spacing: 0.03em;
             color: rgb(var(--slate-400));
-            border: 1px solid transparent;
-            transition: color 0.12s, background-color 0.12s, border-color 0.12s;
+            border: none;
+            background: transparent;
+            transition: color 0.12s, background-color 0.12s;
             cursor: pointer;
         }
-        .efb-seg-btn:hover { color: rgb(var(--slate-100)); }
+        .efb-seg-btn:hover { color: rgb(var(--white)); background: rgb(var(--efb-surface)); }
         .efb-seg-btn.is-active {
-            background: rgb(var(--efb-card));
-            color: rgb(var(--white));
+            background: rgb(var(--cyan-500) / 0.1);
+            color: rgb(var(--cyan-500));
             font-weight: 600;
-            border-color: rgb(var(--efb-border-strong));
         }
         .efb-seg-btn.is-active-amber {
-            background: rgb(var(--efb-card));
-            color: rgb(var(--amber-400));
+            background: rgb(var(--amber-500) / 0.12);
+            color: rgb(var(--amber-500));
             font-weight: 600;
-            border-color: rgb(var(--amber-500) / 0.55);
         }
 
-        /* Hızlı İstasyon Tuşları */
+        /* Popüler meydanlar: 10 ayrı kutu yerine temiz sade metin kısayolları */
         .quick-btn {
-            padding: 0.28rem 0.55rem;
-            border-radius: 3px;
-            font-family: "IBM Plex Mono", ui-monospace, monospace;
-            font-size: 0.72rem;
+            padding: 0.22rem 0.5rem;
+            border-radius: 6px;
+            font-family: "Inter", system-ui, sans-serif;
+            font-size: 0.78rem;
             font-weight: 500;
-            letter-spacing: 0.03em;
             background: transparent;
             color: rgb(var(--slate-400));
-            border: 1px solid rgb(var(--efb-border));
-            transition: color 0.12s, background-color 0.12s, border-color 0.12s;
+            border: none;
+            transition: color 0.12s, background-color 0.12s;
             cursor: pointer;
         }
         .quick-btn:hover {
             color: rgb(var(--white));
-            border-color: rgb(var(--efb-border-strong));
             background: rgb(var(--efb-surface));
         }
         .quick-btn.is-active {
-            background: rgb(var(--white));
-            color: rgb(var(--efb-bg));
-            border-color: rgb(var(--white));
-            font-weight: 600;
+            background: rgb(var(--cyan-500) / 0.12);
+            color: rgb(var(--cyan-500));
+            font-weight: 700;
         }
 
-        /* Ham METAR/TAF Teleks Şeridi */
-        #raw-metar-tokens, #raw-taf-tokens {
-            border-left: 2px solid rgb(var(--cyan-500));
-        }
-        #raw-taf-tokens {
-            border-left-color: rgb(var(--amber-500));
+        /* DB durum rozeti kutu olmasın, sade metin olsun */
+        #db-status-badge {
+            background: transparent !important;
+            border: none !important;
+            padding: 0 !important;
+            font-family: "Inter", system-ui, sans-serif !important;
         }
 
-        /* Araçlar sekmesi başlıkları tek renk nötr */
+        /* Arama kutusu: temiz, yumuşak web arama çubuğu */
+        #airport-search {
+            background: rgb(var(--efb-surface)) !important;
+            border: 1px solid transparent !important;
+            border-radius: 10px !important;
+            padding-top: 0.7rem !important;
+            padding-bottom: 0.7rem !important;
+        }
+        #airport-search:focus {
+            background: rgb(var(--efb-bg)) !important;
+            border-color: rgb(var(--cyan-500)) !important;
+            box-shadow: 0 0 0 3px rgb(var(--cyan-500) / 0.12) !important;
+        }
+
         #tool-panel-units .bg-efb-surface > span:first-child,
         #tool-panel-fuel .bg-efb-surface > span:first-child,
-        #tool-panel-decoder .bg-efb-surface > span:first-child { color: rgb(var(--slate-200)); }
+        #tool-panel-decoder .bg-efb-surface > span:first-child { color: rgb(var(--white)); font-family: "Inter", system-ui, sans-serif; }
 
-        /* Kronometre */
-        html body #clock-utc { font-size: 0.96rem; white-space: nowrap; }
-        html body #clock-local { font-size: 0.88rem; white-space: nowrap; }
-        html body #clock-local-label { white-space: nowrap; }
+        html body #clock-utc { font-size: 0.92rem; white-space: nowrap; }
+        html body #clock-local { font-size: 0.86rem; white-space: nowrap; }
+        html body #clock-local-label { white-space: nowrap; font-family: "Inter", system-ui, sans-serif; }
         @media (max-width: 420px) {
-            html body #clock-utc { font-size: 0.88rem; }
-            html body #clock-local { font-size: 0.82rem; }
+            html body #clock-utc { font-size: 0.86rem; }
+            html body #clock-local { font-size: 0.8rem; }
             html body #date-utc, html body #date-local { font-size: 10px; }
         }
 
-        /* ============ TEMA DÜĞMESİ (DAY / NIGHT) ============ */
         .theme-btn {
             display: inline-flex; align-items: center; justify-content: center;
-            width: 1.65rem; height: 1.65rem; border-radius: 3px;
+            width: 1.8rem; height: 1.8rem; border-radius: 6px;
             color: rgb(var(--slate-500)); cursor: pointer; transition: color .12s, background-color .12s;
         }
         .theme-btn:hover { color: rgb(var(--slate-200)); }
         .theme-btn[aria-pressed="true"] {
-            background: rgb(var(--efb-surface)); color: rgb(var(--white));
-            box-shadow: inset 0 0 0 1px rgb(var(--efb-border-strong));
+            background: rgb(var(--efb-bg)); color: rgb(var(--white));
+            box-shadow: 0 1px 2px rgb(15 23 42 / 0.1);
         }
 
-        /* ============ HSI / PUSULA (SVG) RENKLERİ ============ */
-        svg text { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+        svg text { font-family: "Inter", system-ui, -apple-system, sans-serif; font-variant-numeric: tabular-nums; }
         svg [stroke="#1e2d45"] { stroke: rgb(var(--efb-border)); }
         svg [stroke="#334155"] { stroke: rgb(var(--efb-border-strong)); }
         svg [stroke="#475569"] { stroke: rgb(var(--efb-border-strong)); }
@@ -579,7 +690,7 @@
         svg [stroke="#ef4444"] { stroke: rgb(var(--red-500)); }
         svg [fill="#64748b"] { fill: rgb(var(--slate-500)); }
         svg [fill="#162033"] { fill: rgb(var(--efb-surface)); }
-        svg [fill="#0f172a"] { fill: rgb(var(--efb-card)); }
+        svg [fill="#0f172a"] { fill: rgb(var(--efb-bg)); }
         svg [fill="#083344"] { fill: rgb(var(--cyan-500) / 0.14); }
         svg [fill="#451a03"] { fill: rgb(var(--amber-500) / 0.16); }
         svg [fill="#06b6d4"] { fill: rgb(var(--cyan-500)); }
@@ -597,23 +708,18 @@
         .compass-recip-btn:hover rect { fill: rgb(var(--efb-surface)); stroke: rgb(var(--cyan-500)); }
         .compass-recip-btn:hover text { fill: rgb(var(--cyan-400)); }
 
-        @media (prefers-reduced-motion: reduce) {
-            * { animation: none !important; transition: none !important; }
-        }
-
-        /* ============ BİLGİ KARTI (?) TOOLTIP SİSTEMİ ============ */
         .efb-info-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 15px;
-            height: 15px;
+            width: 16px;
+            height: 16px;
             border-radius: 9999px;
             border: 1px solid rgb(var(--efb-border-strong));
             background: transparent;
-            color: rgb(var(--slate-500));
-            font-family: "IBM Plex Mono", ui-monospace, monospace;
-            font-size: 9.5px;
+            color: rgb(var(--slate-400));
+            font-family: "Inter", system-ui, sans-serif;
+            font-size: 10px;
             font-weight: 600;
             line-height: 1;
             cursor: help;
@@ -624,23 +730,23 @@
         .efb-info-btn:hover,
         .efb-info-btn:focus-visible,
         .efb-info-btn[aria-expanded="true"] {
-            color: rgb(var(--white));
+            color: rgb(var(--cyan-500));
             border-color: rgb(var(--cyan-500));
-            background: rgb(var(--cyan-500) / 0.14);
+            background: rgb(var(--cyan-500) / 0.1);
             outline: none;
         }
         #efb-info-popover {
             position: fixed;
             z-index: 90;
-            width: min(296px, calc(100vw - 24px));
-            background: rgb(var(--efb-card));
-            border: 1px solid rgb(var(--efb-border-strong));
-            border-top: 2px solid rgb(var(--cyan-500));
-            border-radius: 4px;
-            padding: 0.65rem 0.75rem;
-            box-shadow: 0 12px 30px rgb(0 0 0 / 0.28);
+            width: min(304px, calc(100vw - 24px));
+            background: rgb(var(--efb-bg));
+            border: 1px solid rgb(var(--efb-border));
+            border-top: 2.5px solid rgb(var(--cyan-500));
+            border-radius: 9px;
+            padding: 0.75rem 0.85rem;
+            box-shadow: 0 14px 34px rgb(15 23 42 / 0.18);
             opacity: 0;
-            transform: translateY(3px);
+            transform: translateY(4px);
             pointer-events: none;
             transition: opacity 0.12s ease, transform 0.12s ease;
         }
@@ -650,28 +756,77 @@
             pointer-events: auto;
         }
         #efb-info-popover .efb-pop-title {
-            font-family: "IBM Plex Mono", ui-monospace, monospace;
-            font-size: 10.5px;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
+            font-family: "Inter", system-ui, sans-serif;
+            font-size: 12px;
+            font-weight: 700;
             color: rgb(var(--white));
             margin-bottom: 0.3rem;
         }
         #efb-info-popover .efb-pop-body {
-            font-family: "IBM Plex Sans", system-ui, sans-serif;
-            font-size: 12px;
-            line-height: 1.48;
+            font-family: "Inter", system-ui, sans-serif;
+            font-size: 12.5px;
+            line-height: 1.5;
             color: rgb(var(--slate-300));
         }
         #efb-info-popover .efb-pop-note {
-            margin-top: 0.45rem;
-            padding-top: 0.4rem;
+            margin-top: 0.5rem;
+            padding-top: 0.45rem;
             border-top: 1px solid rgb(var(--efb-border));
-            font-family: "IBM Plex Mono", ui-monospace, monospace;
-            font-size: 10.5px;
-            color: rgb(var(--cyan-400));
-            line-height: 1.4;
+            font-family: "Inter", system-ui, sans-serif;
+            font-size: 11.5px;
+            font-weight: 500;
+            color: rgb(var(--cyan-500));
+            line-height: 1.45;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+        }
+
+        /* =========================================================
+           Sade & Tek Tip Tipografi (Inter + Tabular Nums)
+           ========================================================= */
+        html body,
+        html body .font-mono {
+            font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+            font-variant-numeric: tabular-nums;
+        }
+        /* Sadece ham METAR/TAF telgraf satırları hafif sade monospace kalsın */
+        html body #metar-raw,
+        html body #taf-raw,
+        html body #manual-input,
+        html body #compare-dep-raw,
+        html body #compare-arr-raw {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+            font-weight: 400 !important;
+            letter-spacing: 0 !important;
+            line-height: 1.6 !important;
+        }
+        /* Bağıran küçük büyük-harf etiketleri sakinleştir */
+        html body .uppercase:not(input):not(textarea) {
+            text-transform: none !important;
+        }
+        html body .tracking-widest,
+        html body .tracking-wider {
+            letter-spacing: 0 !important;
+        }
+        html body .text-\[10px\] {
+            font-size: 0.75rem !important;
+            line-height: 1.35 !important;
+        }
+        html body h2,
+        html body h3 {
+            font-weight: 600 !important;
+            letter-spacing: -0.015em !important;
+        }
+        html body #ap-icao {
+            font-weight: 700 !important;
+            letter-spacing: -0.025em !important;
+        }
+        html body #clock-utc,
+        html body #clock-local {
+            font-weight: 600 !important;
+            letter-spacing: -0.01em !important;
         }
     </style>
 </head>
@@ -680,74 +835,68 @@
     <!-- Bildirim (Toast) Alanı -->
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-    <!-- 1. ÜST BAR (FLIGHT DECK UTILITY BAR) -->
-    <header class="sticky top-0 z-40 bg-efb-card border-b border-efb-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-2 lg:gap-6">
-            <!-- Sol: Minimal Havacılık Marka İşareti -->
-            <div class="flex items-center justify-between py-2.5 lg:py-0 gap-4">
-                <div class="flex items-center gap-2.5 shrink-0">
-                    <svg class="w-4 h-4 text-slate-200 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                        <rect x="8.5" y="2" width="3" height="16" fill="currentColor"/>
-                        <path d="M3 10h14" stroke="rgb(var(--cyan-500))" stroke-width="1.8"/>
-                        <path d="M5 16h10" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
-                    </svg>
-                    <h1 class="font-mono font-semibold text-sm tracking-wider text-white uppercase">
-                        AeroOps
-                    </h1>
-                    <span class="px-1.5 py-0.5 text-[10px] font-mono font-medium uppercase tracking-wider rounded-sm bg-efb-bg text-slate-400 border border-efb-border">
-                        EFB 4.0
+    <!-- 1. ÜST BAR (MODERN HAVACILIK WEB NAVİGASYONU) -->
+    <header class="sticky top-0 z-40 bg-efb-card/95 backdrop-blur-md border-b border-efb-border shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 lg:gap-6">
+            <div class="flex items-center justify-between gap-4">
+                <a href="#view-airport" onclick="switchMainView('airport'); return false;" class="flex items-center gap-2.5 shrink-0 group">
+                    <span class="w-8 h-8 rounded-lg bg-cyan-500 text-slate-950 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                        </svg>
                     </span>
-                </div>
-
-                <!-- Mobil Tema & Saat kısayolu için boşluk korunur, sağ blok aşağıda -->
+                    <div class="leading-tight">
+                        <h1 class="font-sans font-bold text-base tracking-tight text-white">AeroOps</h1>
+                        <div class="text-[11px] font-sans text-slate-400">Canlı METAR, TAF &amp; EFB</div>
+                    </div>
+                </a>
             </div>
 
-            <!-- Orta: Çizgili Kokpit Görünüm Sekmeleri -->
-            <nav aria-label="Ana Görünümler" class="flex items-center gap-1 lg:gap-2 overflow-x-auto border-t border-efb-border lg:border-t-0 -mx-4 px-4 lg:mx-0 lg:px-0">
+            <nav aria-label="Ana Görünümler" class="flex items-center gap-1 overflow-x-auto border-t border-efb-border pt-2 lg:border-t-0 lg:pt-0">
                 <button id="nav-view-airport" type="button" onclick="switchMainView('airport')" class="efb-nav-tab is-active">
-                    MEYDAN
+                    Meydan
                 </button>
                 <button id="nav-view-compare" type="button" onclick="switchMainView('compare')" class="efb-nav-tab">
-                    ROTA BRİFİNGİ
+                    Rota Brifingi
                 </button>
                 <button id="nav-view-tools" type="button" onclick="switchMainView('tools')" class="efb-nav-tab">
-                    EFB ARAÇLARI
+                    EFB Araçları
                 </button>
                 <button id="nav-view-delay" type="button" onclick="switchMainView('delay')" class="efb-nav-tab">
-                    DELAY KODLARI
+                    Delay Kodları
                 </button>
             </nav>
 
-            <!-- Sağ: Çift Kronometre (UTC / Meydan) ve Gündüz/Gece Geçişi -->
-            <div class="flex items-center justify-between lg:justify-end gap-3.5 py-2 lg:py-2 border-t border-efb-border lg:border-t-0 shrink-0">
+            <div class="flex items-center justify-between lg:justify-end gap-3.5 pt-2 lg:pt-0 border-t border-efb-border lg:border-t-0 shrink-0">
                 <div class="flex items-center gap-3.5">
                     <div class="text-left lg:text-right leading-tight">
-                        <div class="flex items-center lg:justify-end gap-1.5">
-                            <span class="text-[9.5px] font-mono uppercase tracking-wider text-cyan-400 font-semibold">UTC</span><button type="button" class="efb-info-btn" data-info="utc" aria-label="UTC Zulu Saati hakkında bilgi" aria-expanded="false">?</button>
-                            <span id="date-utc" class="font-mono tabular-nums text-[9.5px] text-slate-500">-- --- ----</span>
+                        <div class="flex items-center lg:justify-end gap-1">
+                            <span class="text-[10.5px] font-sans font-semibold text-cyan-500">UTC</span>
+                            <button type="button" class="efb-info-btn" data-info="utc" aria-label="UTC Zulu Saati hakkında bilgi" aria-expanded="false">?</button>
+                            <span id="date-utc" class="font-mono tabular-nums text-[10px] text-slate-400 ml-0.5">-- --- ----</span>
                         </div>
                         <div id="clock-utc" class="font-mono tabular-nums font-semibold text-white tracking-tight mt-0.5">
-                            --:--:-- <span class="text-cyan-400 text-xs">Z</span>
+                            --:--:-- <span class="text-cyan-500 text-xs">Z</span>
                         </div>
                     </div>
-                    <div class="h-6 w-px bg-efb-border"></div>
+                    <div class="h-7 w-px bg-efb-border"></div>
                     <div class="text-left lg:text-right leading-tight">
                         <div class="flex items-center lg:justify-end gap-1.5">
-                            <span id="clock-local-label" class="text-[9.5px] font-mono uppercase tracking-wider text-slate-400 font-medium">MEYDAN SAATİ (LTBJ)</span>
-                            <span id="date-local" class="font-mono tabular-nums text-[9.5px] text-slate-500 hidden sm:inline">-- --- ----</span>
+                            <span id="clock-local-label" class="text-[10.5px] font-sans font-medium text-slate-400">Meydan (LTBJ)</span>
+                            <span id="date-local" class="font-mono tabular-nums text-[10px] text-slate-500 hidden sm:inline">-- --- ----</span>
                         </div>
-                        <div id="clock-local" class="font-mono tabular-nums font-medium text-slate-300 tracking-tight mt-0.5">
+                        <div id="clock-local" class="font-mono tabular-nums font-medium text-slate-200 tracking-tight mt-0.5">
                             --:--:--
                         </div>
                     </div>
                 </div>
-                <div class="h-6 w-px bg-efb-border"></div>
-                <div id="theme-toggle" role="group" aria-label="Tema" class="flex items-center gap-0.5 p-0.5 rounded-sm border border-efb-border bg-efb-bg shrink-0">
-                    <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Gündüz teması" title="Gündüz (Chart)">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                <div class="h-7 w-px bg-efb-border"></div>
+                <div id="theme-toggle" role="group" aria-label="Tema" class="flex items-center gap-0.5 p-0.5 rounded-lg border border-efb-border bg-efb-surface shrink-0">
+                    <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" aria-label="Açık tema" title="Açık tema">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
                     </button>
-                    <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Gece teması" title="Gece (Kokpit)">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+                    <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" aria-label="Koyu tema" title="Koyu tema">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
                     </button>
                 </div>
             </div>
@@ -779,9 +928,9 @@
                     <button
                         id="btn-search-go"
                         type="button"
-                        class="absolute right-1.5 top-1.5 bottom-1.5 px-3 bg-white hover:bg-slate-200 text-efb-bg rounded-sm text-xs font-mono font-semibold transition cursor-pointer"
+                        class="absolute right-1.5 top-1.5 bottom-1.5 px-4 bg-cyan-500 hover:bg-cyan-600 text-slate-950 rounded-md text-xs font-semibold transition cursor-pointer"
                     >
-                        SEÇ / GİT
+                        Göster
                     </button>
                     <!-- Autocomplete Dropdown -->
                     <div id="search-results" class="hidden absolute left-0 right-0 mt-1.5 bg-efb-surface border border-efb-border rounded-lg shadow-2xl z-30 max-h-72 overflow-y-auto divide-y divide-efb-border/80"></div>
@@ -790,7 +939,7 @@
                 <!-- Hızlı Erişim Butonları & DB Durumu -->
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="text-[11px] font-mono text-slate-500 uppercase mr-1">Hızlı Erişim:</span>
+                        <span class="text-[11px] font-mono text-slate-500 uppercase mr-1">Popüler Meydanlar:</span>
                         <button type="button" onclick="selectAirport('LTBJ')" data-quick="LTBJ" class="quick-btn">LTBJ</button>
                         <button type="button" onclick="selectAirport('LTFM')" data-quick="LTFM" class="quick-btn">LTFM</button>
                         <button type="button" onclick="selectAirport('LTFJ')" data-quick="LTFJ" class="quick-btn">LTFJ</button>
@@ -827,7 +976,7 @@
                 <section class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
                     <div class="px-4 py-3 bg-efb-surface border-b border-efb-border flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
-                            <h2 class="text-xs font-mono font-bold uppercase tracking-widest text-slate-300">MEYDAN BİLGİ KARTI</h2>
+                            <h2 class="text-xs font-mono font-bold uppercase tracking-widest text-slate-300">Meydan Bilgisi</h2>
                         </div>
                         <div class="flex items-center gap-2">
                             <button
@@ -865,18 +1014,18 @@
                         <!-- Rakım & Pist Sayısı -->
                         <div class="grid grid-cols-2 gap-3 mt-4">
                             <div class="bg-efb-bg border border-efb-border/90 rounded-lg p-2.5">
-                                <div class="flex items-center justify-between gap-1"><span class="text-[10px] font-mono uppercase text-slate-500">RAKIM (ELEVATION)</span><button type="button" class="efb-info-btn" data-info="elevation" aria-label="Meydan Rakımı hakkında bilgi" aria-expanded="false">?</button></div>
+                                <div class="flex items-center justify-between gap-1"><span class="text-[10px] font-mono uppercase text-slate-500">Rakım</span><button type="button" class="efb-info-btn" data-info="elevation" aria-label="Meydan Rakımı hakkında bilgi" aria-expanded="false">?</button></div>
                                 <div id="ap-elev" class="font-mono tabular-nums text-sm font-semibold text-slate-200 mt-0.5">--</div>
                             </div>
                             <div class="bg-efb-bg border border-efb-border/90 rounded-lg p-2.5">
-                                <div class="text-[10px] font-mono uppercase text-slate-500">PİST YAPISI</div>
+                                <div class="text-[10px] font-mono uppercase text-slate-500">Pist Yapısı</div>
                                 <div id="ap-rwy-count" class="font-mono text-sm font-semibold text-slate-200 mt-0.5">--</div>
                             </div>
                         </div>
 
                         <!-- Pist Çiftleri Özeti -->
                         <div class="mt-4">
-                            <div class="text-[10px] font-mono uppercase text-slate-500 mb-2">KAYITLI PİSTLER (RUNWAYS)</div>
+                            <div class="text-[10px] font-mono uppercase text-slate-500 mb-2">Pist Listesi</div>
                             <div id="ap-runways-list" class="space-y-1.5"></div>
                         </div>
                     </div>
@@ -886,7 +1035,7 @@
                 <section class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
                     <div class="px-4 py-3 bg-efb-surface border-b border-efb-border flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
-                            <h2 class="text-xs font-mono font-bold uppercase tracking-widest text-slate-300">RÜZGARA GÖRE EN UYGUN PİST(LER)</h2>
+                            <h2 class="text-xs font-mono font-bold uppercase tracking-widest text-slate-300">Rüzgar &amp; Pist Analizi</h2>
                             <button type="button" class="efb-info-btn" data-info="crosswind" aria-label="Pist ve Yan Rüzgar Analizi hakkında bilgi" aria-expanded="false">?</button>
                         </div>
                         <span id="xwind-wind-badge" class="text-[11px] font-mono tabular-nums px-2 py-0.5 rounded bg-efb-bg text-slate-400 border border-efb-border">
@@ -915,7 +1064,7 @@
                             <div id="recommended-rwy-box" class="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 transition-colors">
                                 <div class="flex items-center justify-between gap-2">
                                     <div>
-                                        <div id="rec-rwy-subtitle" class="text-[10px] font-mono uppercase text-emerald-400 font-semibold">RÜZGAR HESABINA GÖRE EN UYGUN</div>
+                                        <div id="rec-rwy-subtitle" class="text-[10px] font-mono uppercase text-emerald-400 font-semibold">Rüzgara göre önerilen pist</div>
                                         <div id="rec-rwy-title" class="font-mono text-lg font-bold text-white mt-0.5">--</div>
                                     </div>
                                     <div id="rec-rwy-metrics" class="text-right shrink-0">
@@ -944,10 +1093,10 @@
                                     <circle cx="120" cy="120" r="96" fill="none" stroke="#1e2d45" stroke-width="2"/>
                                     <circle cx="120" cy="120" r="76" fill="none" stroke="#1e2d45" stroke-width="1" stroke-dasharray="3 3"/>
 
-                                    <text x="120" y="16" text-anchor="middle" fill="#06b6d4" font-family="JetBrains Mono" font-size="12" font-weight="700">N</text>
-                                    <text x="226" y="124" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono" font-size="11" font-weight="600">E</text>
-                                    <text x="120" y="233" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono" font-size="11" font-weight="600">S</text>
-                                    <text x="14" y="124" text-anchor="middle" fill="#64748b" font-family="JetBrains Mono" font-size="11" font-weight="600">W</text>
+                                    <text x="120" y="16" text-anchor="middle" fill="#06b6d4" font-size="12" font-weight="700">N</text>
+                                    <text x="226" y="124" text-anchor="middle" fill="#64748b" font-size="11" font-weight="600">E</text>
+                                    <text x="120" y="233" text-anchor="middle" fill="#64748b" font-size="11" font-weight="600">S</text>
+                                    <text x="14" y="124" text-anchor="middle" fill="#64748b" font-size="11" font-weight="600">W</text>
 
                                     <g id="compass-ticks" stroke="#334155" stroke-width="1.5"></g>
                                     <circle id="compass-vrb-ring" cx="120" cy="120" r="85" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 5" class="hidden"/>
@@ -973,18 +1122,18 @@
 
                                     <g id="compass-active-badge" transform="translate(120, 180)">
                                         <rect x="-20" y="-10" width="40" height="20" rx="5" fill="#083344" stroke="#06b6d4" stroke-width="1.5"/>
-                                        <text id="compass-active-badge-text" x="0" y="4" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono" font-size="10.5" font-weight="700">--</text>
+                                        <text id="compass-active-badge-text" x="0" y="4" text-anchor="middle" fill="#22d3ee" font-size="10.5" font-weight="700">--</text>
                                     </g>
 
                                     <g id="compass-recip-badge" class="compass-recip-btn cursor-pointer" transform="translate(120, 60)" onclick="flipToReciprocalRunway()">
                                         <title>Karşı pist ucuna geçmek için tıklayın</title>
                                         <rect x="-20" y="-10" width="40" height="20" rx="5" fill="#0f172a" stroke="#475569" stroke-width="1.2"/>
-                                        <text id="compass-recip-badge-text" x="0" y="4" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono" font-size="10.5" font-weight="600">--</text>
+                                        <text id="compass-recip-badge-text" x="0" y="4" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="600">--</text>
                                     </g>
 
                                     <g id="compass-wind-status-pill" class="hidden" transform="translate(120, 208)">
                                         <rect id="compass-wind-status-rect" x="-42" y="-9" width="84" height="18" rx="9" fill="#451a03" stroke="#f59e0b" stroke-width="1.2"/>
-                                        <text id="compass-wind-status-text" x="0" y="3.5" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono" font-size="9.5" font-weight="700">VRB 3 KT</text>
+                                        <text id="compass-wind-status-text" x="0" y="3.5" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-weight="700">VRB 3 KT</text>
                                     </g>
                                 </svg>
                                 <div id="compass-gust-note" class="hidden text-[11px] font-mono text-amber-400 mt-1 text-center"></div>
@@ -1082,7 +1231,7 @@
                             <!-- METAR "Ne Anlama Geliyor?" Etkileşimli Kod Parçacıkları -->
                             <div id="metar-token-explorer" class="hidden mt-3 bg-efb-bg/90 border border-efb-border/90 rounded-lg p-3 space-y-2.5">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <span class="text-[10px] font-mono uppercase tracking-wider text-cyan-400 font-bold">NE ANLAMA GELİYOR? (KODA TIKLA)</span>
+                                    <span class="text-[10px] font-mono uppercase tracking-wider text-cyan-400 font-bold">Kodları çöz (tıkla)</span>
                                     <button type="button" onclick="toggleAllTokensList('metar')" id="btn-metar-all-tokens" class="text-[10px] font-mono text-slate-400 hover:text-cyan-300 underline cursor-pointer">
                                         Tümünü Listele
                                     </button>
@@ -1110,7 +1259,7 @@
                             <!-- TAF "Ne Anlama Geliyor?" Etkileşimli Kod Parçacıkları -->
                             <div id="taf-token-explorer" class="hidden mt-3 bg-efb-bg/90 border border-efb-border/90 rounded-lg p-3 space-y-2.5">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <span class="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold">TAF KODLARI NE ANLAMA GELİYOR? (KODA TIKLA)</span>
+                                    <span class="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold">TAF kodlarını çöz (tıkla)</span>
                                     <button type="button" onclick="toggleAllTokensList('taf')" id="btn-taf-all-tokens" class="text-[10px] font-mono text-slate-400 hover:text-amber-300 underline cursor-pointer">
                                         Tümünü Listele
                                     </button>
@@ -1140,7 +1289,7 @@
                 <section id="decoded-metar-section" class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
                     <div class="px-4 py-3.5 bg-efb-surface border-b border-efb-border flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <div class="text-[10px] font-mono uppercase text-slate-500">İSTASYON &amp; YAYIN ZAMANI</div>
+                            <div class="text-[10px] font-mono uppercase text-slate-500">İstasyon ve Yayın Zamanı</div>
                             <div class="flex flex-wrap items-center gap-2 mt-0.5">
                                 <span id="dec-station" class="font-mono text-lg font-bold text-white">----</span>
                                 <span class="text-slate-600">•</span>
@@ -1150,7 +1299,7 @@
                         </div>
 
                         <div id="dec-flight-cat-wrap" class="hidden items-center gap-2">
-                            <span class="text-[10px] font-mono uppercase text-slate-500 hidden sm:inline">IMC / IFR UYARISI:</span><button type="button" class="efb-info-btn" data-info="flight_cat" aria-label="IFR ve Düşük Görüş Uyarısı hakkında bilgi" aria-expanded="false">?</button>
+                            <span class="text-[10px] font-mono uppercase text-slate-500 hidden sm:inline">IFR Uyarısı:</span><button type="button" class="efb-info-btn" data-info="flight_cat" aria-label="IFR ve Düşük Görüş Uyarısı hakkında bilgi" aria-expanded="false">?</button>
                             <span id="dec-flight-cat" class="px-3.5 py-1 rounded-md font-mono text-sm font-bold tracking-wider bg-efb-bg text-slate-400 border border-efb-border">
                                 ---
                             </span>
@@ -1159,7 +1308,7 @@
 
                     <!-- Kısa Türkçe Operasyonel Brifing -->
                     <div id="dec-briefing-bar" class="hidden px-4 py-2.5 bg-cyan-500/10 border-b border-cyan-500/25 text-xs text-cyan-100 leading-relaxed">
-                        <span class="font-mono text-[10px] uppercase font-bold text-cyan-400 mr-1.5">BRİFİNG:</span>
+                        <span class="font-mono text-[10px] uppercase font-bold text-cyan-400 mr-1.5">Özet:</span>
                         <span id="dec-briefing-text">--</span>
                     </div>
 
@@ -1174,7 +1323,7 @@
                     <div id="decoded-cards-grid" class="hidden p-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div class="bg-efb-bg border border-efb-border/90 rounded-xl p-3.5">
                             <div class="flex items-center justify-between mb-1.5">
-                                <span class="inline-flex items-center gap-1.5"><span class="text-[11px] font-mono uppercase text-slate-400 font-semibold">RÜZGAR (WIND)</span><button type="button" class="efb-info-btn" data-info="wind" aria-label="Rüzgar ve Hamle hakkında bilgi" aria-expanded="false">?</button></span>
+                                <span class="inline-flex items-center gap-1.5"><span class="text-[11px] font-mono uppercase text-slate-400 font-semibold">Rüzgar</span><button type="button" class="efb-info-btn" data-info="wind" aria-label="Rüzgar ve Hamle hakkında bilgi" aria-expanded="false">?</button></span>
                                 <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2"/>
                                 </svg>
@@ -1185,7 +1334,7 @@
 
                         <div class="bg-efb-bg border border-efb-border/90 rounded-xl p-3.5">
                             <div class="flex items-center justify-between mb-1.5">
-                                <span class="text-[11px] font-mono uppercase text-slate-400 font-semibold">GÖRÜŞ (VISIBILITY)</span>
+                                <span class="text-[11px] font-mono uppercase text-slate-400 font-semibold">Görüş</span>
                                 <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
@@ -1197,7 +1346,7 @@
 
                         <div class="bg-efb-bg border border-efb-border/90 rounded-xl p-3.5">
                             <div class="flex items-center justify-between mb-1.5">
-                                <span class="inline-flex items-center gap-1.5"><span class="text-[11px] font-mono uppercase text-slate-400 font-semibold">BULUTLAR (CLOUDS)</span><button type="button" class="efb-info-btn" data-info="clouds" aria-label="Bulut Tavanı hakkında bilgi" aria-expanded="false">?</button></span>
+                                <span class="inline-flex items-center gap-1.5"><span class="text-[11px] font-mono uppercase text-slate-400 font-semibold">Bulutlar</span><button type="button" class="efb-info-btn" data-info="clouds" aria-label="Bulut Tavanı hakkında bilgi" aria-expanded="false">?</button></span>
                                 <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
                                 </svg>
@@ -1207,7 +1356,7 @@
 
                         <div class="bg-efb-bg border border-efb-border/90 rounded-xl p-3.5">
                             <div class="flex items-center justify-between mb-1.5">
-                                <span class="text-[11px] font-mono uppercase text-slate-400 font-semibold">HAVA OLAYLARI (WX)</span>
+                                <span class="text-[11px] font-mono uppercase text-slate-400 font-semibold">Hava Olayları</span>
                                 <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                                 </svg>
@@ -1217,7 +1366,7 @@
 
                         <div class="bg-efb-bg border border-efb-border/90 rounded-xl p-3.5">
                             <div class="flex items-center justify-between mb-1.5">
-                                <span class="inline-flex items-center gap-1.5"><span class="text-[11px] font-mono uppercase text-slate-400 font-semibold">SICAKLIK / ÇİY NOKTASI</span><button type="button" class="efb-info-btn" data-info="dewpoint" aria-label="Sıcaklık ve Çiy Noktası hakkında bilgi" aria-expanded="false">?</button></span>
+                                <span class="inline-flex items-center gap-1.5"><span class="text-[11px] font-mono uppercase text-slate-400 font-semibold">Sıcaklık ve Çiy Noktası</span><button type="button" class="efb-info-btn" data-info="dewpoint" aria-label="Sıcaklık ve Çiy Noktası hakkında bilgi" aria-expanded="false">?</button></span>
                                 <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
                                 </svg>
@@ -1228,7 +1377,7 @@
 
                         <div class="bg-efb-bg border border-efb-border/90 rounded-xl p-3.5">
                             <div class="flex items-center justify-between mb-1.5">
-                                <span class="inline-flex items-center gap-1.5"><span class="text-[11px] font-mono uppercase text-slate-400 font-semibold">BASINÇ (QNH / ALTIMETER)</span><button type="button" class="efb-info-btn" data-info="qnh" aria-label="QNH Altimetre Basıncı hakkında bilgi" aria-expanded="false">?</button></span>
+                                <span class="inline-flex items-center gap-1.5"><span class="text-[11px] font-mono uppercase text-slate-400 font-semibold">Basınç (QNH)</span><button type="button" class="efb-info-btn" data-info="qnh" aria-label="QNH Altimetre Basıncı hakkında bilgi" aria-expanded="false">?</button></span>
                                 <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                 </svg>
@@ -1247,7 +1396,7 @@
                 <section id="decoded-taf-section" class="hidden bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
                     <div class="px-4 py-3.5 bg-efb-surface border-b border-efb-border flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <div class="text-[10px] font-mono uppercase text-amber-400 font-semibold">TAF TAHMİN ÖZETİ (KOLAYLAŞTIRILMIŞ)</div>
+                            <div class="text-[10px] font-mono uppercase text-amber-400 font-semibold">TAF Tahmin Özeti</div>
                             <div class="flex flex-wrap items-center gap-2 mt-0.5">
                                 <span id="taf-station" class="font-mono text-lg font-bold text-white">----</span>
                                 <span class="text-slate-600">•</span>
@@ -1257,7 +1406,7 @@
                         </div>
 
                         <div id="taf-worst-cat-wrap" class="flex items-center gap-2">
-                            <span id="taf-worst-cat-label" class="hidden text-[10px] font-mono uppercase text-slate-500">EN DÜŞÜK ŞART:</span><button type="button" class="efb-info-btn" data-info="taf_groups" aria-label="TAF Değişim Grupları hakkında bilgi" aria-expanded="false">?</button>
+                            <span id="taf-worst-cat-label" class="hidden text-[10px] font-mono uppercase text-slate-500">En Düşük Şart:</span><button type="button" class="efb-info-btn" data-info="taf_groups" aria-label="TAF Değişim Grupları hakkında bilgi" aria-expanded="false">?</button>
                             <span id="taf-worst-cat" class="hidden px-3.5 py-1 rounded-md font-mono text-sm font-bold tracking-wider bg-efb-bg text-slate-400 border border-efb-border">
                                 ---
                             </span>
@@ -1284,7 +1433,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                     <h2 class="font-mono text-sm sm:text-base font-bold text-white tracking-wider flex items-center gap-2">
-                            ROTA BRİFİNGİ (DEP ➔ ARR) <button type="button" class="efb-info-btn" data-info="route_briefing" aria-label="Rota Brifingi hakkında bilgi" aria-expanded="false">?</button>
+                            Rota Brifingi (Kalkış ➔ Varış) <button type="button" class="efb-info-btn" data-info="route_briefing" aria-label="Rota Brifingi hakkında bilgi" aria-expanded="false">?</button>
                     </h2>
                     <p class="text-xs text-slate-400 mt-0.5">Kalkış ve varış meydanlarının canlı METAR/TAF durumunu, aktif pistlerini, mesafeyi ve rota başını tek ekranda inceleyin.</p>
                 </div>
@@ -1294,7 +1443,7 @@
             <div class="grid grid-cols-1 md:grid-cols-11 gap-3 items-end">
                 <!-- Kalkış (DEP) -->
                 <div class="md:col-span-5 relative">
-                    <label class="block text-[10px] font-mono uppercase text-cyan-400 font-semibold mb-1">KALKIŞ MEYDANI (DEPARTURE)</label>
+                    <label class="block text-[10px] font-mono uppercase text-cyan-400 font-semibold mb-1">Kalkış Meydanı</label>
                     <div class="flex gap-2">
                         <input
                             type="text"
@@ -1325,7 +1474,7 @@
 
                 <!-- Varış (ARR) -->
                 <div class="md:col-span-5 relative">
-                    <label class="block text-[10px] font-mono uppercase text-emerald-400 font-semibold mb-1">VARIŞ MEYDANI (ARRIVAL)</label>
+                    <label class="block text-[10px] font-mono uppercase text-emerald-400 font-semibold mb-1">Varış Meydanı</label>
                     <div class="flex gap-2">
                         <input
                             type="text"
@@ -1346,12 +1495,12 @@
             <!-- Rota Özet Kartları (Mesafe, Rota Başı, Yenile) -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                 <div class="bg-efb-bg border border-efb-border/90 rounded-xl p-3">
-                    <div class="text-[10px] font-mono uppercase text-slate-500">KUŞ UÇUŞU MESAFE</div>
+                    <div class="text-[10px] font-mono uppercase text-slate-500">Kuş Uçuşu Mesafe</div>
                     <div id="cmp-distance" class="font-mono tabular-nums text-lg font-bold text-white mt-0.5">-- NM</div>
                     <div id="cmp-distance-km" class="font-mono tabular-nums text-[11px] text-slate-400">-- km</div>
                 </div>
                 <div class="bg-efb-bg border border-efb-border/90 rounded-xl p-3">
-                    <div class="text-[10px] font-mono uppercase text-slate-500">ROTA BAŞI (TRUE TRACK)</div>
+                    <div class="text-[10px] font-mono uppercase text-slate-500">Rota Başı (True Track)</div>
                     <div id="cmp-bearing" class="font-mono tabular-nums text-lg font-bold text-cyan-300 mt-0.5">---°</div>
                     <div id="cmp-bearing-dir" class="font-mono text-[11px] text-slate-400">--</div>
                 </div>
@@ -1410,7 +1559,7 @@
             <!-- 1. Hız -->
             <div class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
                 <div class="px-4 py-2.5 bg-efb-surface border-b border-efb-border flex items-center justify-between">
-                    <span class="font-mono text-xs font-bold text-cyan-300 uppercase tracking-wider">HIZ (SPEED)</span>
+                    <span class="font-mono text-xs font-bold text-cyan-300 uppercase tracking-wider">Hız</span>
                     <span class="font-mono text-[10px] text-slate-500">1 kt = 1.852 km/s</span>
                 </div>
                 <div class="p-4 space-y-3 font-mono">
@@ -1432,7 +1581,7 @@
             <!-- 2. Mesafe -->
             <div class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
                 <div class="px-4 py-2.5 bg-efb-surface border-b border-efb-border flex items-center justify-between">
-                    <span class="font-mono text-xs font-bold text-emerald-300 uppercase tracking-wider">MESAFE (DISTANCE)</span>
+                    <span class="font-mono text-xs font-bold text-emerald-300 uppercase tracking-wider">Mesafe</span>
                     <span class="font-mono text-[10px] text-slate-500">1 NM = 1.852 km</span>
                 </div>
                 <div class="p-4 space-y-3 font-mono">
@@ -1454,7 +1603,7 @@
             <!-- 3. İrtifa / Pist Uzunluğu -->
             <div class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
                 <div class="px-4 py-2.5 bg-efb-surface border-b border-efb-border flex items-center justify-between">
-                    <span class="font-mono text-xs font-bold text-amber-300 uppercase tracking-wider">İRTİFA / PİST UZUNLUĞU</span>
+                    <span class="font-mono text-xs font-bold text-amber-300 uppercase tracking-wider">İrtifa / Pist Uzunluğu</span>
                     <span class="font-mono text-[10px] text-slate-500">1 m = 3.2808 ft</span>
                 </div>
                 <div class="p-4 space-y-3 font-mono">
@@ -1475,7 +1624,7 @@
             <!-- 4. Basınç -->
             <div class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
                 <div class="px-4 py-2.5 bg-efb-surface border-b border-efb-border flex items-center justify-between">
-                    <span class="font-mono text-xs font-bold text-cyan-300 uppercase tracking-wider">BASINÇ (QNH / ALTIMETER)</span>
+                    <span class="font-mono text-xs font-bold text-cyan-300 uppercase tracking-wider">Basınç (QNH)</span>
                     <span class="font-mono text-[10px] text-slate-500">STD: 1013 hPa</span>
                 </div>
                 <div class="p-4 space-y-3 font-mono">
@@ -1493,7 +1642,7 @@
             <!-- 5. Sıcaklık -->
             <div class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
                 <div class="px-4 py-2.5 bg-efb-surface border-b border-efb-border flex items-center justify-between">
-                    <span class="font-mono text-xs font-bold text-amber-300 uppercase tracking-wider">SICAKLIK (TEMP)</span>
+                    <span class="font-mono text-xs font-bold text-amber-300 uppercase tracking-wider">Sıcaklık</span>
                     <span class="font-mono text-[10px] text-slate-500">ISA Deniz: 15°C</span>
                 </div>
                 <div class="p-4 space-y-3 font-mono">
@@ -1511,7 +1660,7 @@
             <!-- 6. Ağırlık -->
             <div class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
                 <div class="px-4 py-2.5 bg-efb-surface border-b border-efb-border flex items-center justify-between">
-                    <span class="font-mono text-xs font-bold text-purple-300 uppercase tracking-wider">AĞIRLIK (WEIGHT)</span>
+                    <span class="font-mono text-xs font-bold text-purple-300 uppercase tracking-wider">Ağırlık</span>
                     <span class="font-mono text-[10px] text-slate-500">1 kg = 2.2046 lbs</span>
                 </div>
                 <div class="p-4 space-y-3 font-mono">
@@ -1533,7 +1682,7 @@
             <div class="lg:col-span-6 bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
                 <div class="px-4 py-3 bg-efb-surface border-b border-efb-border flex items-center justify-between">
                     <div class="flex items-center gap-2">
-                            <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-slate-200">TURNAROUND (YER SÜRESİ) PLANLAYICI</h3>
+                            <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-slate-200">Turnaround (Yer Süresi) Planlayıcı</h3>
                             <button type="button" class="efb-info-btn" data-info="turnaround" aria-label="Turnaround Süresi hakkında bilgi" aria-expanded="false">?</button>
                     </div>
                     <button type="button" onclick="setTurnaroundNowUtc()" class="px-2 py-0.5 rounded bg-efb-bg hover:bg-cyan-500/20 text-cyan-300 border border-efb-border font-mono text-[10px] cursor-pointer">
@@ -1543,11 +1692,11 @@
                 <div class="p-4 space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono">
                         <div>
-                            <label class="block text-[10px] text-slate-400 uppercase mb-1">BLOK GELİŞ SAATİ (ON-BLOCK / ATA)</label>
+                            <label class="block text-[10px] text-slate-400 uppercase mb-1">Blok Geliş Saati (On-Block)</label>
                             <input type="time" id="ta-ata-input" oninput="calculateTurnaround()" class="w-full bg-efb-bg border border-efb-border focus:border-cyan-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
                         </div>
                         <div>
-                            <label class="block text-[10px] text-slate-400 uppercase mb-1">PLANLANAN YER SÜRESİ (DAKİKA)</label>
+                            <label class="block text-[10px] text-slate-400 uppercase mb-1">Planlanan Yer Süresi (Dakika)</label>
                             <input type="number" min="20" max="360" id="ta-duration-input" value="45" oninput="calculateTurnaround()" class="w-full bg-efb-bg border border-efb-border focus:border-cyan-400 rounded-lg px-3 py-2 text-sm text-white outline-none tabular-nums">
                         </div>
                     </div>
@@ -1564,7 +1713,7 @@
                     <!-- Tahmini Blok Kalkış (ETD) Özet Kutusu -->
                     <div class="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/35 flex items-center justify-between font-mono">
                         <div>
-                            <div class="text-[10px] text-emerald-400 uppercase font-bold">TAHMİNİ BLOK KALKIŞ (ETD / OFF-BLOCK)</div>
+                            <div class="text-[10px] text-emerald-400 uppercase font-bold">Tahmini Blok Kalkış (ETD)</div>
                             <div id="ta-etd-note" class="text-[11px] text-slate-300 mt-0.5">45 dakikalık operasyon planı</div>
                         </div>
                         <div id="ta-etd-time" class="text-2xl font-bold text-white tabular-nums">--:--</div>
@@ -1581,7 +1730,7 @@
                 <div class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
                     <div class="px-4 py-3 bg-efb-surface border-b border-efb-border flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
-                            <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-slate-200">JET A-1 YAKIT ÇEVİRİCİ</h3>
+                            <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-slate-200">Jet A-1 Yakıt Çevirici</h3>
                             <button type="button" class="efb-info-btn" data-info="fuel_density" aria-label="Jet A-1 Yakıt Yoğunluğu hakkında bilgi" aria-expanded="false">?</button>
                         </div>
                         <div class="flex items-center gap-1.5 font-mono text-[11px]">
@@ -1613,7 +1762,7 @@
                 <div class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
                     <div class="px-4 py-3 bg-efb-surface border-b border-efb-border flex items-center justify-between">
                         <div class="flex items-center gap-2">
-                            <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-slate-200">BLOK YAKIT (BLOCK FUEL) TOPLAYICI</h3>
+                            <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-slate-200">Blok Yakıt Toplayıcı</h3>
                         </div>
                         <button type="button" onclick="resetBlockFuel()" class="px-2 py-0.5 rounded bg-efb-bg hover:bg-slate-800 text-slate-400 border border-efb-border font-mono text-[10px] cursor-pointer">
                             Sıfırla
@@ -1649,7 +1798,7 @@
 
                         <div class="p-3 rounded-lg bg-efb-bg border border-emerald-500/35 flex flex-wrap items-center justify-between gap-2">
                             <div>
-                                <div class="text-[10px] text-emerald-400 uppercase font-bold">TOPLAM BLOK YAKIT (BLOCK FUEL)</div>
+                                <div class="text-[10px] text-emerald-400 uppercase font-bold">Toplam Blok Yakıt</div>
                                 <div id="bf-sub-totals" class="text-[11px] text-slate-400 mt-0.5 tabular-nums">--</div>
                             </div>
                             <div class="text-right">
@@ -1667,7 +1816,7 @@
             <div class="bg-efb-card border border-efb-border rounded-xl overflow-hidden shadow-lg">
                 <div class="px-4 py-3 bg-efb-surface border-b border-efb-border flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
-                            <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-slate-200">SERBEST METAR &amp; TAF "NE ANLAMA GELİYOR?" ÇEVİRİCİ</h3>
+                            <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-slate-200">Serbest METAR ve TAF Çevirici</h3>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
                         <button type="button" onclick="loadFreeDecoderSample('metar')" class="px-2.5 py-1 rounded bg-efb-bg hover:bg-cyan-500/20 text-cyan-300 border border-efb-border cursor-pointer">Örnek METAR</button>
@@ -1706,7 +1855,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                     <h2 class="font-mono text-sm sm:text-base font-bold text-white tracking-wider flex items-center gap-2">
-                            IATA UÇUŞ GECİKME (DELAY) KODLARI REHBERİ <button type="button" class="efb-info-btn" data-info="iata_delay" aria-label="IATA Delay Kodları hakkında bilgi" aria-expanded="false">?</button>
+                            IATA Uçuş Gecikme (Delay) Kodları <button type="button" class="efb-info-btn" data-info="iata_delay" aria-label="IATA Delay Kodları hakkında bilgi" aria-expanded="false">?</button>
                     </h2>
                     <p class="text-xs text-slate-400 mt-0.5">Kod numarasına (ör. 41, 81, 63, 93) veya anahtar kelimeye (ör. yakıt, slot, ekip, teknik, yolcu, de-icing) göre anlık arama yapın.</p>
                 </div>
