@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Canli domainin belli olunca asagidaki satirdaki alan adini guncelle:
-Sitemap: aeroops-efb.vercel.app/sitemap.xml
+Sitemap: https://aeroops-efb.vercel.app/sitemap.xml
