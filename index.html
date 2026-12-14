@@ -828,6 +828,52 @@
             font-weight: 600 !important;
             letter-spacing: -0.01em !important;
         }
+
+        /* NOTAM Sekme & Liste Stilleri (Sade, Kutusuz) */
+        .efb-seg-btn.is-active-red {
+            background: rgba(239, 68, 68, 0.14);
+            color: #dc2626;
+            font-weight: 600;
+        }
+        html.dark .efb-seg-btn.is-active-red {
+            background: rgba(239, 68, 68, 0.22);
+            color: #fca5a5;
+        }
+        .notam-filter-btn {
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: rgb(var(--slate-400));
+            background: transparent;
+            transition: color 0.15s ease, background-color 0.15s ease;
+            cursor: pointer;
+        }
+        .notam-filter-btn:hover {
+            color: rgb(var(--white));
+            background: rgb(var(--efb-surface));
+        }
+        .notam-filter-btn.is-active {
+            color: rgb(var(--cyan-400));
+            background: rgb(var(--cyan-500) / 0.12);
+            font-weight: 600;
+        }
+        .notam-row {
+            padding: 0.85rem 0;
+            border-bottom: 1px solid rgb(var(--efb-border));
+        }
+        .notam-row:last-child { border-bottom: none; }
+        .notam-row.is-critical {
+            padding-left: 0.75rem;
+            border-left: 2.5px solid #ef4444;
+        }
+        .notam-body-text {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.8rem;
+            line-height: 1.55;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
@@ -1191,6 +1237,16 @@
                                 <span id="taf-tab-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
                                 <span>TAF</span>
                             </button>
+                            <button
+                                id="tab-btn-notam"
+                                type="button"
+                                onclick="switchWeatherTab('notam')"
+                                class="efb-seg-btn flex items-center gap-1.5"
+                            >
+                                <span id="notam-tab-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+                                <span>NOTAM</span>
+                                <span id="notam-tab-count" class="text-[11px] opacity-80"></span>
+                            </button>
                             <button type="button" class="efb-info-btn" data-info="metar_taf" aria-label="METAR ve TAF hakkında bilgi" aria-expanded="false">?</button>
                         </div>
 
@@ -1280,6 +1336,26 @@
                                 <div class="flex items-center gap-2 shrink-0">
                                     <button type="button" onclick="handleManualRefresh()" class="px-3.5 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 font-mono text-xs font-bold transition cursor-pointer">Tekrar Dene</button>
                                 </div>
+                            </div>
+                        </div>
+
+                        <!-- NOTAM Paneli -->
+                        <div id="raw-panel-notam" class="hidden space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-efb-border">
+                                <div id="notam-filter-bar" class="flex flex-wrap items-center gap-1">
+                                    <button type="button" onclick="setNotamFilter('all')" data-notam-filter="all" class="notam-filter-btn is-active">Tümü</button>
+                                    <button type="button" onclick="setNotamFilter('critical')" data-notam-filter="critical" class="notam-filter-btn">Kritik</button>
+                                    <button type="button" onclick="setNotamFilter('runway')" data-notam-filter="runway" class="notam-filter-btn">Pist / Taksi</button>
+                                    <button type="button" onclick="setNotamFilter('nav')" data-notam-filter="nav" class="notam-filter-btn">ILS / Seyrüsefer</button>
+                                    <button type="button" onclick="setNotamFilter('other')" data-notam-filter="other" class="notam-filter-btn">Diğer</button>
+                                </div>
+                                <span id="notam-meta-status" class="text-xs text-slate-400">Hazırlanıyor...</span>
+                            </div>
+
+                            <div id="notam-closed-banner" class="hidden py-2.5 px-3 rounded-lg bg-red-500/10 border border-red-500/30 text-xs text-red-500 dark:text-red-300 font-medium"></div>
+
+                            <div id="notam-list-container" class="divide-y divide-efb-border/70">
+                                <div class="py-6 text-center text-xs text-slate-400">NOTAM verisi yükleniyor...</div>
                             </div>
                         </div>
                     </div>
@@ -2395,7 +2471,9 @@
         }
 
         function copyActiveRawWeather() {
-            const text = activeWeatherTab === 'taf' ? currentRawTaf : currentRawMetar;
+            const text = activeWeatherTab === 'notam'
+                ? (currentNotamData?.notams || []).map(n => `${n.id} (${n.category.toUpperCase()})\n${n.text}`).join('\n\n')
+                : (activeWeatherTab === 'taf' ? currentRawTaf : currentRawMetar);
             if (!text) {
                 showToast('Kopyalanacak geçerli veri yok.', 'warning');
                 return;
@@ -2770,10 +2848,14 @@
 
             listEl.innerHTML = rwys.map(r => {
                 const lenStr = r.lenM ? `${r.lenM.toLocaleString('tr-TR')} m` : '--';
+                const closedByNotam = isRunwayPairClosedByNotam(r.id);
+                const closedTag = closedByNotam
+                    ? `<span class="ml-2 text-[11px] font-semibold text-red-500 dark:text-red-400">KAPALI (NOTAM)</span>`
+                    : '';
                 return `
                     <div class="flex items-center justify-between gap-2 bg-efb-bg border border-efb-border/80 rounded-lg px-2.5 py-1.5 font-mono text-xs">
-                        <span class="font-bold text-slate-200">${escapeHtml(r.id)}</span>
-                        <span class="text-slate-400 text-[11px]">${lenStr} • ${escapeHtml(r.surface || 'Asfalt')}</span>
+                        <span class="font-bold ${closedByNotam ? 'text-red-500 dark:text-red-400 line-through' : 'text-slate-200'}">${escapeHtml(r.id)}</span>${closedTag}
+                        <span class="text-slate-400 text-[11px] ml-auto">${lenStr} • ${escapeHtml(r.surface || 'Asfalt')}</span>
                     </div>
                 `;
             }).join('');
@@ -2798,6 +2880,8 @@
             renderAirportCard();
             updateClocks();
             renderPendingRunwaysImmediate();
+
+            fetchNotamForAirport(cleanIcao, forceRefresh);
 
             const cached = !forceRefresh ? weatherCache.get(cleanIcao) : null;
             if (cached && (Date.now() - cached.timestamp < WEATHER_CACHE_TTL_MS)) {
@@ -2886,21 +2970,35 @@
             activeWeatherTab = tab;
             const btnM = document.getElementById('tab-btn-metar');
             const btnT = document.getElementById('tab-btn-taf');
+            const btnN = document.getElementById('tab-btn-notam');
             const rawM = document.getElementById('raw-panel-metar');
             const rawT = document.getElementById('raw-panel-taf');
+            const rawN = document.getElementById('raw-panel-notam');
             const decM = document.getElementById('decoded-metar-section');
             const decT = document.getElementById('decoded-taf-section');
 
+            btnM.className = 'efb-seg-btn';
+            btnT.className = 'efb-seg-btn flex items-center gap-1.5';
+            if (btnN) btnN.className = 'efb-seg-btn flex items-center gap-1.5';
+            rawM.classList.add('hidden');
+            rawT.classList.add('hidden');
+            if (rawN) rawN.classList.add('hidden');
+            decM.classList.add('hidden');
+            decT.classList.add('hidden');
+
             if (tab === 'metar') {
                 btnM.className = 'efb-seg-btn is-active';
-                btnT.className = 'efb-seg-btn flex items-center gap-1.5';
-                rawM.classList.remove('hidden'); rawT.classList.add('hidden');
-                decM.classList.remove('hidden'); decT.classList.add('hidden');
-            } else {
+                rawM.classList.remove('hidden');
+                decM.classList.remove('hidden');
+            } else if (tab === 'taf') {
                 btnT.className = 'efb-seg-btn is-active-amber flex items-center gap-1.5';
-                btnM.className = 'efb-seg-btn';
-                rawT.classList.remove('hidden'); rawM.classList.add('hidden');
-                decT.classList.remove('hidden'); decM.classList.add('hidden');
+                rawT.classList.remove('hidden');
+                decT.classList.remove('hidden');
+            } else if (tab === 'notam') {
+                if (btnN) btnN.className = (currentNotamData && currentNotamData.criticalCount > 0)
+                    ? 'efb-seg-btn is-active-red flex items-center gap-1.5'
+                    : 'efb-seg-btn is-active flex items-center gap-1.5';
+                if (rawN) rawN.classList.remove('hidden');
             }
         }
 
@@ -2914,6 +3012,218 @@
                 error: 'w-1.5 h-1.5 rounded-full bg-red-400'
             };
             dot.className = map[state] || map.none;
+        }
+
+        // =========================================================================
+        // NOTAM SERVİSİ (/api/notam -> Autorouter Eurocontrol EAD) & KAPALI PİST
+        // =========================================================================
+        const NOTAM_CACHE_TTL_MS = 5 * 60 * 1000;
+        const notamCache = new Map();
+        let currentNotamData = null;
+        let currentNotamFilter = 'all';
+        let activeNotamFetchSeq = 0;
+
+        function normalizeRwyDesignator(name) {
+            const m = String(name || '').trim().toUpperCase().match(/^0?([1-9]|[12][0-9]|3[0-6])([LRC])?$/);
+            if (!m) return String(name || '').trim().toUpperCase();
+            return `${m[1].padStart(2, '0')}${m[2] || ''}`;
+        }
+
+        function getClosedRunwaySetForCurrentAirport() {
+            if (!currentAirport || !currentNotamData || currentNotamData.icao !== currentAirport.icao) return new Set();
+            return new Set((currentNotamData.closedRunways || []).map(normalizeRwyDesignator));
+        }
+
+        function isRunwayEndClosedByNotam(rwyName) {
+            const closed = getClosedRunwaySetForCurrentAirport();
+            if (!closed.size) return false;
+            return closed.has(normalizeRwyDesignator(rwyName));
+        }
+
+        function isRunwayPairClosedByNotam(pairId) {
+            const closed = getClosedRunwaySetForCurrentAirport();
+            if (!closed.size) return false;
+            return String(pairId || '').split('/').some(p => closed.has(normalizeRwyDesignator(p)));
+        }
+
+        function setNotamTabStatus(state, count = null, hasCritical = false) {
+            const dot = document.getElementById('notam-tab-dot');
+            const cnt = document.getElementById('notam-tab-count');
+            if (dot) {
+                const map = {
+                    loading: 'w-1.5 h-1.5 rounded-full bg-amber-400 pulse-dot',
+                    ok: hasCritical ? 'w-1.5 h-1.5 rounded-full bg-red-500' : 'w-1.5 h-1.5 rounded-full bg-emerald-400',
+                    none: 'w-1.5 h-1.5 rounded-full bg-slate-500',
+                    unconfigured: 'w-1.5 h-1.5 rounded-full bg-slate-400',
+                    error: 'w-1.5 h-1.5 rounded-full bg-red-400'
+                };
+                dot.className = map[state] || map.none;
+            }
+            if (cnt) {
+                cnt.textContent = (typeof count === 'number' && count > 0) ? `(${count})` : '';
+            }
+        }
+
+        function setNotamFilter(filter) {
+            currentNotamFilter = filter;
+            document.querySelectorAll('[data-notam-filter]').forEach(btn => {
+                btn.classList.toggle('is-active', btn.getAttribute('data-notam-filter') === filter);
+            });
+            renderNotamPanel();
+        }
+
+        function formatNotamDateUtc(isoStr) {
+            if (!isoStr) return '--';
+            const d = new Date(isoStr);
+            if (isNaN(d.getTime())) return '--';
+            const months = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+            const dd = String(d.getUTCDate()).padStart(2, '0');
+            const mon = months[d.getUTCMonth()];
+            const hh = String(d.getUTCHours()).padStart(2, '0');
+            const mm = String(d.getUTCMinutes()).padStart(2, '0');
+            return `${dd} ${mon} ${hh}:${mm}Z`;
+        }
+
+        function renderNotamPanel() {
+            const listEl = document.getElementById('notam-list-container');
+            const statusEl = document.getElementById('notam-meta-status');
+            const bannerEl = document.getElementById('notam-closed-banner');
+            if (!listEl) return;
+
+            const data = currentNotamData;
+            if (!data) {
+                if (statusEl) statusEl.textContent = 'Yükleniyor...';
+                if (bannerEl) bannerEl.classList.add('hidden');
+                listEl.innerHTML = `<div class="py-6 text-center text-xs text-slate-400">NOTAM verisi yükleniyor...</div>`;
+                return;
+            }
+
+            if (data.configured === false) {
+                if (statusEl) statusEl.textContent = 'API anahtarı bekleniyor';
+                if (bannerEl) bannerEl.classList.add('hidden');
+                listEl.innerHTML = `
+                    <div class="py-5 space-y-2 text-xs text-slate-400 leading-relaxed">
+                        <div class="font-semibold text-slate-200">Canlı NOTAM bağlantısı henüz aktif değil</div>
+                        <p>Autorouter.aero hesap bilgilerini Vercel projesinde <code>AUTOROUTER_CLIENT_ID</code> ve <code>AUTOROUTER_CLIENT_SECRET</code> olarak eklediğinde bu sekme otomatik olarak canlı Eurocontrol EAD NOTAM verilerini gösterecek.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            if (data.error) {
+                if (statusEl) statusEl.textContent = 'Bağlantı hatası';
+                if (bannerEl) bannerEl.classList.add('hidden');
+                listEl.innerHTML = `
+                    <div class="py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-red-400">
+                        <span>${escapeHtml(data.error)}</span>
+                        <button type="button" onclick="fetchNotamForAirport(currentAirport?.icao, true)" class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-400 font-semibold cursor-pointer">Tekrar Dene</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const closedRwys = data.closedRunways || [];
+            if (bannerEl) {
+                if (closedRwys.length > 0) {
+                    bannerEl.textContent = `Aktif NOTAM uyarısı: ${closedRwys.map(r => 'RWY ' + r).join(', ')} kapalı (CLSD) görünüyor. Rüzgar analizinde bu pistler önerilmez.`;
+                    bannerEl.classList.remove('hidden');
+                } else {
+                    bannerEl.classList.add('hidden');
+                }
+            }
+
+            const allNotams = data.notams || [];
+            const filtered = allNotams.filter(n => {
+                if (currentNotamFilter === 'all') return true;
+                if (currentNotamFilter === 'critical') return n.isCritical;
+                if (currentNotamFilter === 'other') return n.category === 'other' || n.category === 'airspace';
+                return n.category === currentNotamFilter;
+            });
+
+            if (statusEl) {
+                statusEl.textContent = `${allNotams.length} aktif${data.criticalCount ? ` • ${data.criticalCount} kritik` : ''}`;
+            }
+
+            if (!filtered.length) {
+                listEl.innerHTML = `<div class="py-6 text-center text-xs text-slate-400">${allNotams.length ? 'Seçili filtrede NOTAM bulunmuyor.' : 'Bu meydan için aktif NOTAM bulunamadı.'}</div>`;
+                return;
+            }
+
+            const catLabels = { runway: 'Pist / Taksi', nav: 'ILS / Seyrüsefer', airspace: 'Hava Sahası', other: 'Genel' };
+            listEl.innerHTML = filtered.map(n => {
+                const startStr = formatNotamDateUtc(n.start);
+                const endStr = n.isPerm ? 'PERM' : formatNotamDateUtc(n.end);
+                const critBadge = n.isCritical
+                    ? `<span class="text-[11px] font-semibold text-red-500 dark:text-red-400">Kritik</span>`
+                    : '';
+                const schedHtml = n.schedule
+                    ? `<div class="text-[11px] text-slate-400 mt-1">Saat: ${escapeHtml(n.schedule)}</div>`
+                    : '';
+                return `
+                    <article class="notam-row ${n.isCritical ? 'is-critical' : ''}">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center gap-2 text-xs">
+                                <span class="font-semibold text-white">${escapeHtml(n.id)}</span>
+                                <span class="text-slate-400">•</span>
+                                <span class="text-slate-400">${escapeHtml(catLabels[n.category] || 'Genel')}</span>
+                                ${critBadge ? `<span class="text-slate-400">•</span>${critBadge}` : ''}
+                            </div>
+                            <span class="text-[11px] text-slate-400 tabular-nums">${escapeHtml(startStr)} – ${escapeHtml(endStr)}</span>
+                        </div>
+                        <div class="notam-body-text text-slate-200">${escapeHtml(n.text)}</div>
+                        ${schedHtml}
+                    </article>
+                `;
+            }).join('');
+        }
+
+        async function fetchNotamRaw(icao, forceRefresh = false) {
+            const clean = String(icao || '').trim().toUpperCase();
+            if (!/^[A-Z0-9]{4}$/.test(clean)) return null;
+            const cached = !forceRefresh ? notamCache.get(clean) : null;
+            if (cached && (Date.now() - cached.ts < NOTAM_CACHE_TTL_MS)) return cached.data;
+
+            try {
+                const resp = await fetch(`/api/notam?icao=${encodeURIComponent(clean)}`, { cache: 'no-store' });
+                const json = await resp.json().catch(() => null);
+                if (resp.status === 503 && json && json.configured === false) {
+                    return { configured: false, icao: clean, count: 0, criticalCount: 0, closedRunways: [], notams: [] };
+                }
+                if (!resp.ok || !json) {
+                    return { configured: true, icao: clean, error: json?.error || `NOTAM alınamadı (${resp.status})`, count: 0, criticalCount: 0, closedRunways: [], notams: [] };
+                }
+                notamCache.set(clean, { ts: Date.now(), data: json });
+                return json;
+            } catch {
+                return { configured: false, icao: clean, count: 0, criticalCount: 0, closedRunways: [], notams: [] };
+            }
+        }
+
+        async function fetchNotamForAirport(icao, forceRefresh = false) {
+            const clean = String(icao || '').trim().toUpperCase();
+            if (!clean) return;
+            const seq = ++activeNotamFetchSeq;
+            currentNotamData = null;
+            setNotamTabStatus('loading');
+            renderNotamPanel();
+
+            const data = await fetchNotamRaw(clean, forceRefresh);
+            if (seq !== activeNotamFetchSeq || !currentAirport || currentAirport.icao !== clean) return;
+
+            currentNotamData = data;
+            if (!data || data.configured === false) {
+                setNotamTabStatus('unconfigured');
+            } else if (data.error) {
+                setNotamTabStatus('error');
+            } else {
+                setNotamTabStatus(data.count > 0 ? 'ok' : 'none', data.count, data.criticalCount > 0);
+            }
+
+            renderNotamPanel();
+            renderAirportCard();
+            if (currentMetarParsed && currentMetarParsed.wind) {
+                updateCrosswindPanel(currentMetarParsed.wind);
+            }
         }
 
         function extractCleanMetarLine(text, icao) {
@@ -3908,27 +4218,30 @@
             const ends = getFlattenedRunwayEnds(ap);
 
             currentRunwayResults = ends.map(e => {
+                const notamClosed = isRunwayEndClosedByNotam(e.name);
                 if (!isFixedWind) {
-                    return { ...e, headwind: 0, crosswind: 0, crossSide: '', gustHw: null, gustXw: null, limits: { xwLevel: 'ok', tailLevel: 'ok', overall: 'ok' } };
+                    return { ...e, notamClosed, headwind: 0, crosswind: 0, crossSide: '', gustHw: null, gustXw: null, limits: { xwLevel: 'ok', tailLevel: 'ok', overall: 'ok' } };
                 }
                 const steady = calcWindComponents(wind.dir, wind.speedKt, e.hdg);
                 const gust = wind.gustKt ? calcWindComponents(wind.dir, wind.gustKt, e.hdg) : null;
                 const limits = evaluateRunwayLimits(steady.headwind, steady.crosswind, gust ? gust.headwind : null, gust ? gust.crosswind : null);
                 return {
-                    ...e, headwind: steady.headwind, crosswind: steady.crosswind, crossSide: steady.crossSide,
+                    ...e, notamClosed, headwind: steady.headwind, crosswind: steady.crosswind, crossSide: steady.crossSide,
                     gustHw: gust ? gust.headwind : null, gustXw: gust ? gust.crosswind : null, limits
                 };
             });
 
             if (isFixedWind) {
                 currentRunwayResults.sort((a, b) => {
+                    if (a.notamClosed !== b.notamClosed) return a.notamClosed ? 1 : -1;
                     if (b.headwind !== a.headwind) return b.headwind - a.headwind;
                     if (a.crosswind !== b.crosswind) return a.crosswind - b.crosswind;
                     return b.lenM - a.lenM;
                 });
             }
 
-            const best = currentRunwayResults[0];
+            const openRunways = currentRunwayResults.filter(r => !r.notamClosed);
+            const best = openRunways[0] || currentRunwayResults[0];
             if (!selectedRunwayName || !currentRunwayResults.some(r => r.name === selectedRunwayName)) {
                 selectedRunwayName = best.name;
             }
@@ -3959,7 +4272,7 @@
                 recNote.textContent = 'Rüzgar yönü değişken olduğu için sabit kafa/yan bileşen hesaplanmaz; ATC aktif pisti esas alınmalıdır.';
                 recNote.classList.remove('hidden');
             } else {
-                const parallelBest = currentRunwayResults.filter(r => r.headwind === best.headwind && r.crosswind === best.crosswind);
+                const parallelBest = (openRunways.length ? openRunways : currentRunwayResults).filter(r => r.headwind === best.headwind && r.crosswind === best.crosswind);
                 const rwyLabel = parallelBest.map(r => `RWY ${r.name}`).join(' / ');
                 recBox.className = 'p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 transition-colors';
                 recSub.className = 'text-[10px] font-mono uppercase text-emerald-400 font-semibold';
@@ -3967,7 +4280,15 @@
                 recTitle.textContent = rwyLabel;
                 recHw.textContent = best.headwind >= 0 ? `${best.headwind} kt Kafa` : `${Math.abs(best.headwind)} kt Arka`;
                 recXw.textContent = `${best.crosswind} kt Yan${best.crossSide ? ' (' + best.crossSide + ')' : ''}`;
-                recNote.classList.add('hidden');
+                const closedCount = currentRunwayResults.filter(r => r.notamClosed).length;
+                if (closedCount > 0) {
+                    recNote.textContent = openRunways.length
+                        ? 'NOTAM ile kapalı (CLSD) görünen pistler öneriden çıkarıldı.'
+                        : 'Dikkat: Tüm pistler aktif NOTAM ile kapalı görünüyor.';
+                    recNote.classList.remove('hidden');
+                } else {
+                    recNote.classList.add('hidden');
+                }
             }
 
             renderCrosswindTable(wind);
@@ -4173,7 +4494,7 @@
             }
         }
 
-        function renderCompareSideCard(side, ap, weatherData, isLoading) {
+        function renderCompareSideCard(side, ap, weatherData, isLoading, notamData = null) {
             const el = document.getElementById(side === 'dep' ? 'compare-card-dep' : 'compare-card-arr');
             if (!el) return;
 
@@ -4282,6 +4603,11 @@
                         <div class="text-[10px] font-mono uppercase text-slate-500 mb-1">HAM TAF</div>
                         <pre class="bg-efb-bg border border-efb-border rounded-lg p-2.5 font-mono text-[11px] text-amber-300 whitespace-pre-wrap break-words max-h-36 overflow-y-auto">${rawTafHtml}</pre>
                     </div>
+                    ${notamData && notamData.configured && !notamData.error ? `
+                    <div class="pt-2 border-t border-efb-border text-xs flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-slate-400">NOTAM: <strong class="text-white">${notamData.count} aktif</strong>${notamData.criticalCount ? ` • <strong class="text-red-400">${notamData.criticalCount} kritik</strong>` : ''}</span>
+                        ${(notamData.closedRunways && notamData.closedRunways.length) ? `<span class="text-red-400 font-semibold">Kapalı: ${notamData.closedRunways.map(r => 'RWY ' + escapeHtml(r)).join(', ')}</span>` : ''}
+                    </div>` : ''}
                 </div>
             `;
         }
@@ -4302,14 +4628,16 @@
             renderCompareSideCard('dep', depAp, null, true);
             renderCompareSideCard('arr', arrAp, null, true);
 
-            const [depWx, arrWx] = await Promise.all([
+            const [depWx, arrWx, depNotam, arrNotam] = await Promise.all([
                 fetchWeatherRawPair(compareDepIcao),
-                fetchWeatherRawPair(compareArrIcao)
+                fetchWeatherRawPair(compareArrIcao),
+                fetchNotamRaw(compareDepIcao, forceRefresh),
+                fetchNotamRaw(compareArrIcao, forceRefresh)
             ]);
 
             if (spinner) spinner.classList.remove('animate-spin');
-            renderCompareSideCard('dep', depAp, depWx, false);
-            renderCompareSideCard('arr', arrAp, arrWx, false);
+            renderCompareSideCard('dep', depAp, depWx, false, depNotam);
+            renderCompareSideCard('arr', arrAp, arrWx, false, arrNotam);
         }
 
         function applyCompareInput(side) {
