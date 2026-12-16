@@ -3,27 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AeroOps // EFB v4.0 — Havacılık Operasyon, METAR/TAF &amp; EFB Araçları Paneli</title>
-    <meta name="description" content="AeroOps EFB: Dünya genelindeki havalimanları için canlı METAR ve TAF çözücü, kalkış-varış rota brifingi, IATA delay kodları, birim dönüştürücü, yakıt/turnaround hesaplayıcı ve interaktif crosswind pusulası.">
-    <meta name="keywords" content="METAR, TAF, havacılık, EFB, crosswind, yan rüzgar, pist pusulası, rota brifingi, LTBJ, LTFM">
-    <meta property="og:title" content="AeroOps // EFB v4.0 — Havacılık Operasyon &amp; METAR/TAF Analiz Paneli">
-    <meta property="og:description" content="Canlı METAR/TAF çözümleyici, kalkış-varış rota brifingi ve interaktif crosswind pusulası.">
+    <title>CTA EFB — Canlı METAR/TAF, ATIS, NOTAM &amp; Havacılık Operasyon Paneli</title>
+    <meta name="description" content="CTA EFB: Dünya genelindeki havalimanları için canlı METAR, TAF, D-ATIS ve NOTAM çözücü, kalkış-varış rota brifingi, meteoroloji/yakıt hesaplayıcı, havacılık sözlüğü ve interaktif yan rüzgar pusulası.">
+    <meta name="keywords" content="CTA EFB, ctaefb, METAR, TAF, ATIS, NOTAM, havacılık, EFB, crosswind, yan rüzgar, pist pusulası, rota brifingi, LTBJ, LTFM">
+    <meta property="og:site_name" content="CTA EFB">
+    <meta property="og:title" content="CTA EFB — Canlı METAR/TAF, ATIS &amp; Havacılık Operasyon Paneli">
+    <meta property="og:description" content="Canlı METAR/TAF/ATIS/NOTAM çözümleyici, rota brifingi, meteoroloji hesaplayıcı ve havacılık sözlüğü.">
     <meta property="og:type" content="website">
+    <meta property="og:image" content="https://ctaefb.vercel.app/favicon.png">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="AeroOps // EFB v4.0 — Havacılık Operasyon &amp; METAR/TAF Paneli">
-    <meta name="twitter:description" content="Canlı METAR/TAF çözümleyici, kalkış-varış rota brifingi, EFB araçları ve interaktif crosswind pusulası.">
+    <meta name="twitter:title" content="CTA EFB — Canlı METAR/TAF &amp; Havacılık Operasyon Paneli">
+    <meta name="twitter:description" content="Canlı METAR/TAF/ATIS/NOTAM çözümleyici, rota brifingi, meteoroloji hesaplayıcı ve havacılık sözlüğü.">
+    <meta name="twitter:image" content="https://ctaefb.vercel.app/favicon.png">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "AeroOps EFB",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Web",
-        "inLanguage": "tr",
-        "description": "Dünya genelindeki havalimanları için canlı METAR ve TAF çözücü, kalkış-varış rota brifingi, IATA delay kodları ve interaktif crosswind pusulası."
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "name": "CTA EFB",
+                "alternateName": ["CTA", "ctaefb"],
+                "url": "https://ctaefb.vercel.app/"
+            },
+            {
+                "@type": "WebApplication",
+                "name": "CTA EFB",
+                "url": "https://ctaefb.vercel.app/",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Web",
+                "inLanguage": "tr",
+                "description": "Dünya genelindeki havalimanları için canlı METAR, TAF, D-ATIS ve NOTAM çözücü, rota brifingi, meteoroloji hesaplayıcı ve havacılık sözlüğü."
+            }
+        ]
     }
     </script>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D10'/%3E%3Crect x='29' y='12' width='6' height='40' rx='1' fill='%233B82F6'/%3E%3Cpath d='M18 32h28' stroke='%23F5F7FA' stroke-width='2.5'/%3E%3C/svg%3E">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#0C1118" id="meta-theme-color">
@@ -892,7 +908,7 @@
                         </svg>
                     </span>
                     <div class="leading-tight">
-                        <h1 class="font-sans font-bold text-base tracking-tight text-white">AeroOps</h1>
+                        <h1 class="font-sans font-bold text-base tracking-tight text-white">CTA EFB</h1>
                         <div class="text-[11px] font-sans text-slate-400">Canlı METAR, TAF &amp; EFB</div>
                     </div>
                 </a>
@@ -2248,7 +2264,7 @@
     <!-- ALT BİLGİ (FOOTER) -->
     <footer class="border-t border-efb-border/80 py-4 mt-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-slate-500">
-            <div>AeroOps // EFB v4.0 — Global Pist Veritabanı + METAR/TAF, Rota Brifingi &amp; EFB Araçları Paneli.</div>
+            <div>CTA EFB — Global Pist Veritabanı + METAR/TAF, ATIS/NOTAM, Rota Brifingi &amp; EFB Araçları Paneli.</div>
             <div>Resmi IATA/ICAO yayını değildir. Gerçek uçuş operasyonlarında resmi AIP, NOTAM, ATIS ve ATC talimatlarını esas alınız.</div>
         </div>
     </footer>
