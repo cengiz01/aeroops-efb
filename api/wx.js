@@ -14,7 +14,6 @@ export default async function handler(req, res) {
             res.setHeader('Vary', 'Origin');
         }
     } else if (origin) {
-        // Varsayılan: aynı host veya Vercel önizleme domainine izin ver
         const host = req.headers.host || '';
         if (origin === `https://${host}` || origin === `http://${host}`) {
             res.setHeader('Access-Control-Allow-Origin', origin);
@@ -44,48 +43,70 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: 'Invalid type' });
     }
 
-    const fetchWithTimeout = async (url, ms = 6000) => {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), ms);
-        try {
-            const r = await fetch(url, {
-                signal: ctrl.signal,
-                headers: {
-                    'User-Agent': 'AeroOps-EFB/4.0',
-                    'Accept': 'text/plain,*/*;q=0.8'
+    // İlk geçerli yanıt veren kaynağı anında döndür ve yavaş olanı iptal et (Promise.any)
+    const fetchFirstValid = (urls, extractor, timeoutMs = 6000) => {
+        const controllers = [];
+        const promises = urls.map(url => new Promise(async (resolve, reject) => {
+            const ctrl = new AbortController();
+            controllers.push(ctrl);
+            const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+            try {
+                const r = await fetch(url, {
+                    signal: ctrl.signal,
+                    headers: {
+                        'User-Agent': 'CTA-EFB/4.0',
+                        'Accept': 'text/plain,*/*;q=0.8'
+                    }
+                });
+                clearTimeout(timer);
+                if (!r.ok) return reject(new Error(`HTTP_${r.status}`));
+                const txt = (await r.text()).trim();
+                if (!txt || txt.startsWith('<') || /<!DOCTYPE/i.test(txt)) {
+                    return reject(new Error('INVALID_BODY'));
                 }
-            });
-            clearTimeout(timer);
-            if (!r.ok) return null;
-            const txt = (await r.text()).trim();
-            if (!txt || txt.startsWith('<') || /<!DOCTYPE/i.test(txt)) return null;
-            return txt;
-        } catch {
-            clearTimeout(timer);
-            return null;
-        }
+                const extracted = extractor(txt);
+                if (extracted) return resolve(extracted);
+                return reject(new Error('EMPTY'));
+            } catch (err) {
+                clearTimeout(timer);
+                return reject(err);
+            }
+        }));
+
+        return Promise.any(promises)
+            .then(val => {
+                controllers.forEach(c => { try { c.abort(); } catch {} });
+                return val;
+            })
+            .catch(() => null);
     };
 
-    const extractMetar = (raw, code) => {
+    const extractMetar = (raw) => {
         if (!raw) return null;
         const lines = raw
             .split(/\r?\n/)
             .map(l => l.trim())
             .filter(l => l && !/^\d{4}\/\d{2}\/\d{2}\s+\d{2}:\d{2}$/.test(l));
-        const matchLine = [...lines].reverse().find(l => l.toUpperCase().includes(code));
+        const matchLine = [...lines].reverse().find(l => l.toUpperCase().includes(icao));
         if (!matchLine) return null;
         const clean = matchLine.replace(/^(METAR|SPECI)\s+/i, '').trim();
-        return clean.toUpperCase().includes(code) ? clean : null;
+        return clean.toUpperCase().includes(icao) ? clean : null;
     };
 
-    const extractTaf = (raw, code) => {
+    const extractTaf = (raw) => {
         if (!raw) return null;
         const lines = raw
             .split(/\r?\n/)
             .map(l => l.trim())
             .filter(l => l && !/^\d{4}\/\d{2}\/\d{2}\s+\d{2}:\d{2}$/.test(l));
-        const joined = lines.join(' ').replace(/\s+/g, ' ').trim();
-        if (!joined.toUpperCase().includes(code)) return null;
+        let joined = lines.join(' ').replace(/\s+/g, ' ').trim();
+        // Çift "TAF TAF" / "TAF AMD TAF AMD" öneklerini temizle
+        joined = joined.replace(/^(?:TAF(?:\s+(?:AMD|COR))?\s+)+/i, (m) => {
+            if (/\bAMD\b/i.test(m)) return 'TAF AMD ';
+            if (/\bCOR\b/i.test(m)) return 'TAF COR ';
+            return 'TAF ';
+        });
+        if (!joined.toUpperCase().includes(icao)) return null;
         return /\b\d{4}\/\d{4}\b/.test(joined) ? joined : null;
     };
 
@@ -96,29 +117,27 @@ export default async function handler(req, res) {
 
     if (type === 'metar' || type === 'both') {
         tasks.push((async () => {
-            const [awcM, noaaM] = await Promise.all([
-                fetchWithTimeout(`https://aviationweather.gov/api/data/metar?ids=${icao}&format=raw`),
-                fetchWithTimeout(`https://tgftp.nws.noaa.gov/data/observations/metar/stations/${icao}.TXT`)
-            ]);
-            metar = extractMetar(awcM, icao) || extractMetar(noaaM, icao);
+            metar = await fetchFirstValid([
+                `https://metar.vatsim.net/metar.php?id=${icao}`,
+                `https://aviationweather.gov/api/data/metar?ids=${icao}&format=raw`,
+                `https://tgftp.nws.noaa.gov/data/observations/metar/stations/${icao}.TXT`
+            ], extractMetar, 7500);
         })());
     }
 
     if (type === 'taf' || type === 'both') {
         tasks.push((async () => {
-            const [awcT, noaaT] = await Promise.all([
-                fetchWithTimeout(`https://aviationweather.gov/api/data/taf?ids=${icao}&format=raw`),
-                fetchWithTimeout(`https://tgftp.nws.noaa.gov/data/forecasts/taf/stations/${icao}.TXT`)
-            ]);
-            taf = extractTaf(awcT, icao) || extractTaf(noaaT, icao);
+            taf = await fetchFirstValid([
+                `https://aviationweather.gov/api/data/taf?ids=${icao}&format=raw`,
+                `https://tgftp.nws.noaa.gov/data/forecasts/taf/stations/${icao}.TXT`
+            ], extractTaf, 7500);
         })());
     }
 
     await Promise.all(tasks);
 
-    // Boş cevabı CDN'de önbellekleme; yalnızca veri geldiyse 60 sn önbellekle
     if (metar || taf) {
-        res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=120');
+        res.setHeader('Cache-Control', 'public, s-maxage=120, stale-while-revalidate=300');
     } else {
         res.setHeader('Cache-Control', 'no-store');
     }

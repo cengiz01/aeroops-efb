@@ -142,7 +142,7 @@ async function fetchAtisGuru(icao) {
     const url = `https://atis.guru/atis/${encodeURIComponent(icao)}`;
     const upstream = await fetch(url, {
         headers: {
-            'User-Agent': 'Mozilla/5.0 (compatible; AeroOpsEFB/4.0; +https://aeroops-efb.vercel.app)',
+            'User-Agent': 'Mozilla/5.0 (compatible; CTAEFB/4.0; +https://ctaefb.vercel.app)',
             'Accept': 'text/html,application/xhtml+xml'
         },
         signal: AbortSignal.timeout(7000)
