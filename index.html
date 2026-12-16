@@ -885,7 +885,7 @@
     <header class="sticky top-0 z-40 bg-efb-card/95 backdrop-blur-md border-b border-efb-border shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 lg:gap-6">
             <div class="flex items-center justify-between gap-4">
-                <a href="#view-airport" onclick="switchMainView('airport'); return false;" class="flex items-center gap-2.5 shrink-0 group">
+                <a href="#view-airport" onclick="showWelcomeView(); return false;" class="flex items-center gap-2.5 shrink-0 group">
                     <span class="w-8 h-8 rounded-lg bg-cyan-500 text-slate-950 flex items-center justify-center shrink-0">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
@@ -1012,8 +1012,141 @@
             </div>
         </section>
 
+        <!-- ARAMA ODAKLI KARŞILAMA EKRANI (İlk Açılış) -->
+        <section id="airport-welcome-view" class="space-y-6 py-2">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-efb-border/70">
+                <div class="space-y-1.5 max-w-2xl">
+                    <h2 class="font-sans text-xl sm:text-2xl font-bold tracking-tight text-white">
+                        Canlı havacılık hava durumu ve uçuş brifingi
+                    </h2>
+                    <p class="text-sm text-slate-400">
+                        Yukarıdaki arama çubuğuna herhangi bir 4 harfli ICAO kodu yazın veya aşağıdan bir meydan seçerek METAR, TAF, ATIS, NOTAM ve rüzgar analizini anında açın.
+                    </p>
+                </div>
+                <div id="welcome-last-wrap" class="hidden shrink-0">
+                    <button type="button" id="welcome-last-btn" onclick="openLastViewedAirport()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/35 text-cyan-300 text-xs font-semibold transition cursor-pointer">
+                        <span id="welcome-last-label">Son Bakılan: LTBJ</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hızlı Meydan Seçimi Kartları -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Hızlı Meydan Seçimi</h3>
+                    <span class="text-xs text-slate-500">Tek tıkla canlı brifing</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                    <button type="button" onclick="selectAirport('LTFM')" class="text-left p-3.5 rounded-xl bg-efb-card border border-efb-border hover:border-cyan-400/70 transition cursor-pointer group">
+                        <div class="flex items-center justify-between">
+                            <span class="font-sans font-bold text-base text-white group-hover:text-cyan-400 transition">LTFM</span>
+                            <span class="text-[11px] font-medium text-slate-400">IST</span>
+                        </div>
+                        <div class="text-xs text-slate-300 font-medium mt-1 truncate">İstanbul Havalimanı</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">İstanbul · Türkiye</div>
+                    </button>
+                    <button type="button" onclick="selectAirport('LTBJ')" class="text-left p-3.5 rounded-xl bg-efb-card border border-efb-border hover:border-cyan-400/70 transition cursor-pointer group">
+                        <div class="flex items-center justify-between">
+                            <span class="font-sans font-bold text-base text-white group-hover:text-cyan-400 transition">LTBJ</span>
+                            <span class="text-[11px] font-medium text-slate-400">ADB</span>
+                        </div>
+                        <div class="text-xs text-slate-300 font-medium mt-1 truncate">Adnan Menderes</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">İzmir · Türkiye</div>
+                    </button>
+                    <button type="button" onclick="selectAirport('LTAC')" class="text-left p-3.5 rounded-xl bg-efb-card border border-efb-border hover:border-cyan-400/70 transition cursor-pointer group">
+                        <div class="flex items-center justify-between">
+                            <span class="font-sans font-bold text-base text-white group-hover:text-cyan-400 transition">LTAC</span>
+                            <span class="text-[11px] font-medium text-slate-400">ESB</span>
+                        </div>
+                        <div class="text-xs text-slate-300 font-medium mt-1 truncate">Esenboğa Havalimanı</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Ankara · Türkiye</div>
+                    </button>
+                    <button type="button" onclick="selectAirport('LTFJ')" class="text-left p-3.5 rounded-xl bg-efb-card border border-efb-border hover:border-cyan-400/70 transition cursor-pointer group">
+                        <div class="flex items-center justify-between">
+                            <span class="font-sans font-bold text-base text-white group-hover:text-cyan-400 transition">LTFJ</span>
+                            <span class="text-[11px] font-medium text-slate-400">SAW</span>
+                        </div>
+                        <div class="text-xs text-slate-300 font-medium mt-1 truncate">Sabiha Gökçen</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">İstanbul · Türkiye</div>
+                    </button>
+                    <button type="button" onclick="selectAirport('LTAI')" class="text-left p-3.5 rounded-xl bg-efb-card border border-efb-border hover:border-cyan-400/70 transition cursor-pointer group">
+                        <div class="flex items-center justify-between">
+                            <span class="font-sans font-bold text-base text-white group-hover:text-cyan-400 transition">LTAI</span>
+                            <span class="text-[11px] font-medium text-slate-400">AYT</span>
+                        </div>
+                        <div class="text-xs text-slate-300 font-medium mt-1 truncate">Antalya Havalimanı</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Antalya · Türkiye</div>
+                    </button>
+                    <button type="button" onclick="selectAirport('EGLL')" class="text-left p-3.5 rounded-xl bg-efb-card border border-efb-border hover:border-cyan-400/70 transition cursor-pointer group">
+                        <div class="flex items-center justify-between">
+                            <span class="font-sans font-bold text-base text-white group-hover:text-cyan-400 transition">EGLL</span>
+                            <span class="text-[11px] font-medium text-slate-400">LHR</span>
+                        </div>
+                        <div class="text-xs text-slate-300 font-medium mt-1 truncate">London Heathrow</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Londra · Birleşik Krallık</div>
+                    </button>
+                    <button type="button" onclick="selectAirport('EDDF')" class="text-left p-3.5 rounded-xl bg-efb-card border border-efb-border hover:border-cyan-400/70 transition cursor-pointer group">
+                        <div class="flex items-center justify-between">
+                            <span class="font-sans font-bold text-base text-white group-hover:text-cyan-400 transition">EDDF</span>
+                            <span class="text-[11px] font-medium text-slate-400">FRA</span>
+                        </div>
+                        <div class="text-xs text-slate-300 font-medium mt-1 truncate">Frankfurt Airport</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Frankfurt · Almanya</div>
+                    </button>
+                    <button type="button" onclick="selectAirport('EHAM')" class="text-left p-3.5 rounded-xl bg-efb-card border border-efb-border hover:border-cyan-400/70 transition cursor-pointer group">
+                        <div class="flex items-center justify-between">
+                            <span class="font-sans font-bold text-base text-white group-hover:text-cyan-400 transition">EHAM</span>
+                            <span class="text-[11px] font-medium text-slate-400">AMS</span>
+                        </div>
+                        <div class="text-xs text-slate-300 font-medium mt-1 truncate">Amsterdam Schiphol</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Amsterdam · Hollanda</div>
+                    </button>
+                    <button type="button" onclick="selectAirport('KJFK')" class="text-left p-3.5 rounded-xl bg-efb-card border border-efb-border hover:border-cyan-400/70 transition cursor-pointer group">
+                        <div class="flex items-center justify-between">
+                            <span class="font-sans font-bold text-base text-white group-hover:text-cyan-400 transition">KJFK</span>
+                            <span class="text-[11px] font-medium text-slate-400">JFK</span>
+                        </div>
+                        <div class="text-xs text-slate-300 font-medium mt-1 truncate">John F. Kennedy</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">New York · ABD</div>
+                    </button>
+                    <button type="button" onclick="selectAirport('OMDB')" class="text-left p-3.5 rounded-xl bg-efb-card border border-efb-border hover:border-cyan-400/70 transition cursor-pointer group">
+                        <div class="flex items-center justify-between">
+                            <span class="font-sans font-bold text-base text-white group-hover:text-cyan-400 transition">OMDB</span>
+                            <span class="text-[11px] font-medium text-slate-400">DXB</span>
+                        </div>
+                        <div class="text-xs text-slate-300 font-medium mt-1 truncate">Dubai International</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">Dubai · BAE</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modül Özetleri & Kısayollar -->
+            <div class="space-y-3 pt-2">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Neler Yapabilirsin?</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <button type="button" onclick="document.getElementById('airport-search').focus()" class="text-left p-4 rounded-xl bg-efb-card border border-efb-border hover:border-cyan-400/60 transition cursor-pointer space-y-1.5">
+                        <div class="text-xs font-semibold text-cyan-400">Canlı Meydan Brifingi</div>
+                        <div class="text-xs text-slate-400 leading-relaxed">METAR, TAF, D-ATIS ve NOTAM verilerini Türkçe çözümler; aktif pist ve yan rüzgar bileşenini pusulada gösterir.</div>
+                    </button>
+                    <button type="button" onclick="switchMainView('compare')" class="text-left p-4 rounded-xl bg-efb-card border border-efb-border hover:border-cyan-400/60 transition cursor-pointer space-y-1.5">
+                        <div class="text-xs font-semibold text-emerald-400">Rota Brifingi (DEP → ARR)</div>
+                        <div class="text-xs text-slate-400 leading-relaxed">Kalkış ve varış meydanlarını yan yana karşılaştırır, büyük daire mesafesini ve pist rüzgarlarını özetler.</div>
+                    </button>
+                    <button type="button" onclick="switchMainView('tools')" class="text-left p-4 rounded-xl bg-efb-card border border-efb-border hover:border-cyan-400/60 transition cursor-pointer space-y-1.5">
+                        <div class="text-xs font-semibold text-amber-400">Meteoroloji &amp; EFB Araçları</div>
+                        <div class="text-xs text-slate-400 leading-relaxed">Yoğunluk/Basınç İrtifası, ISA sapması, Jet A-1 yakıt hesabı, birim dönüştürücü ve serbest METAR/TAF çevirici.</div>
+                    </button>
+                    <button type="button" onclick="switchMainView('delay')" class="text-left p-4 rounded-xl bg-efb-card border border-efb-border hover:border-cyan-400/60 transition cursor-pointer space-y-1.5">
+                        <div class="text-xs font-semibold text-sky-400">Havacılık Sözlüğü</div>
+                        <div class="text-xs text-slate-400 leading-relaxed">METAR/TAF kodları, IATA gecikme (delay) kodları ve kategorili yer hizmetleri/operasyon kısaltmaları.</div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
         <!-- ANA 12 SÜTUNLU OPERASYON IZGARASI -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div id="airport-dashboard-grid" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
 
             <!-- SOL KOLON (5 Sütun): Meydan Kartı + Rüzgara Göre Pist & Crosswind Pusulası -->
             <div class="lg:col-span-5 space-y-5">
@@ -2590,8 +2723,7 @@
 
             const tzInfo = resolveAirportTimezone(currentAirport);
             const apTime = getZonedDateParts(now, tzInfo);
-            const icaoLabel = currentAirport ? currentAirport.icao : 'YEREL';
-            document.getElementById('clock-local-label').textContent = `MEYDAN SAATİ (${icaoLabel} • ${apTime.offsetLabel})`;
+            document.getElementById('clock-local-label').textContent = currentAirport ? `MEYDAN SAATİ (${currentAirport.icao} • ${apTime.offsetLabel})` : `YEREL SAAT (${apTime.offsetLabel})`;
             document.getElementById('clock-local').textContent = `${pad2(apTime.hour)}:${pad2(apTime.minute)}:${pad2(apTime.second)}`;
             document.getElementById('date-local').textContent = `${pad2(apTime.day)} ${MONTHS_TR[apTime.month - 1]} ${apTime.year}`;
         }
@@ -3011,6 +3143,37 @@
             }).join('');
         }
 
+        function updateWelcomeLastButton() {
+            const wrap = document.getElementById('welcome-last-wrap');
+            const label = document.getElementById('welcome-last-label');
+            if (!wrap || !label) return;
+            let lastIcao = '';
+            try { lastIcao = (localStorage.getItem('aeroops_last_icao') || '').trim().toUpperCase(); } catch {}
+            if (/^[A-Z0-9]{4}$/.test(lastIcao)) {
+                label.textContent = `Son Bakılan: ${lastIcao}`;
+                wrap.classList.remove('hidden');
+            } else {
+                wrap.classList.add('hidden');
+            }
+        }
+
+        function openLastViewedAirport() {
+            let lastIcao = '';
+            try { lastIcao = (localStorage.getItem('aeroops_last_icao') || '').trim().toUpperCase(); } catch {}
+            if (/^[A-Z0-9]{4}$/.test(lastIcao)) selectAirport(lastIcao);
+        }
+
+        function showWelcomeView() {
+            switchMainView('airport');
+            const welcomeEl = document.getElementById('airport-welcome-view');
+            const dashEl = document.getElementById('airport-dashboard-grid');
+            if (welcomeEl) welcomeEl.classList.remove('hidden');
+            if (dashEl) dashEl.classList.add('hidden');
+            updateQuickButtonsHighlight('');
+            updateWelcomeLastButton();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         function selectAirport(icao, forceRefresh = false) {
             const cleanIcao = String(icao || '').trim().toUpperCase();
             if (!/^[A-Z0-9]{4}$/.test(cleanIcao)) {
@@ -3020,6 +3183,13 @@
 
             document.getElementById('search-results').classList.add('hidden');
             document.getElementById('airport-search').value = '';
+
+            const welcomeEl = document.getElementById('airport-welcome-view');
+            const dashEl = document.getElementById('airport-dashboard-grid');
+            if (welcomeEl) welcomeEl.classList.add('hidden');
+            if (dashEl) dashEl.classList.remove('hidden');
+            try { localStorage.setItem('aeroops_last_icao', cleanIcao); } catch {}
+            updateWelcomeLastButton();
 
             currentAirport = getAirportByIcao(cleanIcao);
             currentMetarParsed = null;
@@ -3034,13 +3204,14 @@
             fetchNotamForAirport(cleanIcao, forceRefresh);
             fetchAtisForAirport(cleanIcao, forceRefresh);
 
+            if (forceRefresh) weatherCache.delete(cleanIcao);
             const cached = !forceRefresh ? weatherCache.get(cleanIcao) : null;
             if (cached && (Date.now() - cached.timestamp < WEATHER_CACHE_TTL_MS)) {
                 applyCachedWeather(cleanIcao, cached);
                 return;
             }
 
-            fetchWeatherForAirport(cleanIcao);
+            fetchWeatherForAirport(cleanIcao, forceRefresh);
         }
 
         function setupSearchEvents() {
@@ -3583,23 +3754,31 @@
         }
 
         // Vercel üzerinde kendi /api/wx uç noktasını dener (varsa 150ms'de hem METAR hem TAF döner)
-        async function fetchFromLocalVercelApi(icao, type = 'both') {
+        async function fetchFromLocalVercelApi(icao, type = 'both', bustCache = false) {
             if (!window.location.protocol.startsWith('http')) return null;
-            const ctrl = new AbortController();
-            const timer = setTimeout(() => ctrl.abort(), 10000);
-            try {
-                const res = await fetch(`/api/wx?icao=${icao}&type=${type}`, { signal: ctrl.signal });
-                clearTimeout(timer);
-                if (!res.ok) return null;
-                const ct = res.headers.get('content-type') || '';
-                if (!ct.includes('application/json')) return null;
-                const data = await res.json();
-                if (data && (data.metar || data.taf)) return data;
-                return null;
-            } catch {
-                clearTimeout(timer);
-                return null;
+            const attemptOnce = async (timeoutMs) => {
+                const ctrl = new AbortController();
+                const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+                try {
+                    const qs = bustCache ? `&r=${Date.now()}` : '';
+                    const res = await fetch(`/api/wx?icao=${icao}&type=${type}${qs}`, { signal: ctrl.signal });
+                    clearTimeout(timer);
+                    if (!res.ok) return null;
+                    const ct = res.headers.get('content-type') || '';
+                    if (!ct.includes('application/json')) return null;
+                    return await res.json();
+                } catch {
+                    clearTimeout(timer);
+                    return null;
+                }
+            };
+            let data = await attemptOnce(6500);
+            if (!data || (!data.metar && !data.taf)) {
+                await new Promise(r => setTimeout(r, 250));
+                data = await attemptOnce(8000);
             }
+            if (data && (data.metar || data.taf)) return data;
+            return null;
         }
 
         function raceFetchCandidates(candidates, timeoutMs = 8000) {
@@ -3847,7 +4026,7 @@
             }
         }
 
-        async function fetchWeatherForAirport(icao) {
+        async function fetchWeatherForAirport(icao, forceRefresh = false) {
             const sessionId = ++activeWeatherSessionId;
             const spinner = document.getElementById('fetch-spinner');
             spinner.classList.add('animate-spin');
@@ -3866,31 +4045,79 @@
             document.getElementById('taf-loading-state').classList.remove('hidden');
             document.getElementById('taf-timeline-container').classList.add('hidden');
 
-            const data = await fetchWeatherRawPair(icao);
+            const cacheEntry = { metar: null, taf: null, tafStatus: 'ERROR', timestamp: Date.now() };
+
+            // METAR ve TAF birbirini beklemeden paralel çekilir (TAF yavaşsa METAR anında ekrana düşer)
+            const metarPromise = (async () => {
+                let metarStr = null;
+                const apiM = await fetchFromLocalVercelApi(icao, 'metar', forceRefresh);
+                if (apiM && apiM.metar) {
+                    metarStr = apiM.metar;
+                } else {
+                    const metarWaves = buildMetarRaceCandidates(icao);
+                    let mRes = await raceFetchCandidates(metarWaves.wave1, 4500);
+                    if (!mRes.ok) mRes = await raceFetchCandidates(metarWaves.wave2, 7000);
+                    if (mRes.ok && mRes.data && mRes.data.metar) metarStr = mRes.data.metar;
+                }
+                if (sessionId !== activeWeatherSessionId) return;
+                if (metarStr) {
+                    cacheEntry.metar = metarStr;
+                    applyMetarString(metarStr);
+                } else {
+                    currentRawMetar = '';
+                    document.getElementById('metar-readonly-box').textContent = `${icao} için canlı METAR verisi alınamadı.`;
+                    document.getElementById('metar-token-explorer').classList.add('hidden');
+                    document.getElementById('metar-error-box').classList.remove('hidden');
+                    document.getElementById('decoded-loading-state').classList.add('hidden');
+                    document.getElementById('xwind-wind-badge').textContent = 'VERİ YOK';
+                }
+            })();
+
+            const tafPromise = (async () => {
+                let tafStr = null;
+                let tafStatus = 'ERROR';
+                const apiT = await fetchFromLocalVercelApi(icao, 'taf', forceRefresh);
+                if (apiT && apiT.taf) {
+                    tafStr = apiT.taf;
+                    tafStatus = 'OK';
+                } else {
+                    const tafWaves = buildTafRaceWaves(icao);
+                    const tRes1 = await raceFetchCandidates(tafWaves.wave1, 6500);
+                    if (tRes1.ok && tRes1.data && tRes1.data.taf) {
+                        tafStr = tRes1.data.taf;
+                        tafStatus = 'OK';
+                    } else {
+                        const tRes2 = await raceFetchCandidates(tafWaves.wave2, 7000);
+                        if (tRes2.ok && tRes2.data && tRes2.data.taf) {
+                            tafStr = tRes2.data.taf;
+                            tafStatus = 'OK';
+                        } else if (tRes1.hasEmptyOr404 && tRes2.hasEmptyOr404) {
+                            tafStatus = 'NO_TAF';
+                        }
+                    }
+                }
+                if (sessionId !== activeWeatherSessionId) return;
+                cacheEntry.taf = tafStr;
+                cacheEntry.tafStatus = tafStatus;
+                if (tafStatus === 'OK' && tafStr) {
+                    applyTafString(tafStr);
+                    setTafTabDot('ok');
+                } else if (tafStatus === 'NO_TAF') {
+                    showTafNoDataState(icao);
+                    setTafTabDot('none');
+                } else {
+                    showTafErrorState(icao);
+                    setTafTabDot('error');
+                }
+            })();
+
+            await Promise.all([metarPromise, tafPromise]);
             if (sessionId !== activeWeatherSessionId) return;
 
             spinner.classList.remove('animate-spin');
-
-            if (data.metar) {
-                applyMetarString(data.metar);
-            } else {
-                currentRawMetar = '';
-                document.getElementById('metar-readonly-box').textContent = `${icao} için canlı METAR verisi alınamadı.`;
-                document.getElementById('metar-token-explorer').classList.add('hidden');
-                document.getElementById('metar-error-box').classList.remove('hidden');
-                document.getElementById('decoded-loading-state').classList.add('hidden');
-                document.getElementById('xwind-wind-badge').textContent = 'VERİ YOK';
-            }
-
-            if (data.tafStatus === 'OK' && data.taf) {
-                applyTafString(data.taf);
-                setTafTabDot('ok');
-            } else if (data.tafStatus === 'NO_TAF') {
-                showTafNoDataState(icao);
-                setTafTabDot('none');
-            } else {
-                showTafErrorState(icao);
-                setTafTabDot('error');
+            if (cacheEntry.metar || cacheEntry.tafStatus === 'OK') {
+                cacheEntry.timestamp = Date.now();
+                weatherCache.set(icao, cacheEntry);
             }
 
             if (!dbSyncScheduled) {
@@ -6455,7 +6682,11 @@
             setInterval(updateClocks, 1000);
 
             loadOurAirportsDatabase(false);
-            selectAirport('LTBJ');
+            updateWelcomeLastButton();
+            const urlIcao = new URLSearchParams(window.location.search).get('icao');
+            if (urlIcao && /^[A-Za-z0-9]{4}$/.test(urlIcao.trim())) {
+                selectAirport(urlIcao.trim().toUpperCase());
+            }
 
             setTimeout(() => {
                 if (!dbSyncScheduled) {
